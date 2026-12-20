@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>00GameDevs VFX — Vanilla Three.js Example</title>
+  <style>html,body{margin:0;height:100%;overflow:hidden;background:#0e1116}</style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.187.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.187.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+<script type="module">
+  import * as THREE from 'three';
+  import createBlackHole from '../../src/effects/black-hole.js';
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
+  document.body.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color('#0e1116');
+  const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 200);
+  camera.position.set(0, 3.2, 8.5);
+  camera.lookAt(0, 1.5, 0);
+
+  const grid = new THREE.GridHelper(24, 24, 0x2c3442, 0x1b212b);
+  scene.add(grid);
+
+  const fx = createBlackHole({ size: 1.0, speed: 1.0 });
+  scene.add(fx.group);
+
+  const clock = new THREE.Clock();
+  addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+
+  function animate() {
+    requestAnimationFrame(animate);
+    const dt = Math.min(clock.getDelta(), 0.05);
+    fx.update(dt);
+    if (fx.finished) fx.reset();
+    renderer.render(scene, camera);
+  }
+  animate();
+</script>
+</body>
+</html>

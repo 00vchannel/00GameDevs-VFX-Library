@@ -1,0 +1,25 @@
+name: Bug Report
+description: Report an integration issue, visual glitch, or TypeScript problem
+labels: ["bug"]
+body:
+  - type: input
+    id: effect-id
+    attributes:
+      label: Effect ID
+      placeholder: e.g., black-hole, impact-frame
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Three.js & Browser / GPU
+      placeholder: e.g., three@0.187.0, Chrome 140, macOS M3
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: Include reproduction steps, error messages, or screenshots.
+    validations:
+      required: true

@@ -1,0 +1,65 @@
+{
+  "name": "00gamedevs-vfx",
+  "version": "1.0.0",
+  "description": "100+ procedural 3D VFX for Three.js — zero textures, zero GLB models, pure MIT JavaScript modules with GPU load ratings.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://00gamedevs.com/en/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/00vchannel/00GameDevs-VFX-Library.git"
+  },
+  "bugs": {
+    "url": "https://github.com/00vchannel/00GameDevs-VFX-Library/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "00gamedevs-vfx": "./bin/00gamedevs-vfx.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js"
+    },
+    "./catalog": {
+      "types": "./src/catalog.d.ts",
+      "import": "./src/catalog.js"
+    },
+    "./catalog.json": "./src/catalog.json",
+    "./effects/*": {
+      "types": "./src/effects/*.d.ts",
+      "import": "./src/effects/*.js"
+    },
+    "./core/*": "./src/core/*.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "examples",
+    "LICENSE",
+    "NOTICE.md",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "three": ">=0.186.0"
+  },
+  "keywords": [
+    "threejs",
+    "three",
+    "vfx",
+    "webgl",
+    "webgl2",
+    "shaders",
+    "glsl",
+    "particles",
+    "gamedev",
+    "procedural",
+    "react-three-fiber",
+    "web-games",
+    "mit"
+  ]
+}

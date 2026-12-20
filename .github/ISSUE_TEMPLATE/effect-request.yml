@@ -1,0 +1,35 @@
+name: Effect Request
+description: Suggest a new procedural Three.js VFX to add to the library
+labels: ["enhancement", "effect-request"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: Effect Name
+      placeholder: e.g., Ice Phoenix Dive, Cyberpunk Scanline Shield
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Projectiles
+        - Beams
+        - Area Effects
+        - Explosions
+        - Vortices
+        - Smoke
+        - Shields
+        - Portals
+        - Environment
+        - Screen Effects
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Visual & Gameplay Use Case
+      description: Describe the shape, timing, colors, and where you would use it in a game.
+    validations:
+      required: true
