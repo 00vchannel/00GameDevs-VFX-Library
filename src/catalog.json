@@ -1923,7 +1923,7 @@
       "loadLevel": "medium",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
-      "bytes": 149128
+      "bytes": 150375
     }
   ],
   "effects": [
@@ -4613,8 +4613,8 @@
         "light"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.917,
+      "loadStatus": "assigned",
+      "scoreMs": null,
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "hasAttachWeapon": false,
@@ -16050,17 +16050,19 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.917,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-20",
+        "status": "assigned",
         "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 0.917 毫秒，屬標準負載。",
-          "en": "On an RTX 3090 desktop, one copy at default settings added 0.917 ms on average across three runs, earning the Standard load rating."
+          "zh": "標準負載。",
+          "en": "Standard load."
         }
       },
       "parameters": {
+        "color": {
+          "type": "color",
+          "default": "#5ce1ff",
+          "format": "#RRGGBB",
+          "meaning": "Overall effect color theme; automatically harmonizes blades, magic circles, shockwaves, and dissolve fire (default #5ce1ff keeps the authored cyan-gold palette)."
+        },
         "size": {
           "min": 0.25,
           "max": 2,
@@ -16120,36 +16122,6 @@
           "default": 1,
           "meaning": "Built-in calibrated Level-2 selective linear glow strength (0-2.2, default 1.0); 0 disables offscreen glow passes."
         },
-        "colorCore": {
-          "type": "color",
-          "default": "#fffdf4",
-          "format": "#RRGGBB",
-          "meaning": "White-hot blade core and burst center color."
-        },
-        "colorPrimary": {
-          "type": "color",
-          "default": "#5ce1ff",
-          "format": "#RRGGBB",
-          "meaning": "Primary blade body, magic circle energy, and shockwave cyan tint."
-        },
-        "colorAccent": {
-          "type": "color",
-          "default": "#ffca3a",
-          "format": "#RRGGBB",
-          "meaning": "Golden cathedral astrolabe accent, crossguard, and sonic-boom highlight tint."
-        },
-        "colorDeep": {
-          "type": "color",
-          "default": "#1d3ce0",
-          "format": "#RRGGBB",
-          "meaning": "Deep cobalt blade depth, vortex rim, and shadow contrast tint."
-        },
-        "colorSpark": {
-          "type": "color",
-          "default": "#ffd046",
-          "format": "#RRGGBB",
-          "meaning": "Act 3 head-first golden dissolve fire, shards, and floating ember color."
-        },
         "quality": {
           "enum": [
             "high",
@@ -16160,6 +16132,7 @@
         }
       },
       "defaultOptions": {
+        "color": "#5ce1ff",
         "size": 1,
         "speed": 1,
         "swordScale": 1.15,
@@ -16169,11 +16142,6 @@
         "dissolveDrift": 1.15,
         "density": 1,
         "glowIntensity": 1,
-        "colorCore": "#fffdf4",
-        "colorPrimary": "#5ce1ff",
-        "colorAccent": "#ffca3a",
-        "colorDeep": "#1d3ce0",
-        "colorSpark": "#ffd046",
         "quality": "high"
       },
       "dependencies": {
@@ -16223,12 +16191,12 @@
       },
       "download": {
         "url": "/downloads/effects/precision-sword-rain.js",
-        "bytes": 149128,
-        "sha256": "65d56d7e0bda4090c3fa340bd1049a8ba19cb85fa6ad337982ccb14c60f66fbb"
+        "bytes": 150375,
+        "sha256": "6125ab1ab0da7182cb1184124b9a0023505b0673a51596cab71d52b5c6cbb37c"
       },
       "minimalSnippet": "import createVFX from '00gamedevs-vfx/effects/precision-sword-rain';\n\nconst fx = createVFX();\nscene.add(fx.group);\n\n// In your existing animation loop:\nfx.update(deltaSeconds);\nfx.render(renderer, scene, camera); // replaces renderer.render\n// Dispose when finished: if (fx.finished) { scene.remove(fx.group); fx.dispose(); }",
       "updatedDate": "2026-12-20",
-      "contentVersion": "05ff9c2332c95171"
+      "contentVersion": "5546d2342717cb02"
     }
   }
 }

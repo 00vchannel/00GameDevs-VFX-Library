@@ -89,6 +89,7 @@ three = __toESM(three, 1);
 	const PRECISION_SWORD_RAIN_DURATION = PRECISION_SWORD_RAIN.duration;
 	const SWORD_COUNT = 40;
 	const PRECISION_SWORD_RAIN_DEFAULTS = Object.freeze({
+		color: "#5ce1ff",
 		size: 1,
 		speed: 1,
 		swordScale: 1.15,
@@ -98,11 +99,6 @@ three = __toESM(three, 1);
 		dissolveDrift: 1.15,
 		density: 1,
 		glowIntensity: 1,
-		colorCore: "#fffdf4",
-		colorPrimary: "#5ce1ff",
-		colorAccent: "#ffca3a",
-		colorDeep: "#1d3ce0",
-		colorSpark: "#ffd046",
 		quality: "high"
 	});
 	function clamp(v, lo, hi) {
@@ -123,9 +119,48 @@ three = __toESM(three, 1);
 		const t = clamp(x, 0, 1);
 		return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
 	}
+	const _paletteHsl = {
+		h: 0,
+		s: 0,
+		l: 0
+	};
+	const _paletteCol = new three.Color();
+	function derivePrecisionSwordRainPalette(hex) {
+		const clean = hexColor(hex, PRECISION_SWORD_RAIN_DEFAULTS.color).toLowerCase();
+		if (clean === "#5ce1ff") return {
+			core: "#fffdf4",
+			primary: "#5ce1ff",
+			accent: "#ffca3a",
+			deep: "#1d3ce0",
+			spark: "#ffd046"
+		};
+		_paletteCol.set(clean).getHSL(_paletteHsl);
+		const { h, s, l } = _paletteHsl;
+		const isNeutral = s < .08;
+		const sat = isNeutral ? s : clamp(Math.max(s, .72), .72, 1);
+		const primL = clamp(l, .48, .68);
+		const accentH = isNeutral ? .115 : (h + .088) % 1;
+		const accentS = isNeutral ? .28 : clamp(sat * .96, .68, 1);
+		const accentL = clamp(primL + .08, .56, .74);
+		const deepH = (h - .055 + 1) % 1;
+		const deepS = isNeutral ? s : clamp(sat, .72, 1);
+		const deepL = isNeutral ? clamp(l * .45, .18, .42) : clamp(primL * .55, .26, .4);
+		const sparkH = isNeutral ? .11 : (h + .055) % 1;
+		const sparkS = isNeutral ? .22 : clamp(sat, .78, 1);
+		const sparkL = clamp(primL + .1, .58, .76);
+		const coreS = isNeutral ? 0 : Math.min(.32, sat * .35);
+		return {
+			core: "#" + _paletteCol.setHSL(h, coreS, .96).getHexString(),
+			primary: "#" + _paletteCol.setHSL(h, sat, primL).getHexString(),
+			accent: "#" + _paletteCol.setHSL(accentH, accentS, accentL).getHexString(),
+			deep: "#" + _paletteCol.setHSL(deepH, deepS, deepL).getHexString(),
+			spark: "#" + _paletteCol.setHSL(sparkH, sparkS, sparkL).getHexString()
+		};
+	}
 	function normalizePrecisionSwordRainOptions(options = {}) {
 		const q = options.quality === "low" || options.quality === "medium" ? options.quality : "high";
 		return {
+			color: hexColor(options.color, PRECISION_SWORD_RAIN_DEFAULTS.color),
 			size: finiteRange(options.size, .25, 2, PRECISION_SWORD_RAIN_DEFAULTS.size),
 			speed: finiteRange(options.speed, .25, 2, PRECISION_SWORD_RAIN_DEFAULTS.speed),
 			swordScale: finiteRange(options.swordScale, .45, 1.65, PRECISION_SWORD_RAIN_DEFAULTS.swordScale),
@@ -135,11 +170,6 @@ three = __toESM(three, 1);
 			dissolveDrift: finiteRange(options.dissolveDrift, .25, 2.2, PRECISION_SWORD_RAIN_DEFAULTS.dissolveDrift),
 			density: finiteRange(options.density, .25, 1, PRECISION_SWORD_RAIN_DEFAULTS.density),
 			glowIntensity: finiteRange(options.glowIntensity, 0, 2.2, PRECISION_SWORD_RAIN_DEFAULTS.glowIntensity),
-			colorCore: hexColor(options.colorCore, PRECISION_SWORD_RAIN_DEFAULTS.colorCore),
-			colorPrimary: hexColor(options.colorPrimary, PRECISION_SWORD_RAIN_DEFAULTS.colorPrimary),
-			colorAccent: hexColor(options.colorAccent, PRECISION_SWORD_RAIN_DEFAULTS.colorAccent),
-			colorDeep: hexColor(options.colorDeep, PRECISION_SWORD_RAIN_DEFAULTS.colorDeep),
-			colorSpark: hexColor(options.colorSpark, PRECISION_SWORD_RAIN_DEFAULTS.colorSpark),
 			quality: q
 		};
 	}
@@ -1654,11 +1684,12 @@ void main() {
 		const rootGroup = new three.Group();
 		rootGroup.name = spec.id;
 		const SWORD_LEN = 2.9;
-		const uCoreColor = { value: new three.Color(settings.colorCore) };
-		const uPrimaryColor = { value: new three.Color(settings.colorPrimary) };
-		const uAccentColor = { value: new three.Color(settings.colorAccent) };
-		const uDeepColor = { value: new three.Color(settings.colorDeep) };
-		const uSparkColor = { value: new three.Color(settings.colorSpark) };
+		const initialPalette = derivePrecisionSwordRainPalette(settings.color);
+		const uCoreColor = { value: new three.Color(initialPalette.core) };
+		const uPrimaryColor = { value: new three.Color(initialPalette.primary) };
+		const uAccentColor = { value: new three.Color(initialPalette.accent) };
+		const uDeepColor = { value: new three.Color(initialPalette.deep) };
+		const uSparkColor = { value: new three.Color(initialPalette.spark) };
 		const uIntensity = { value: settings.intensity };
 		const uTime = { value: 0 };
 		const uPortalAtlas = { value: shared.portalAtlas };
@@ -3396,11 +3427,12 @@ void main() {
 		const ownedPipelines = /* @__PURE__ */ new Set();
 		const pipelineOwnerToken = {};
 		function applyColorAndStaticSettings() {
-			uCoreColor.value.set(settings.colorCore);
-			uPrimaryColor.value.set(settings.colorPrimary);
-			uAccentColor.value.set(settings.colorAccent);
-			uDeepColor.value.set(settings.colorDeep);
-			uSparkColor.value.set(settings.colorSpark);
+			const pal = derivePrecisionSwordRainPalette(settings.color);
+			uCoreColor.value.set(pal.core);
+			uPrimaryColor.value.set(pal.primary);
+			uAccentColor.value.set(pal.accent);
+			uDeepColor.value.set(pal.deep);
+			uSparkColor.value.set(pal.spark);
 			uIntensity.value = settings.intensity;
 			rootGroup.scale.setScalar(settings.size);
 			optionsDirty = true;
@@ -4031,6 +4063,7 @@ exports.PRECISION_SWORD_RAIN_DURATION = PRECISION_SWORD_RAIN_DURATION;
 exports.SWORD_COUNT = SWORD_COUNT;
 exports.clearPrecisionSwordRainCache = clearPrecisionSwordRainCache;
 exports.createPrecisionSwordRainEffect = createPrecisionSwordRainEffect;
+exports.derivePrecisionSwordRainPalette = derivePrecisionSwordRainPalette;
 exports.normalizePrecisionSwordRainOptions = normalizePrecisionSwordRainOptions;
 exports.prewarmPrecisionSwordRainCache = prewarmPrecisionSwordRainCache;
 return exports;
@@ -4041,6 +4074,7 @@ const PRECISION_SWORD_RAIN_DURATION = __vfxModule.PRECISION_SWORD_RAIN_DURATION;
 const SWORD_COUNT = __vfxModule.SWORD_COUNT;
 const clearPrecisionSwordRainCache = __vfxModule.clearPrecisionSwordRainCache;
 const createPrecisionSwordRainEffect = __vfxModule.createPrecisionSwordRainEffect;
+const derivePrecisionSwordRainPalette = __vfxModule.derivePrecisionSwordRainPalette;
 const normalizePrecisionSwordRainOptions = __vfxModule.normalizePrecisionSwordRainOptions;
 const prewarmPrecisionSwordRainCache = __vfxModule.prewarmPrecisionSwordRainCache;
-export { PRECISION_SWORD_RAIN, PRECISION_SWORD_RAIN_DEFAULTS, PRECISION_SWORD_RAIN_DURATION, SWORD_COUNT, clearPrecisionSwordRainCache, createPrecisionSwordRainEffect, normalizePrecisionSwordRainOptions, prewarmPrecisionSwordRainCache };
+export { PRECISION_SWORD_RAIN, PRECISION_SWORD_RAIN_DEFAULTS, PRECISION_SWORD_RAIN_DURATION, SWORD_COUNT, clearPrecisionSwordRainCache, createPrecisionSwordRainEffect, derivePrecisionSwordRainPalette, normalizePrecisionSwordRainOptions, prewarmPrecisionSwordRainCache };

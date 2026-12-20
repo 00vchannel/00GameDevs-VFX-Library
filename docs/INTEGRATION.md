@@ -1,32 +1,25 @@
-# Three.js Integration Guide
+# integration.
 
-All effects in `00gamedevs-vfx` target **Three.js 0.187.0** (`peerDependencies: { "three": ">=0.186.0" }`) and **WebGL2**. Every module is pure JavaScript with zero runtime dependencies and zero external textures or GLB models.
+all effects in `00gamedevs-vfx` target three.js `0.187.0` (`peerDependencies: { "three": ">=0.186.0" }`) and webgl2. every module is plain javascript with zero runtime dependencies and zero external assets.
 
-## Choose Your Install Method
+## install.
 
-### 1. Copy single effects straight into your project (CLI)
+copy a single self-contained file plus `.d.ts` types into your project:
 
 ```bash
-# Copy one effect (creates effect-fireball.js, .d.ts, and metadata)
 npx 00gamedevs-vfx add fireball --dir ./src/vfx
-
-# Browse or search offline
 npx 00gamedevs-vfx list --load low
 npx 00gamedevs-vfx search lightning
 npx 00gamedevs-vfx info black-hole
 ```
 
-### 2. Install as a deduplicated package
+or install the full deduplicated package:
 
 ```bash
-# From npm (once published)
-npm i 00gamedevs-vfx
-
-# Or directly from GitHub (no npm account required)
 npm i github:00vchannel/00GameDevs-VFX-Library
 ```
 
-## Standard Scene Effects
+## standard scene effects.
 
 ```js
 import * as THREE from 'three';
@@ -46,36 +39,32 @@ function animate(dt) {
 }
 ```
 
-## Special Integration Contracts
+## special contracts.
 
-Some effects require a specific hook — run `npx 00gamedevs-vfx info <id>` or check [CATALOG.md](./CATALOG.md):
+run `npx 00gamedevs-vfx info <id>` or check [CATALOG.md](./CATALOG.md) for per-effect hooks:
 
-| Contract | How to wire | Examples |
-| --- | --- | --- |
-| **Standard** (`scene-object`) | `scene.add(fx.group)`, call `fx.update(dt)`, then `renderer.render(scene, camera)`. | `black-hole`, `dimensional-rend`, `darkchain-detonation`, `precision-sword-rain` |
-| **Selective Glow / Render Hook** (`fx.render*`) | `scene.add(fx.group)`, call `fx.update(dt)` for all instances, then call **`fx.render(renderer, scene, camera)` once per scene in place of `renderer.render`**. | `fireball`, `rainbow-flame`, `rainbow-black-hole`, `thunderstorm`, `fire-god-sword`, `verdant-restoration`, `ice-lance-study` |
-| **Weapon Trail** (`attachWeapon`) | Call `fx.attachWeapon(weaponMesh, { base, tip })` in weapon-local coordinates; update weapon world matrices before `fx.update(dt)`. | `weapon-smear`, `spatial-smear`, `azure-sweep`, `spatial-sweep` |
-| **Ground Fog** (`prepare`) | Call `fx.prepare(renderer)` once during loading (optional `fx.setTerrain(heightAt)`), then `fx.update(dt)` + `fx.render(renderer, scene, camera)`. | `interactive-ground-fog` |
-| **Post-process** (`EffectComposer`) | Insert `createImpactFramePass()` before `OutputPass`; call `impact.update(dt)` and `impact.trigger({ x, y })` on hit (bottom-left UV `0..1`). Requires `three/addons/postprocessing/Pass.js`. | `impact-frame` |
+| contract | wiring | examples |
+|---|---|---|
+| standard (`scene-object`) | `scene.add(fx.group)`, call `fx.update(dt)`, render normally. | `black-hole`, `dimensional-rend`, `darkchain-detonation`, `precision-sword-rain` |
+| render hook (`fx.render*`) | `scene.add(fx.group)`, call `fx.update(dt)` on all instances, then call `fx.render(renderer, scene, camera)` once per scene in place of `renderer.render`. | `fireball`, `rainbow-flame`, `rainbow-black-hole`, `thunderstorm`, `fire-god-sword`, `verdant-restoration`, `ice-lance-study` |
+| weapon trail (`attachWeapon`) | call `fx.attachWeapon(weaponMesh, { base, tip })` in weapon-local coordinates; update weapon world matrices before `fx.update(dt)`. | `weapon-smear`, `spatial-smear`, `azure-sweep`, `spatial-sweep` |
+| ground fog (`prepare`) | call `fx.prepare(renderer)` once at load (optional `fx.setTerrain(heightAt)`), then `fx.update(dt)` and `fx.render(renderer, scene, camera)`. | `interactive-ground-fog` |
+| post-process (`EffectComposer`) | insert `createImpactFramePass()` before `OutputPass`; call `impact.update(dt)` and `impact.trigger({ x, y })` on hit (bottom-left uv `0..1`). requires `three/addons/postprocessing/Pass.js`. | `impact-frame` |
 
-## React Three Fiber
+## react three fiber.
 
-See [`examples/react-three-fiber/EffectDemo.jsx`](../examples/react-three-fiber/EffectDemo.jsx) for a complete lifecycle-safe wrapper using `useMemo`, `useFrame`, and cleanup `dispose()`.
+see [`examples/react-three-fiber/EffectDemo.jsx`](../examples/react-three-fiber/EffectDemo.jsx) for a lifecycle-safe wrapper with `useMemo`, `useFrame`, and `dispose()`.
 
-## Lifecycle & Ownership Rules
+## ownership and lifecycle.
 
-- **Your game owns gameplay**: damage, collisions, hit-stop, camera shake, cooldowns, and physics stay in your project.
-- **One loop**: call `fx.update(deltaSeconds)` inside your existing animation loop. Effects never spawn a hidden `requestAnimationFrame` loop.
-- **Space conventions**: `setDirection()` and `setEndpoints()` use parent-local space; `hit(worldPos, worldNormal)` uses world space.
-- **Reuse & cleanup**: call `fx.reset()` to replay without reallocating GPU buffers; call `fx.dispose()` when removing the effect permanently.
-- **Color space**: previews are authored in `SRGBColorSpace` with `NoToneMapping`. Different tone mapping or post-processing pipelines may shift glow brightness.
+- **your game owns gameplay.** damage, collisions, hit-stop, camera shake, cooldowns, and physics stay in your code.
+- **one frame loop.** call `fx.update(deltaSeconds)` inside your existing loop. effects never spawn hidden `requestAnimationFrame` loops.
+- **coordinate space.** `setDirection()` and `setEndpoints()` use parent-local space; `hit(worldPos, worldNormal)` uses world space.
+- **reuse and teardown.** call `fx.reset()` to replay without reallocating gpu buffers; call `fx.dispose()` when removing permanently.
+- **color space.** authored for `SRGBColorSpace` and `NoToneMapping`. other tone mapping or post-processing pipelines may shift glow intensity.
 
-## GPU Load Ratings
+## load ratings.
 
-Effects carry transparent GPU cost guidance (newest releases are formally benchmarked on a desktop **RTX 3090** at **1080p** across three independent valid runs, averaging the peak-phase P95 frame-time delta; earlier entries are clearly labeled `quick-measured`, `estimated`, `assigned`, or `unassessed` in [CATALOG.md](./CATALOG.md)):
+newer effects are benchmarked on a desktop rtx 3090 at 1080p across three independent valid runs (peak-phase p95 frame-time delta averaged). earlier entries are labeled `quick-measured`, `estimated`, `assigned`, or `unassessed` in [CATALOG.md](./CATALOG.md).
 
-- **Lightweight**: minimal overhead, ideal for repeated projectiles or crowd casts.
-- **Standard**: balanced cost for general skills, impacts, and combat loops.
-- **Higher load**: showcase ultimates or layered optical effects; place one first and profile on your target hardware.
-
-Full interactive previews and live parameter tuning: [https://00gamedevs.com/en/](https://00gamedevs.com/en/) · Repository: [https://github.com/00vchannel/00GameDevs-VFX-Library](https://github.com/00vchannel/00GameDevs-VFX-Library)
+[gallery](https://00gamedevs.com/en/) · [repo](https://github.com/00vchannel/00GameDevs-VFX-Library)

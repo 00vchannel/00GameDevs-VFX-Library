@@ -4,6 +4,8 @@
 import type * as THREE from 'three';
 
 export interface AssetOptions {
+  /** default: "#5ce1ff" | Overall effect color theme; automatically harmonizes blades, magic circles, shockwaves, and dissolve fire (default #5ce1ff keeps the authored cyan-gold palette). */
+  color?: string;
   /** default: 1 | range: 0.25..2 */
   size?: number;
   /** default: 1 | range: 0.25..2 */
@@ -22,16 +24,6 @@ export interface AssetOptions {
   dissolveDrift?: number;
   /** default: 1 | range: 0..2.2 | Built-in calibrated Level-2 selective linear glow strength (0-2.2, default 1.0); 0 disables offscreen glow passes. */
   glowIntensity?: number;
-  /** default: "#fffdf4" | White-hot blade core and burst center color. */
-  colorCore?: string;
-  /** default: "#5ce1ff" | Primary blade body, magic circle energy, and shockwave cyan tint. */
-  colorPrimary?: string;
-  /** default: "#ffca3a" | Golden cathedral astrolabe accent, crossguard, and sonic-boom highlight tint. */
-  colorAccent?: string;
-  /** default: "#1d3ce0" | Deep cobalt blade depth, vortex rim, and shadow contrast tint. */
-  colorDeep?: string;
-  /** default: "#ffd046" | Act 3 head-first golden dissolve fire, shards, and floating ember color. */
-  colorSpark?: string;
   /** default: "high" */
   quality?: "high" | "medium" | "low";
 }
