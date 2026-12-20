@@ -4,38 +4,40 @@
 
 100+ procedural 3d visual effects for three.js, every one a small piece of code. no png textures, no glb models, no runtime dependencies — just javascript and shaders you can tweak live or drop straight into a game.
 
-currently **100 effects** across 10 categories, with typescript types and gpu load ratings.
+currently **100 effects** across 10 folders in [`effects/`](./effects/), with typescript types and gpu load ratings.
 
-[open the gallery](https://00gamedevs.com/en/) · [what's in it](#whats-in-it) · [catalog](./docs/CATALOG.md) · [use one](#use-one) · [range](#range) · [how it works](#how-it-works) · [load](#load) · [license](./LICENSE)
+[open the gallery](https://00gamedevs.com/en/) · [browse effects](./effects/) · [visual catalog](./docs/CATALOG.md) · [use one](#use-one) · [range](#range) · [how it works](#how-it-works) · [load](#load) · [license](./LICENSE)
 
 english · [繁體中文](./README.zh-TW.md) · [简体中文](./README.zh-CN.md) · [日本語](./README.ja.md)
 
 ## what's in it.
 
-| category | count | examples |
-|---|---|---|
-| projectiles | 10 | [blazing fireball](https://00gamedevs.com/en/effects/fireball/), [golden-bladed lightning arrow](https://00gamedevs.com/en/effects/electric-magic-arrow-strike/), [flame magic bolt](https://00gamedevs.com/en/effects/flame-magic-bolt/), [plasma dart](https://00gamedevs.com/en/effects/plasma-bolt/) |
-| beams | 11 | [dark annihilation beam](https://00gamedevs.com/en/effects/dark-annihilation-beam/), [threadwoven beam](https://00gamedevs.com/en/effects/continuous-beam/), [ringpulse ray](https://00gamedevs.com/en/effects/pulse-beam/), [charged light cannon](https://00gamedevs.com/en/effects/charged-beam/) |
-| area effects | 45 | [precision sword rain](https://00gamedevs.com/en/effects/precision-sword-rain/), [golden chain rain](https://00gamedevs.com/en/effects/golden-chain-rain/), [darkchain sigil rupture](https://00gamedevs.com/en/effects/darkchain-detonation/), [rift-shattering slashes](https://00gamedevs.com/en/effects/dimensional-rend/) |
-| explosions | 17 | [stellar explosion magic](https://00gamedevs.com/en/effects/stellar-explosion/), [fireworks bloom](https://00gamedevs.com/en/effects/fireworks-bloom/), [billowing airburst](https://00gamedevs.com/en/effects/billowing-airburst/), [white-hot fireburst](https://00gamedevs.com/en/effects/fire-explosion/) |
-| vortices | 4 | [leaf-swept vortex](https://00gamedevs.com/en/effects/wind-vortex/), [sand-swept vortex](https://00gamedevs.com/en/effects/dust-devil/), [flame-swept vortex](https://00gamedevs.com/en/effects/fire-vortex/), [runic ring vortex](https://00gamedevs.com/en/effects/energy-vortex/) |
-| smoke | 5 | [interactive ground fog](https://00gamedevs.com/en/effects/interactive-ground-fog/), [billowing smoke column](https://00gamedevs.com/en/effects/smoke-column/), [ground-hugging mist](https://00gamedevs.com/en/effects/ground-fog/), [rising steam jet](https://00gamedevs.com/en/effects/steam-jet/) |
-| shields | 4 | [aegis weave](https://00gamedevs.com/en/effects/aegis-weave/), [crystal ice shield](https://00gamedevs.com/en/effects/ice-shield-study/), [prismatic crystal block](https://00gamedevs.com/en/effects/prism-parry/), [prismatic crystal bulwark](https://00gamedevs.com/en/effects/prism-guard/) |
-| portals | 1 | [gate of astral tracery](https://00gamedevs.com/en/effects/astral-gate/) |
-| environment | 1 | [windswept meadow](https://00gamedevs.com/en/effects/painterly-grass/) |
-| screen effects | 2 | [impact frame](https://00gamedevs.com/en/effects/impact-frame/), [impact frame 2](https://00gamedevs.com/en/effects/impact-frame-2/) |
+every category lives in its own folder under [`effects/`](./effects/) with a visual thumbnail grid inside:
 
-all 100 effects with load ratings and install commands: [docs/CATALOG.md](./docs/CATALOG.md).
+| folder | count | examples |
+|---|---|---|
+| [projectiles/](./effects/projectiles/) | 10 | [blazing fireball](https://00gamedevs.com/en/effects/fireball/), [golden-bladed lightning arrow](https://00gamedevs.com/en/effects/electric-magic-arrow-strike/), [flame magic bolt](https://00gamedevs.com/en/effects/flame-magic-bolt/), [plasma dart](https://00gamedevs.com/en/effects/plasma-bolt/) |
+| [beams/](./effects/beams/) | 11 | [dark annihilation beam](https://00gamedevs.com/en/effects/dark-annihilation-beam/), [threadwoven beam](https://00gamedevs.com/en/effects/continuous-beam/), [ringpulse ray](https://00gamedevs.com/en/effects/pulse-beam/), [charged light cannon](https://00gamedevs.com/en/effects/charged-beam/) |
+| [area/](./effects/area/) | 45 | [precision sword rain](https://00gamedevs.com/en/effects/precision-sword-rain/), [golden chain rain](https://00gamedevs.com/en/effects/golden-chain-rain/), [darkchain sigil rupture](https://00gamedevs.com/en/effects/darkchain-detonation/), [rift-shattering slashes](https://00gamedevs.com/en/effects/dimensional-rend/) |
+| [explosions/](./effects/explosions/) | 17 | [stellar explosion magic](https://00gamedevs.com/en/effects/stellar-explosion/), [fireworks bloom](https://00gamedevs.com/en/effects/fireworks-bloom/), [billowing airburst](https://00gamedevs.com/en/effects/billowing-airburst/), [white-hot fireburst](https://00gamedevs.com/en/effects/fire-explosion/) |
+| [vortices/](./effects/vortices/) | 4 | [leaf-swept vortex](https://00gamedevs.com/en/effects/wind-vortex/), [sand-swept vortex](https://00gamedevs.com/en/effects/dust-devil/), [flame-swept vortex](https://00gamedevs.com/en/effects/fire-vortex/), [runic ring vortex](https://00gamedevs.com/en/effects/energy-vortex/) |
+| [smoke/](./effects/smoke/) | 5 | [interactive ground fog](https://00gamedevs.com/en/effects/interactive-ground-fog/), [billowing smoke column](https://00gamedevs.com/en/effects/smoke-column/), [ground-hugging mist](https://00gamedevs.com/en/effects/ground-fog/), [rising steam jet](https://00gamedevs.com/en/effects/steam-jet/) |
+| [shields/](./effects/shields/) | 4 | [aegis weave](https://00gamedevs.com/en/effects/aegis-weave/), [crystal ice shield](https://00gamedevs.com/en/effects/ice-shield-study/), [prismatic crystal block](https://00gamedevs.com/en/effects/prism-parry/), [prismatic crystal bulwark](https://00gamedevs.com/en/effects/prism-guard/) |
+| [portals/](./effects/portals/) | 1 | [gate of astral tracery](https://00gamedevs.com/en/effects/astral-gate/) |
+| [environment/](./effects/environment/) | 1 | [windswept meadow](https://00gamedevs.com/en/effects/painterly-grass/) |
+| [screen/](./effects/screen/) | 2 | [impact frame](https://00gamedevs.com/en/effects/impact-frame/), [impact frame 2](https://00gamedevs.com/en/effects/impact-frame-2/) |
+
+all 100 effects with visual thumbnails and install commands: [docs/CATALOG.md](./docs/CATALOG.md).
 
 ## use one.
 
-install the deduplicated package directly from github (or npm once published):
+install the deduplicated package directly from github:
 
 ```bash
 npm i github:00vchannel/00GameDevs-VFX-Library
 ```
 
-import any effect and drop it into your scene:
+import any effect by short name or category path and drop it into your scene:
 
 ```js
 import * as THREE from 'three';
@@ -57,11 +59,13 @@ if (fx.finished) {
 or copy a single self-contained `.js` file plus `.d.ts` types straight into your codebase with the zero-dependency cli:
 
 ```bash
-npx 00gamedevs-vfx add fireball --dir ./src/vfx
-npx 00gamedevs-vfx list --load low
-npx 00gamedevs-vfx search lightning
-npx 00gamedevs-vfx info black-hole
+npx github:00vchannel/00GameDevs-VFX-Library add fireball --dir ./src/vfx
+npx github:00vchannel/00GameDevs-VFX-Library list --school fire
+npx github:00vchannel/00GameDevs-VFX-Library search lightning
+npx github:00vchannel/00GameDevs-VFX-Library info black-hole
 ```
+
+cloned the repo? run `npm run preview` to open a minimal offline switcher for all 100 effects.
 
 <details>
 <summary>react three fiber</summary>
@@ -91,12 +95,12 @@ full wiring details for every contract: [docs/INTEGRATION.md](./docs/INTEGRATION
 
 ## how it works.
 
-- **deduplicated cores.** all 100 effects share 38 procedural runtime modules (~6 mb unpacked instead of 40+ mb of duplicated bundles) and tree-shake cleanly in vite, rollup, webpack, and esbuild.
+- **deduplicated cores.** all 100 effects share 38 procedural runtime modules in `runtime/` (~6 mb unpacked instead of 40+ mb of duplicated bundles) and tree-shake cleanly in vite, rollup, webpack, and esbuild.
 - **zero asset pipeline.** meshes, ribbons, procedural data textures, and glsl shaders are synthesized at runtime. no pngs, no blender exports, no external fetches.
 - **live parameters.** tint palettes and adjust size, speed, detail, density, quantity, or spread at runtime via `fx.setOptions(...)`.
 - **your loop, your rules.** effects expose `update(dt)`, `hit()`, `stop()`, `reset()`, `seek()`, and `dispose()`. they never spawn hidden animation loops or touch damage, collisions, or camera shake.
 - **render hooks where needed.** standard effects draw through plain `renderer.render`; glow and refraction effects expose `fx.render(renderer, scene, camera)`.
-- **types included.** every effect ships with matching `.d.ts` declarations.
+- **types included.** every effect ships with matching `.d.ts` declarations in `types/`, auto-resolved via `package.json`.
 
 ## load.
 

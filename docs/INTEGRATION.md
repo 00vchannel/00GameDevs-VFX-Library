@@ -7,10 +7,10 @@ all effects in `00gamedevs-vfx` target three.js `0.187.0` (`peerDependencies: { 
 copy a single self-contained file plus `.d.ts` types into your project:
 
 ```bash
-npx 00gamedevs-vfx add fireball --dir ./src/vfx
-npx 00gamedevs-vfx list --load low
-npx 00gamedevs-vfx search lightning
-npx 00gamedevs-vfx info black-hole
+npx github:00vchannel/00GameDevs-VFX-Library add fireball --dir ./src/vfx
+npx github:00vchannel/00GameDevs-VFX-Library list --school fire
+npx github:00vchannel/00GameDevs-VFX-Library search lightning
+npx github:00vchannel/00GameDevs-VFX-Library info black-hole
 ```
 
 or install the full deduplicated package:
@@ -24,6 +24,7 @@ npm i github:00vchannel/00GameDevs-VFX-Library
 ```js
 import * as THREE from 'three';
 import createBlackHole from '00gamedevs-vfx/effects/black-hole';
+// category path also works: '00gamedevs-vfx/effects/area/black-hole'
 
 const fx = createBlackHole({ size: 1.2, speed: 1.0 });
 fx.group.position.set(0, 2, 0);
@@ -41,7 +42,7 @@ function animate(dt) {
 
 ## special contracts.
 
-run `npx 00gamedevs-vfx info <id>` or check [CATALOG.md](./CATALOG.md) for per-effect hooks:
+run `npx github:00vchannel/00GameDevs-VFX-Library info <id>` or check [CATALOG.md](./CATALOG.md) for per-effect hooks:
 
 | contract | wiring | examples |
 |---|---|---|
@@ -55,6 +56,14 @@ run `npx 00gamedevs-vfx info <id>` or check [CATALOG.md](./CATALOG.md) for per-e
 
 see [`examples/react-three-fiber/EffectDemo.jsx`](../examples/react-three-fiber/EffectDemo.jsx) for a lifecycle-safe wrapper with `useMemo`, `useFrame`, and `dispose()`.
 
+## local preview after cloning.
+
+```bash
+git clone https://github.com/00vchannel/00GameDevs-VFX-Library.git
+cd 00GameDevs-VFX-Library
+npm run preview
+```
+
 ## ownership and lifecycle.
 
 - **your game owns gameplay.** damage, collisions, hit-stop, camera shake, cooldowns, and physics stay in your code.
@@ -67,4 +76,4 @@ see [`examples/react-three-fiber/EffectDemo.jsx`](../examples/react-three-fiber/
 
 newer effects are benchmarked on a desktop rtx 3090 at 1080p across three independent valid runs (peak-phase p95 frame-time delta averaged). earlier entries are labeled `quick-measured`, `estimated`, `assigned`, or `unassessed` in [CATALOG.md](./CATALOG.md).
 
-[gallery](https://00gamedevs.com/en/) · [repo](https://github.com/00vchannel/00GameDevs-VFX-Library)
+[gallery](https://00gamedevs.com/en/) · [effects](../effects/) · [repo](https://github.com/00vchannel/00GameDevs-VFX-Library)

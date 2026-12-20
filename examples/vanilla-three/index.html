@@ -3,8 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>00GameDevs VFX — Vanilla Three.js Example</title>
-  <style>html,body{margin:0;height:100%;overflow:hidden;background:#0e1116}</style>
+  <title>00GameDevs VFX — Local Preview</title>
+  <style>
+    html,body{margin:0;height:100%;overflow:hidden;background:#0b0e14;color:#e6edf3;font:13px/1.4 ui-monospace,Consolas,monospace}
+    #bar{position:fixed;top:12px;left:12px;right:12px;z-index:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;pointer-events:none}
+    #bar>*{pointer-events:auto;background:#141a24e6;color:#e6edf3;border:1px solid #2b3547;border-radius:6px;padding:6px 10px;font:inherit}
+    #bar button{cursor:pointer}
+    #bar button:hover{border-color:#ff7b80}
+    #status{color:#9aa8bd;border:0;background:transparent;padding-left:2px}
+  </style>
   <script type="importmap">
   {
     "imports": {
@@ -15,9 +22,14 @@
   </script>
 </head>
 <body>
+<div id="bar">
+  <select id="picker" aria-label="Select effect"></select>
+  <button id="replay" type="button">replay</button>
+  <span id="status">loading...</span>
+</div>
 <script type="module">
   import * as THREE from 'three';
-  import createBlackHole from '../../src/effects/black-hole.js';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -27,30 +39,106 @@
   document.body.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#0e1116');
-  const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 200);
-  camera.position.set(0, 3.2, 8.5);
-  camera.lookAt(0, 1.5, 0);
+  scene.background = new THREE.Color('#0b0e14');
+  const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 2000);
+  camera.position.set(0, 4.5, 13);
 
-  const grid = new THREE.GridHelper(24, 24, 0x2c3442, 0x1b212b);
-  scene.add(grid);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(0, 1.5, 0);
+  controls.enableDamping = true;
 
-  const fx = createBlackHole({ size: 1.0, speed: 1.0 });
-  scene.add(fx.group);
+  const grid = new THREE.GridHelper(32, 32, 0x263144, 0x161d29);
+  scene.add(grid, new THREE.AmbientLight(0x8899bb, 0.6));
+  const sun = new THREE.DirectionalLight(0xffffff, 0.9);
+  sun.position.set(8, 16, 10);
+  scene.add(sun);
 
-  const clock = new THREE.Clock();
+  const catalog = await fetch('/catalog.json').then((r) => r.json());
+  const picker = document.getElementById('picker');
+  const status = document.getElementById('status');
+
+  for (const item of catalog.effects) {
+    const opt = document.createElement('option');
+    opt.value = item.id;
+    opt.textContent = `${item.folder}/${item.id} (${item.loadLevel})`;
+    picker.appendChild(opt);
+  }
+
+  let active = null;
+  let activeMeta = null;
+  let dummyWeapon = null;
+
+  async function selectEffect(id) {
+    if (active) {
+      if (active.group) scene.remove(active.group);
+      try { active.dispose?.(); } catch {}
+      active = null;
+    }
+    if (dummyWeapon) {
+      scene.remove(dummyWeapon);
+      dummyWeapon.geometry.dispose();
+      dummyWeapon.material.dispose();
+      dummyWeapon = null;
+    }
+    activeMeta = catalog.effects.find((e) => e.id === id) || catalog.effects[0];
+    picker.value = activeMeta.id;
+    status.textContent = `loading ${activeMeta.id}...`;
+
+    const mod = await import('/' + activeMeta.file);
+    if (activeMeta.integrationType === 'postprocess') {
+      status.textContent = `${activeMeta.id} requires EffectComposer — see docs/INTEGRATION.md`;
+      return;
+    }
+    const fx = mod.default();
+    scene.add(fx.group);
+    if (activeMeta.id === 'interactive-ground-fog') {
+      fx.prepare?.(renderer);
+    }
+    if (activeMeta.hasAttachWeapon) {
+      dummyWeapon = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.2, 0.12), new THREE.MeshStandardMaterial({ color: 0x8b95a5 }));
+      dummyWeapon.position.set(0, 1.5, 0);
+      scene.add(dummyWeapon);
+      dummyWeapon.updateMatrixWorld(true);
+      fx.attachWeapon(dummyWeapon, { base: [0, -1, 0], tip: [0, 1.1, 0] });
+    }
+    active = fx;
+    status.textContent = `${activeMeta.name.en} · ${activeMeta.loadLevel}${activeMeta.requiredRenderHook ? ' · fx.render' : ''}`;
+  }
+
+  picker.addEventListener('change', () => selectEffect(picker.value));
+  document.getElementById('replay').addEventListener('click', () => { active?.reset?.(); });
+
+  const initial = new URLSearchParams(location.search).get('id') || 'black-hole';
+  await selectEffect(catalog.effects.some((e) => e.id === initial) ? initial : catalog.effects[0].id);
+
   addEventListener('resize', () => {
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(innerWidth, innerHeight);
   });
 
+  const clock = new THREE.Clock();
+  let t = 0;
   function animate() {
     requestAnimationFrame(animate);
     const dt = Math.min(clock.getDelta(), 0.05);
-    fx.update(dt);
-    if (fx.finished) fx.reset();
-    renderer.render(scene, camera);
+    t += dt;
+    controls.update();
+    if (dummyWeapon) {
+      dummyWeapon.rotation.z = Math.sin(t * 4) * 1.1;
+      dummyWeapon.rotation.y = t * 2.2;
+      dummyWeapon.updateMatrixWorld(true);
+    }
+    if (active) {
+      active.setCameraPosition?.(camera.position);
+      active.setCamera?.(camera);
+      active.update(dt, camera);
+      if (active.finished) active.reset?.();
+      if (typeof active.render === 'function') active.render(renderer, scene, camera);
+      else renderer.render(scene, camera);
+    } else {
+      renderer.render(scene, camera);
+    }
   }
   animate();
 </script>
