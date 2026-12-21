@@ -81,7 +81,7 @@ npx github:00vchannel/00GameDevs-VFX-Library info black-hole
 
 ## 負荷ランク
 
-[docs/CATALOG.md](./docs/CATALOG.md) に計測区分付きで掲載しています（正式 3 回 RTX 3090 1080p P95 実測 `28` 件、簡易計測 `61` 件、推定・割当 `10` 件、未計測 `1` 件）。
+[docs/CATALOG.md](./docs/CATALOG.md) に計測区分付きで掲載しています（正式 3 回 RTX 3090 1080p P95 実測 `28` 件、簡易計測 `60` 件、推定・割当 `11` 件、未計測 `1` 件）。
 
 - **軽量**（58）— 連続発射や多人数スキル向け
 - **標準**（39）— 通常のスキルや爆発演出向け

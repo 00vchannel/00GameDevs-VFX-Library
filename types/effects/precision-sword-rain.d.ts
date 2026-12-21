@@ -4,7 +4,7 @@
 import type * as THREE from 'three';
 
 export interface AssetOptions {
-  /** default: "#5ce1ff" | Overall effect color theme; automatically harmonizes blades, magic circles, shockwaves, and dissolve fire (default #5ce1ff keeps the authored cyan-gold palette). */
+  /** default: "#5ce1ff" | Primary color for blades, plunge beams, inner magic circles, shockwaves, and Act 3 closing dissolve shards & fire (default #5ce1ff with #ffca3a preserves the authored cyan-gold palette). */
   color?: string;
   /** default: 1 | range: 0.25..2 */
   size?: number;
@@ -24,6 +24,8 @@ export interface AssetOptions {
   dissolveDrift?: number;
   /** default: 1 | range: 0..2.2 | Built-in calibrated Level-2 selective linear glow strength (0-2.2, default 1.0); 0 disables offscreen glow passes. */
   glowIntensity?: number;
+  /** default: "#ffca3a" | Independent accent color for the 40 outer magic circle rings, sword crossguards/hilts, and orbital dome arcs (default #ffca3a). */
+  secondaryColor?: string;
   /** default: "high" */
   quality?: "high" | "medium" | "low";
 }

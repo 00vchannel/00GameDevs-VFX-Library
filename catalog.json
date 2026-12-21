@@ -146,9 +146,9 @@
   },
   "statusCounts": {
     "measured": 28,
-    "quick-measured": 61,
+    "quick-measured": 60,
     "estimated": 3,
-    "assigned": 7,
+    "assigned": 8,
     "unassessed": 1
   },
   "assets": [
@@ -200,7 +200,7 @@
         "zh": "霜晶飛矢",
         "ja": "氷晶の矢"
       },
-      "summary": "A cluster of sharp ice flies forward, shedding little ice pieces and frost.",
+      "summary": "A frost circle forges a crystal dart that streaks across the air, erupts into an ice crown and spreading frost on impact, then melts into sparkling dust.",
       "category": "projectile",
       "schools": [
         "ice"
@@ -208,7 +208,7 @@
       "loadLevel": "low",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
-      "bytes": 628055
+      "bytes": 170649
     },
     {
       "kind": "effect",
@@ -2140,7 +2140,7 @@
       "loadLevel": "medium",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
-      "bytes": 150375
+      "bytes": 152435
     }
   ],
   "effects": [
@@ -2215,14 +2215,14 @@
         "ice"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
+      "loadStatus": "assigned",
       "scoreMs": null,
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
-      "runtimeModule": "legacy",
+      "runtimeModule": "iceShard",
       "addons": [],
-      "updatedDate": "2026-11-03",
+      "updatedDate": "2026-12-21",
       "pageUrls": {
         "en": "https://00gamedevs.com/en/effects/ice-shard/",
         "zh": "https://00gamedevs.com/zh-TW/effects/ice-shard/",
@@ -5037,7 +5037,7 @@
       "hasAttachWeapon": false,
       "runtimeModule": "precisionSwordRain",
       "addons": [],
-      "updatedDate": "2026-12-20",
+      "updatedDate": "2026-12-21",
       "pageUrls": {
         "en": "https://00gamedevs.com/en/effects/precision-sword-rain/",
         "zh": "https://00gamedevs.com/zh-TW/effects/precision-sword-rain/",
@@ -5269,29 +5269,24 @@
         "ja": "氷晶の矢"
       },
       "description": {
-        "zh": "一簇尖冰向前飛，身後掉落旋轉的小冰塊與細霜。",
-        "en": "A cluster of sharp ice flies forward, shedding little ice pieces and frost."
+        "zh": "六角冰陣凝聚霜晶飛矢高速破空，落地炸開綻放冰冠、星芒與蔓延地霜，最後碎成冰塵消散。",
+        "en": "A frost circle forges a crystal dart that streaks across the air, erupts into an ice crown and spreading frost on impact, then melts into sparkling dust."
       },
       "category": "projectile",
       "schools": [
         "ice"
       ],
-      "tags": "冰 魔法 射擊 冰晶彈 Ice shard",
+      "tags": "冰 魔法 射擊 冰晶彈 冰矛 冰冠 地霜 爆發 Ice shard Frostcrystal Dart",
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
+        "status": "assigned",
         "reason": {
-          "zh": "實體冰晶搭配批次碎屑與少量尾跡，沒有場景取樣。",
-          "en": "Solid ice geometry uses batched debris and a small trail, without scene sampling."
+          "zh": "依使用者指定列為輕量；修補資源釋放前同版三輪實測平均 0.310 毫秒。",
+          "en": "Assigned low by user request; prior identical visual build averaged 0.310 ms across three desktop rounds before the teardown pool fix."
         }
       },
       "parameters": {
-        "color": {
-          "type": "color",
-          "default": "#b3dcff",
-          "format": "#RRGGBB"
-        },
         "size": {
           "min": 0.25,
           "max": 2,
@@ -5302,23 +5297,102 @@
           "max": 2,
           "default": 1
         },
-        "detail": {
-          "min": 0.25,
-          "max": 2,
-          "default": 1
-        },
         "density": {
-          "min": 0.125,
+          "type": "number",
+          "min": 0.25,
           "max": 1,
-          "default": 0.5
+          "default": 1,
+          "meaning": "Decorative ice chip, ballistic shrapnel, cryo-vapor, and snowflake diamond dust density multiplier (0.25-1.00, default 1.00); main lance and bloom crown remain intact."
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.45,
+          "max": 1.85,
+          "default": 1.05,
+          "meaning": "Overall luminance multiplier across the frost sigil, crystal lance, impact bloom crown, and glowing ground frost cracks (0.45-1.85, default 1.05)."
+        },
+        "crystalSharpness": {
+          "type": "number",
+          "min": 0.4,
+          "max": 1.85,
+          "default": 1.15,
+          "meaning": "Crystal facet bevel contrast and specular sharpness multiplier on the lance and 18-spire bloom crown (0.40-1.85, default 1.15)."
+        },
+        "trailIntensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1.8,
+          "default": 1,
+          "meaning": "Helical frost ribbon, Mach bow wake, and ground rime trail intensity multiplier (0.00-1.80, default 1.00); 0 hides the flight wake."
+        },
+        "impactScale": {
+          "type": "number",
+          "min": 0.5,
+          "max": 1.7,
+          "default": 1,
+          "meaning": "Independent scale multiplier for the impact crystal bloom crown and obsidian frost crater without altering flight distance (0.50-1.70, default 1.00)."
+        },
+        "glowIntensity": {
+          "type": "number",
+          "min": 0,
+          "max": 2.2,
+          "default": 1,
+          "meaning": "Single-pass volumetric optical aura intensity around the frost sigil, flying dart, and impact core (0.00-2.20, default 1.00); 0 disables optical aura sprites."
+        },
+        "colorCore": {
+          "type": "color",
+          "default": "#f2fdff",
+          "format": "#RRGGBB",
+          "meaning": "White-hot crystal core, bevel specular highlight, and impact starburst heart color."
+        },
+        "colorPrimary": {
+          "type": "color",
+          "default": "#4ee8ff",
+          "format": "#RRGGBB",
+          "meaning": "Primary glacial cyan crystal edge, helical ribbon, and frost rune color."
+        },
+        "colorMid": {
+          "type": "color",
+          "default": "#1070e8",
+          "format": "#RRGGBB",
+          "meaning": "Mid-tone glacial cobalt crystal body and translucent refracted interior color."
+        },
+        "colorDeep": {
+          "type": "color",
+          "default": "#061b4d",
+          "format": "#RRGGBB",
+          "meaning": "Deep abyssal navy obsidian crater shadow and dark crystal core absorption color."
+        },
+        "colorAccent": {
+          "type": "color",
+          "default": "#8b5cf6",
+          "format": "#RRGGBB",
+          "meaning": "Aurora violet iridescent dispersion rim and secondary energy arc accent color."
+        },
+        "quality": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "default": "high"
         }
       },
       "defaultOptions": {
-        "color": "#b3dcff",
         "size": 1,
-        "density": 0.5,
         "speed": 1,
-        "detail": 1
+        "intensity": 1.05,
+        "crystalSharpness": 1.15,
+        "trailIntensity": 1,
+        "impactScale": 1,
+        "density": 1,
+        "glowIntensity": 1,
+        "colorCore": "#f2fdff",
+        "colorPrimary": "#4ee8ff",
+        "colorMid": "#1070e8",
+        "colorDeep": "#061b4d",
+        "colorAccent": "#8b5cf6",
+        "quality": "high"
       },
       "dependencies": {
         "three": "0.187.0",
@@ -5329,19 +5403,37 @@
         "factory": "default: createVFX",
         "methods": [
           "update",
-          "stop",
-          "hit",
           "reset",
           "dispose",
           "setOptions",
-          "setDirection"
+          "seek",
+          "aim",
+          "recycle",
+          "prewarm"
         ],
-        "playback": "continuous",
+        "playback": "single-shot",
         "lifecycle": {
-          "start": 0.35,
-          "end": 0.8
+          "start": 0.85,
+          "end": 1.45
         },
-        "notes": "See integration guide and per-asset header for coordinate spaces and exceptions."
+        "notes": "Zero-FBO single-pass 18-layer glacial projectile VFX (only 5-7 active draw calls). Add fx.group at ground level (+Y up), call fx.update(deltaSeconds), and render normally with plain renderer.render(scene,camera) or any EffectComposer pipeline. Use fx.aim(origin, target, { scaleToDistance, groundY }) to orient casts between arbitrary 3D world points while keeping ground frost decals flush on groundY, and fx.recycle(options) for zero-allocation pool reuse. Deterministic 4.8-second 4-act timeline at speed 1: 6-fold cryo-forge sigil & sculpted lance assembly (0-0.85s), hypersonic flight with helical frost ribbons, vapor plumes, ice chips & ground rime wake (0.85-2.15s), piercing impact burst with starburst core, 18-spire radial crystal bloom crown, ballistic ice shrapnel & curved obsidian frost crater (2.15-3.35s), and diamond-dust sublimation (3.35-4.80s). seek(seconds) scrubs deterministically; reset() replays; dispose() frees owned GPU resources. 100% WebGL1 & WebGL2 safe; procedural DataTextures only; no camera shake, offscreen FBOs, or external assets.",
+        "preparation": "Optionally await fx.prewarm(renderer,camera,scene) during loading for zero first-cast stutter.",
+        "properties": [
+          "group",
+          "settings",
+          "lifecycle",
+          "phase",
+          "finished",
+          "elapsed",
+          "duration"
+        ],
+        "duration": 4.8,
+        "timeUnit": "seconds",
+        "plane": "XZ",
+        "up": "+Y",
+        "forward": "+X",
+        "origin": "ground-midpoint",
+        "layerTypes": 18
       },
       "pageUrls": {
         "en": "https://00gamedevs.com/en/effects/ice-shard/",
@@ -5350,12 +5442,12 @@
       },
       "download": {
         "url": "/downloads/effects/ice-shard.js",
-        "bytes": 628055,
-        "sha256": "1e4435794dfacfaea3852ca748dc14f6440d17ad1112ebba46c84913ceb02861"
+        "bytes": 170649,
+        "sha256": "a5e2a53fbb8cddd0a47fda275fc145620dede2cfd31f8fe2e610f364c0ac3ff1"
       },
       "minimalSnippet": "import createVFX from '00gamedevs-vfx/effects/ice-shard';\n\nconst fx = createVFX();\nscene.add(fx.group);\n\n// In your existing animation loop:\nfx.update(deltaSeconds);\nrenderer.render(scene, camera);\n// Dispose when finished: if (fx.finished) { scene.remove(fx.group); fx.dispose(); }",
-      "updatedDate": "2026-11-03",
-      "contentVersion": "c04d9c1bfa005a11"
+      "updatedDate": "2026-12-21",
+      "contentVersion": "f66fa2797431ed5f"
     },
     "arcane-missile": {
       "schemaVersion": 2,
@@ -16578,7 +16670,7 @@
           "type": "color",
           "default": "#5ce1ff",
           "format": "#RRGGBB",
-          "meaning": "Overall effect color theme; automatically harmonizes blades, magic circles, shockwaves, and dissolve fire (default #5ce1ff keeps the authored cyan-gold palette)."
+          "meaning": "Primary color for blades, plunge beams, inner magic circles, shockwaves, and Act 3 closing dissolve shards & fire (default #5ce1ff with #ffca3a preserves the authored cyan-gold palette)."
         },
         "size": {
           "min": 0.25,
@@ -16639,6 +16731,12 @@
           "default": 1,
           "meaning": "Built-in calibrated Level-2 selective linear glow strength (0-2.2, default 1.0); 0 disables offscreen glow passes."
         },
+        "secondaryColor": {
+          "type": "color",
+          "default": "#ffca3a",
+          "format": "#RRGGBB",
+          "meaning": "Independent accent color for the 40 outer magic circle rings, sword crossguards/hilts, and orbital dome arcs (default #ffca3a)."
+        },
         "quality": {
           "enum": [
             "high",
@@ -16650,6 +16748,7 @@
       },
       "defaultOptions": {
         "color": "#5ce1ff",
+        "secondaryColor": "#ffca3a",
         "size": 1,
         "speed": 1,
         "swordScale": 1.15,
@@ -16708,12 +16807,12 @@
       },
       "download": {
         "url": "/downloads/effects/precision-sword-rain.js",
-        "bytes": 150375,
-        "sha256": "6125ab1ab0da7182cb1184124b9a0023505b0673a51596cab71d52b5c6cbb37c"
+        "bytes": 152435,
+        "sha256": "c4d03aecbebd6574746662064177146502bbf7825352a28342ae53f2c3aa7b65"
       },
       "minimalSnippet": "import createVFX from '00gamedevs-vfx/effects/precision-sword-rain';\n\nconst fx = createVFX();\nscene.add(fx.group);\n\n// In your existing animation loop:\nfx.update(deltaSeconds);\nfx.render(renderer, scene, camera); // replaces renderer.render\n// Dispose when finished: if (fx.finished) { scene.remove(fx.group); fx.dispose(); }",
-      "updatedDate": "2026-12-20",
-      "contentVersion": "5546d2342717cb02"
+      "updatedDate": "2026-12-21",
+      "contentVersion": "99f072268081b7f6"
     }
   }
 }

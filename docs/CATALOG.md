@@ -36,7 +36,7 @@ load key: `low` / `medium` / `high` / `unassessed` · `(p95)` 3-run desktop rtx 
 |---|---|---|---|---|---|
 | 01 | [blazing fireball](https://00gamedevs.com/en/effects/fireball/) | [`fireball.js`](../effects/projectiles/fireball.js) | medium (quick) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add fireball` |
 | 02 | [plasma dart](https://00gamedevs.com/en/effects/plasma-bolt/) | [`plasma-bolt.js`](../effects/projectiles/plasma-bolt.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add plasma-bolt` |
-| 03 | [frostcrystal dart](https://00gamedevs.com/en/effects/ice-shard/) | [`ice-shard.js`](../effects/projectiles/ice-shard.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shard` |
+| 03 | [frostcrystal dart](https://00gamedevs.com/en/effects/ice-shard/) | [`ice-shard.js`](../effects/projectiles/ice-shard.js) | low (est.) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shard` |
 | 04 | [runic crystal missiles](https://00gamedevs.com/en/effects/arcane-missile/) | [`arcane-missile.js`](../effects/projectiles/arcane-missile.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add arcane-missile` |
 | 26 | [crystal-toothed ice wheel](https://00gamedevs.com/en/effects/frost-wheel/) | [`frost-wheel.js`](../effects/projectiles/frost-wheel.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add frost-wheel` |
 | 32 | [afterimage glaive](https://00gamedevs.com/en/effects/shadow-glaive/) | [`shadow-glaive.js`](../effects/projectiles/shadow-glaive.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add shadow-glaive` |

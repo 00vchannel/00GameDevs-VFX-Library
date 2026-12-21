@@ -29,7 +29,7 @@
 |---|---|---|---|---|
 | [blazing fireball](https://00gamedevs.com/en/effects/fireball/) | [`fireball.js`](./fireball.js) | medium (quick) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add fireball` |
 | [plasma dart](https://00gamedevs.com/en/effects/plasma-bolt/) | [`plasma-bolt.js`](./plasma-bolt.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add plasma-bolt` |
-| [frostcrystal dart](https://00gamedevs.com/en/effects/ice-shard/) | [`ice-shard.js`](./ice-shard.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shard` |
+| [frostcrystal dart](https://00gamedevs.com/en/effects/ice-shard/) | [`ice-shard.js`](./ice-shard.js) | low (est.) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shard` |
 | [runic crystal missiles](https://00gamedevs.com/en/effects/arcane-missile/) | [`arcane-missile.js`](./arcane-missile.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add arcane-missile` |
 | [crystal-toothed ice wheel](https://00gamedevs.com/en/effects/frost-wheel/) | [`frost-wheel.js`](./frost-wheel.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add frost-wheel` |
 | [afterimage glaive](https://00gamedevs.com/en/effects/shadow-glaive/) | [`shadow-glaive.js`](./shadow-glaive.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add shadow-glaive` |

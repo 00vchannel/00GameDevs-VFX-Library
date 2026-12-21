@@ -104,7 +104,7 @@ full wiring details for every contract: [docs/INTEGRATION.md](./docs/INTEGRATION
 
 ## load.
 
-every effect carries a gpu load label in [docs/CATALOG.md](./docs/CATALOG.md). provenance is stated per effect: `28` formal 3-run desktop rtx 3090 1080p p95 benchmarks, `61` quick-measured, `10` estimated/assigned, and `1` unassessed.
+every effect carries a gpu load label in [docs/CATALOG.md](./docs/CATALOG.md). provenance is stated per effect: `28` formal 3-run desktop rtx 3090 1080p p95 benchmarks, `60` quick-measured, `11` estimated/assigned, and `1` unassessed.
 
 - **low** (58) — rapid projectiles, frequent hits, multi-unit casts
 - **medium** (39) — general skills, bursts, and combat loops

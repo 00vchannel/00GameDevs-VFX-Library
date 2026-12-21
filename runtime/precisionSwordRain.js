@@ -90,6 +90,7 @@ three = __toESM(three, 1);
 	const SWORD_COUNT = 40;
 	const PRECISION_SWORD_RAIN_DEFAULTS = Object.freeze({
 		color: "#5ce1ff",
+		secondaryColor: "#ffca3a",
 		size: 1,
 		speed: 1,
 		swordScale: 1.15,
@@ -119,48 +120,86 @@ three = __toESM(three, 1);
 		const t = clamp(x, 0, 1);
 		return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t);
 	}
-	const _paletteHsl = {
-		h: 0,
-		s: 0,
-		l: 0
-	};
-	const _paletteCol = new three.Color();
-	function derivePrecisionSwordRainPalette(hex) {
-		const clean = hexColor(hex, PRECISION_SWORD_RAIN_DEFAULTS.color).toLowerCase();
-		if (clean === "#5ce1ff") return {
+	function hexToSrgbHsl(hex) {
+		const n = parseInt(hex.slice(1), 16);
+		const r = (n >> 16 & 255) / 255;
+		const g = (n >> 8 & 255) / 255;
+		const b = (n & 255) / 255;
+		const max = Math.max(r, g, b), min = Math.min(r, g, b);
+		const l = (max + min) * .5;
+		let h = 0, s = 0;
+		if (max !== min) {
+			const d = max - min;
+			s = l > .5 ? d / (2 - max - min) : d / (max + min);
+			if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+			else if (max === g) h = (b - r) / d + 2;
+			else h = (r - g) / d + 4;
+			h /= 6;
+		}
+		return {
+			h,
+			s,
+			l
+		};
+	}
+	function srgbHslToHex(h, s, l) {
+		const hue = (h % 1 + 1) % 1;
+		const sat = clamp(s, 0, 1);
+		const lig = clamp(l, 0, 1);
+		let r, g, b;
+		if (sat <= 1e-4) r = g = b = lig;
+		else {
+			const q = lig < .5 ? lig * (1 + sat) : lig + sat - lig * sat;
+			const p = 2 * lig - q;
+			const hue2rgb = (t) => {
+				let tt = t;
+				if (tt < 0) tt += 1;
+				if (tt > 1) tt -= 1;
+				if (tt < 1 / 6) return p + (q - p) * 6 * tt;
+				if (tt < 1 / 2) return q;
+				if (tt < 2 / 3) return p + (q - p) * (2 / 3 - tt) * 6;
+				return p;
+			};
+			r = hue2rgb(hue + 1 / 3);
+			g = hue2rgb(hue);
+			b = hue2rgb(hue - 1 / 3);
+		}
+		const toHex = (v) => Math.round(clamp(v, 0, 1) * 255).toString(16).padStart(2, "0");
+		return "#" + toHex(r) + toHex(g) + toHex(b);
+	}
+	function derivePrecisionSwordRainPalette(colorHex, secondaryHex) {
+		const primary = hexColor(colorHex, PRECISION_SWORD_RAIN_DEFAULTS.color).toLowerCase();
+		const accent = hexColor(secondaryHex, PRECISION_SWORD_RAIN_DEFAULTS.secondaryColor).toLowerCase();
+		if (primary === "#5ce1ff" && accent === "#ffca3a") return {
 			core: "#fffdf4",
 			primary: "#5ce1ff",
 			accent: "#ffca3a",
 			deep: "#1d3ce0",
-			spark: "#ffd046"
+			spark: "#ffd046",
+			dissolveDeep: "#d48212"
 		};
-		_paletteCol.set(clean).getHSL(_paletteHsl);
-		const { h, s, l } = _paletteHsl;
+		const { h, s, l } = hexToSrgbHsl(primary);
 		const isNeutral = s < .08;
-		const sat = isNeutral ? s : clamp(Math.max(s, .72), .72, 1);
-		const primL = clamp(l, .48, .68);
-		const accentH = isNeutral ? .115 : (h + .088) % 1;
-		const accentS = isNeutral ? .28 : clamp(sat * .96, .68, 1);
-		const accentL = clamp(primL + .08, .56, .74);
-		const deepH = (h - .055 + 1) % 1;
-		const deepS = isNeutral ? s : clamp(sat, .72, 1);
-		const deepL = isNeutral ? clamp(l * .45, .18, .42) : clamp(primL * .55, .26, .4);
-		const sparkH = isNeutral ? .11 : (h + .055) % 1;
-		const sparkS = isNeutral ? .22 : clamp(sat, .78, 1);
-		const sparkL = clamp(primL + .1, .58, .76);
-		const coreS = isNeutral ? 0 : Math.min(.32, sat * .35);
+		let deep;
+		if (primary === "#5ce1ff") deep = "#1d3ce0";
+		else deep = srgbHslToHex(isNeutral ? .62 : (h - .032 + 1) % 1, isNeutral ? .16 : clamp(Math.max(s, .88), .88, 1), isNeutral ? clamp(l * .34, .12, .28) : clamp(l * .42, .14, .24));
+		const core = srgbHslToHex(h, isNeutral ? 0 : clamp(Math.max(s, .94), .94, 1), isNeutral ? clamp(l + .12, .82, .96) : clamp(l + .09, .54, .64));
+		const spark = srgbHslToHex(isNeutral ? h : (h + .025) % 1, isNeutral ? s : clamp(Math.max(s, .92), .92, 1), isNeutral ? clamp(l + .08, .76, .94) : clamp(l + .04, .48, .58));
+		const dissolveDeep = srgbHslToHex(isNeutral ? h : (h - .018 + 1) % 1, isNeutral ? s : clamp(Math.max(s, .9), .9, 1), isNeutral ? clamp(l * .45, .2, .38) : clamp(l * .54, .2, .3));
 		return {
-			core: "#" + _paletteCol.setHSL(h, coreS, .96).getHexString(),
-			primary: "#" + _paletteCol.setHSL(h, sat, primL).getHexString(),
-			accent: "#" + _paletteCol.setHSL(accentH, accentS, accentL).getHexString(),
-			deep: "#" + _paletteCol.setHSL(deepH, deepS, deepL).getHexString(),
-			spark: "#" + _paletteCol.setHSL(sparkH, sparkS, sparkL).getHexString()
+			core,
+			primary,
+			accent,
+			deep,
+			spark,
+			dissolveDeep
 		};
 	}
 	function normalizePrecisionSwordRainOptions(options = {}) {
 		const q = options.quality === "low" || options.quality === "medium" ? options.quality : "high";
 		return {
 			color: hexColor(options.color, PRECISION_SWORD_RAIN_DEFAULTS.color),
+			secondaryColor: hexColor(options.secondaryColor, PRECISION_SWORD_RAIN_DEFAULTS.secondaryColor),
 			size: finiteRange(options.size, .25, 2, PRECISION_SWORD_RAIN_DEFAULTS.size),
 			speed: finiteRange(options.speed, .25, 2, PRECISION_SWORD_RAIN_DEFAULTS.speed),
 			swordScale: finiteRange(options.swordScale, .45, 1.65, PRECISION_SWORD_RAIN_DEFAULTS.swordScale),
@@ -1684,12 +1723,13 @@ void main() {
 		const rootGroup = new three.Group();
 		rootGroup.name = spec.id;
 		const SWORD_LEN = 2.9;
-		const initialPalette = derivePrecisionSwordRainPalette(settings.color);
+		const initialPalette = derivePrecisionSwordRainPalette(settings.color, settings.secondaryColor);
 		const uCoreColor = { value: new three.Color(initialPalette.core) };
 		const uPrimaryColor = { value: new three.Color(initialPalette.primary) };
 		const uAccentColor = { value: new three.Color(initialPalette.accent) };
 		const uDeepColor = { value: new three.Color(initialPalette.deep) };
 		const uSparkColor = { value: new three.Color(initialPalette.spark) };
+		const uDissolveDeep = { value: new three.Color(initialPalette.dissolveDeep) };
 		const uIntensity = { value: settings.intensity };
 		const uTime = { value: 0 };
 		const uPortalAtlas = { value: shared.portalAtlas };
@@ -1702,6 +1742,7 @@ void main() {
 			uAccentColor,
 			uDeepColor,
 			uSparkColor,
+			uDissolveDeep,
 			uIntensity,
 			uNoiseTex
 		});
@@ -2079,6 +2120,7 @@ void main() {
       uniform vec3 uAccentColor;
       uniform vec3 uDeepColor;
       uniform vec3 uSparkColor;
+      uniform vec3 uDissolveDeep;
       uniform float uIntensity;
       uniform sampler2D uNoiseTex;
 
@@ -2147,38 +2189,38 @@ void main() {
           vec3 midBevel = mix(uDeepColor * 0.82, uPrimaryColor * 0.92, facetBand);
           vec3 edgeShade = mix(darkBevel, midBevel, smoothstep(0.08, 0.48, spineFactor));
           float fullerCore = smoothstep(0.76, 0.98, spineFactor);
-          col = mix(edgeShade, uCoreColor * 1.15, fullerCore * (0.62 + 0.18 * flowWave));
-          col += uPrimaryColor * (0.22 + 0.18 * ndl2) * rimLight;
-          col = mix(col, uCoreColor * 1.22, tipHot * 0.42);
+          col = mix(edgeShade, mix(uPrimaryColor * 1.24, uCoreColor * 1.16, 0.45), fullerCore * (0.62 + 0.18 * flowWave));
+          col += uPrimaryColor * (0.24 + 0.20 * ndl2) * rimLight;
+          col = mix(col, mix(uPrimaryColor * 1.28, uCoreColor * 1.20, 0.42), tipHot * 0.42);
           float runeZone = smoothstep(0.56, 0.67, along) * smoothstep(0.74, 0.68, along);
           float runeDash = smoothstep(0.55, 0.85, sin(along * 52.0 + seed * 12.0));
           col += uAccentColor * runeZone * runeDash * 0.48;
         } else if (vPart < 1.5) {
           vec3 goldShadow = uAccentColor * 0.24 + uDeepColor * 0.08;
           vec3 goldMid = uAccentColor * 0.90;
-          vec3 goldSpec = mix(uAccentColor, uCoreColor, 0.58) * 1.24;
+          vec3 goldSpec = mix(uAccentColor, uCoreColor, 0.32) * 1.22;
           col = mix(goldShadow, goldMid, facetBand);
           col = mix(col, goldSpec, smoothstep(0.66, 0.94, ndl1) * 0.68 + rimLight * 0.36);
         } else {
-          col = mix(uPrimaryColor * 1.05, uCoreColor * 1.40, 0.50 + 0.45 * rimLight);
+          col = mix(uPrimaryColor * 1.08, mix(uPrimaryColor * 1.32, uCoreColor * 1.24, 0.45), 0.50 + 0.45 * rimLight);
         }
 
         float groundSeam = smoothstep(0.18, 0.0, vWorldPos.y) * smoothstep(0.95, 0.99, reveal);
         col += uAccentColor * groundSeam * 0.55;
 
         if (!gl_FrontFacing) {
-          col = mix(uAccentColor * 1.15, uSparkColor * 1.38, 0.55);
+          col = mix(uDissolveDeep * 1.25, uSparkColor * 1.38, 0.58);
         }
 
-        col += mix(uPrimaryColor, uAccentColor, 0.42) * chargeFlash * 0.52;
-        col += mix(uAccentColor, uCoreColor, 0.48) * emergeRim * 1.22;
+        col += mix(uPrimaryColor, uAccentColor, 0.36) * chargeFlash * 0.52;
+        col += mix(uPrimaryColor, uCoreColor, 0.38) * emergeRim * 1.15;
 
         if (goldenWash > 0.001) {
-          vec3 deepGold = uAccentColor * 0.85 + vec3(0.18, 0.06, 0.0);
-          vec3 brightGold = uSparkColor * 1.32;
-          vec3 moltenGoldRim = mix(deepGold * 1.25, brightGold + uAccentColor * 0.35, smoothstep(0.25, 0.85, dissolveRim));
-          col = mix(col, mix(deepGold, uSparkColor * 1.12, facetBand), goldenWash * 0.72);
-          col = mix(col, moltenGoldRim, dissolveRim * 0.96);
+          vec3 deepDissolve = uDissolveDeep * 1.12;
+          vec3 brightDissolve = uSparkColor * 1.34;
+          vec3 moltenRim = mix(deepDissolve * 1.28, brightDissolve + uCoreColor * 0.18, smoothstep(0.25, 0.85, dissolveRim));
+          col = mix(col, mix(deepDissolve, uSparkColor * 1.14, facetBand), goldenWash * 0.72);
+          col = mix(col, moltenRim, dissolveRim * 0.96);
         }
 
         col *= uIntensity;
@@ -2237,6 +2279,7 @@ void main() {
       uniform vec3 uAccentColor;
       uniform vec3 uDeepColor;
       uniform vec3 uSparkColor;
+      uniform vec3 uDissolveDeep;
       uniform float uIntensity;
       uniform sampler2D uNoiseTex;
 
@@ -2295,8 +2338,8 @@ void main() {
 
         vec3 baseCol = mix(uDeepColor, uPrimaryColor, smoothstep(0.15, 0.70, softAura));
         baseCol = mix(baseCol, uAccentColor * 1.15, guardFlare * 0.65);
-        baseCol = mix(baseCol, uCoreColor * 1.12, clamp(razorEdge * 0.40 + tipPoint * 0.65, 0.0, 1.0));
-        vec3 goldAura = mix(uAccentColor * 1.15, uSparkColor * 1.30, smoothstep(0.2, 0.8, softAura + dEdge));
+        baseCol = mix(baseCol, mix(uPrimaryColor * 1.26, uCoreColor * 1.14, 0.40), clamp(razorEdge * 0.40 + tipPoint * 0.60, 0.0, 1.0));
+        vec3 goldAura = mix(uDissolveDeep * 1.18, uSparkColor * 1.32, smoothstep(0.2, 0.8, softAura + dEdge));
         vec3 col = mix(baseCol, goldAura, goldMode) * uIntensity * 0.78;
 
         gl_FragColor = vec4(col * alpha, alpha);
@@ -2336,6 +2379,7 @@ void main() {
       uniform vec3 uAccentColor;
       uniform vec3 uDeepColor;
       uniform vec3 uSparkColor;
+      uniform vec3 uDissolveDeep;
       uniform float uIntensity;
       uniform sampler2D uPortalAtlas;
       varying vec2 vUv;
@@ -2367,23 +2411,24 @@ void main() {
 
         float satMask = smoothstep(0.08, 0.42, texGold.b);
         float satJewel = smoothstep(0.62, 0.92, texGold.b);
-        float centerRift = exp(-r * r * 14.0);
+        float centerRift = exp(-r * r * 20.0);
 
         float goldLift = smoothstep(0.03, 0.72, texGold.r);
         float goldMask = clamp(goldLift * 1.28, 0.0, 1.38);
-        float cyanMask = clamp(smoothstep(0.03, 0.78, rawCyan) * (1.0 - satMask * 0.88) * 1.12 + centerRift * 0.95, 0.0, 1.35);
+        float cyanMask = clamp(smoothstep(0.03, 0.78, rawCyan) * (1.0 - satMask * 0.88) * 1.16 + centerRift * 0.58, 0.0, 1.32);
 
-        float darkDisc = smoothstep(0.954, 0.880, r) * (0.44 + 0.22 * exp(-r * r * 3.2));
+        float darkDisc = smoothstep(0.954, 0.880, r) * (0.48 + 0.22 * exp(-r * r * 3.2));
         float lineEnergy = clamp(goldMask + cyanMask, 0.0, 1.0);
         float edgeCut = smoothstep(0.995, 0.962, r);
-        float alpha = clamp((lineEnergy * 0.98 + darkDisc * 0.68) * edgeCut * openA, 0.0, 0.98);
+        float alpha = clamp((lineEnergy * 0.98 + darkDisc * 0.72) * edgeCut * openA, 0.0, 0.98);
         if (alpha < 0.006) discard;
 
-        vec3 voidBg = uDeepColor * 0.22 + vec3(0.015, 0.022, 0.055);
-        vec3 col = mix(voidBg, uPrimaryColor * 1.18, clamp(cyanMask * 0.90, 0.0, 1.0));
-        col = mix(col, mix(uAccentColor * 1.18, uSparkColor * 1.34, 0.45), clamp(goldMask * 0.92, 0.0, 1.0));
-        col += uCoreColor * (satJewel * 0.55 + centerRift * 0.52 + pulse * 0.58 + rawCyan * centerRift * 0.30);
-        col *= uIntensity * 0.96;
+        vec3 voidBg = uDeepColor * 0.24;
+        vec3 col = mix(voidBg, uPrimaryColor * 1.24, clamp(cyanMask * 0.94, 0.0, 1.0));
+        col = mix(col, uAccentColor * 1.22, clamp(goldMask * 0.94, 0.0, 1.0));
+        col += uPrimaryColor * (centerRift * 0.42 + rawCyan * centerRift * 0.32);
+        col += uCoreColor * (satJewel * 0.26 + exp(-r * r * 68.0) * 0.14);
+        col *= uIntensity * (0.96 + pulse * 0.34);
 
         gl_FragColor = vec4(col, alpha);
         #include <colorspace_fragment>
@@ -2419,7 +2464,7 @@ void main() {
 			fragmentShader: `
       uniform vec3 uCoreColor;
       uniform vec3 uPrimaryColor;
-      uniform vec3 uSparkColor;
+      uniform vec3 uAccentColor;
       uniform float uIntensity;
       uniform sampler2D uRadialAtlas;
       varying vec2 vUv;
@@ -2446,8 +2491,8 @@ void main() {
         float alpha = pat * smoothstep(0.25, 0.22, r2) * openA * 0.90;
         if (alpha < 0.005) discard;
 
-        vec3 col = mix(uPrimaryColor * 1.18, uSparkColor * 1.32, clamp(outerPat * 1.1, 0.0, 1.0));
-        col += uCoreColor * (outerPat * 0.34 + pulse * 0.45);
+        vec3 col = mix(uPrimaryColor * 1.22, uAccentColor * 1.30, clamp(outerPat * 1.1, 0.0, 1.0));
+        col += mix(uPrimaryColor, uCoreColor, 0.35) * (outerPat * 0.22 + pulse * 0.30);
         col *= uIntensity * 0.92;
         gl_FragColor = vec4(col * alpha, alpha);
         #include <colorspace_fragment>
@@ -2502,7 +2547,7 @@ void main() {
         float alpha = clamp(shape * a, 0.0, 1.0);
         if (alpha < 0.004) discard;
         vec3 col = mix(uPrimaryColor, uAccentColor, vState.z);
-        col = mix(col * 1.15, uCoreColor * 1.55, clamp(core + (hSpike + vSpike) * 0.42, 0.0, 1.0));
+        col = mix(col * 1.20, mix(col * 1.35, uCoreColor * 1.40, 0.42), clamp(core + (hSpike + vSpike) * 0.42, 0.0, 1.0));
         col *= uIntensity;
         gl_FragColor = vec4(col * alpha, alpha);
         #include <colorspace_fragment>
@@ -2605,6 +2650,7 @@ void main() {
       uniform vec3 uPrimaryColor;
       uniform vec3 uAccentColor;
       uniform vec3 uSparkColor;
+      uniform vec3 uDissolveDeep;
       uniform float uIntensity;
       uniform sampler2D uRadialAtlas;
       varying vec2 vUv;
@@ -2629,8 +2675,8 @@ void main() {
         if (alpha < 0.006) discard;
 
         vec3 scorchCol = vec3(0.04, 0.05, 0.10);
-        vec3 hitVein = mix(uPrimaryColor * 1.15, uAccentColor * 1.30, 0.48 + hot * 0.35);
-        vec3 goldVein = mix(uAccentColor * 1.18, uSparkColor * 1.38, 0.55);
+        vec3 hitVein = mix(uPrimaryColor * 1.18, uAccentColor * 1.26, 0.42 + hot * 0.30);
+        vec3 goldVein = mix(uDissolveDeep * 1.26, uSparkColor * 1.38, 0.58);
         vec3 veinCol = mix(hitVein, goldVein, goldShift);
         vec3 col = mix(scorchCol, veinCol, clamp(cracks * 1.15, 0.0, 1.0));
         col += uCoreColor * (entryPit * (0.45 + hot * 0.55));
@@ -2693,8 +2739,8 @@ void main() {
         float alpha = (razorCrest * arcAccent + innerEcho) * smoothstep(0.99, 0.92, r) * a;
         if (alpha < 0.006) discard;
 
-        vec3 col = mix(uPrimaryColor * 1.45, uAccentColor * 1.48, clamp(innerEcho * 1.1 + age * 0.35, 0.0, 1.0));
-        col = mix(col, uCoreColor * 1.50, clamp(razorCrest * 0.52, 0.0, 1.0));
+        vec3 col = mix(uPrimaryColor * 1.45, uAccentColor * 1.44, clamp(innerEcho * 1.05 + age * 0.30, 0.0, 1.0));
+        col = mix(col, mix(uPrimaryColor * 1.45, uCoreColor * 1.42, 0.42), clamp(razorCrest * 0.46, 0.0, 1.0));
         col *= uIntensity * 0.96;
         gl_FragColor = vec4(col * alpha, alpha);
         #include <colorspace_fragment>
@@ -2774,9 +2820,9 @@ void main() {
         float alpha = (coreBeam * 1.15 + sideLines + outerWake * 0.54) * lenEnv * smoothstep(1.0, 0.85, xDist) * a;
         if (alpha < 0.004) discard;
 
-        vec3 col = mix(uDeepColor * 0.85, uPrimaryColor * 1.25, clamp(outerWake + sideLines, 0.0, 1.0));
-        col = mix(col, mix(uAccentColor, uCoreColor, 0.65) * 1.55, clamp(coreBeam * 0.84, 0.0, 1.0));
-        col += uAccentColor * smoothstep(0.45, 0.0, along) * coreBeam * 0.52;
+        vec3 col = mix(uDeepColor * 0.85, uPrimaryColor * 1.32, clamp(outerWake + sideLines, 0.0, 1.0));
+        col = mix(col, mix(uPrimaryColor * 1.48, uCoreColor * 1.38, 0.42), clamp(coreBeam * 0.82, 0.0, 1.0));
+        col += uAccentColor * smoothstep(0.45, 0.0, along) * coreBeam * 0.30;
         col *= uIntensity * 0.96;
 
         gl_FragColor = vec4(col * alpha, alpha);
@@ -2828,6 +2874,7 @@ void main() {
       uniform vec3 uAccentColor;
       uniform vec3 uDeepColor;
       uniform vec3 uSparkColor;
+      uniform vec3 uDissolveDeep;
       uniform float uIntensity;
       varying vec2 vUv;
       varying float vRingId;
@@ -2946,8 +2993,8 @@ void main() {
         float alpha = (hotCore * 1.05 + rayShape * 0.85 + outerHalo) * smoothstep(1.0, 0.65, r) * a;
         if (alpha < 0.004) discard;
 
-        vec3 col = mix(uPrimaryColor * 1.18, uAccentColor * 1.35, smoothstep(0.15, 0.65, r));
-        col = mix(col, uCoreColor * 1.55, clamp(hotCore * 0.90 + rayShape * 0.32, 0.0, 1.0));
+        vec3 col = mix(uPrimaryColor * 1.24, uAccentColor * 1.32, smoothstep(0.18, 0.68, r));
+        col = mix(col, mix(uPrimaryColor * 1.42, uCoreColor * 1.45, 0.48), clamp(hotCore * 0.84 + rayShape * 0.28, 0.0, 1.0));
         col *= uIntensity * 0.92;
         gl_FragColor = vec4(col * alpha, alpha);
         #include <colorspace_fragment>
@@ -3123,6 +3170,7 @@ void main() {
       uniform vec3 uAccentColor;
       uniform vec3 uDeepColor;
       uniform vec3 uSparkColor;
+      uniform vec3 uDissolveDeep;
       uniform float uIntensity;
       uniform float uAlpha;
       uniform float uPower;
@@ -3150,7 +3198,7 @@ void main() {
 
         vec3 activeCol = mix(uDeepColor * 0.90, uPrimaryColor * 1.12, streak);
         activeCol = mix(activeCol, uAccentColor * 1.22, smoothstep(0.65, 0.95, streak) * 0.48);
-        vec3 goldCol = mix(uAccentColor * 0.95, uSparkColor * 1.32, streak);
+        vec3 goldCol = mix(uDissolveDeep * 1.18, uSparkColor * 1.34, streak);
         vec3 col = mix(activeCol, goldCol, uGoldShift);
         col += uCoreColor * exp(-xDist * xDist * 18.0) * (0.18 + uPower * 0.20);
         col *= uIntensity * 0.70;
@@ -3260,7 +3308,8 @@ void main() {
       }
     `,
 			fragmentShader: `
-      uniform vec3 uAccentColor;
+      uniform vec3 uCoreColor;
+      uniform vec3 uDissolveDeep;
       uniform vec3 uSparkColor;
       uniform float uIntensity;
       varying vec4 vState;
@@ -3283,11 +3332,11 @@ void main() {
         float f = 1.0 - clamp(abs(dot(N, V)), 0.0, 1.0);
         float fresnel = f * sqrt(f);
 
-        vec3 amberShadow = uAccentColor * 0.46 + vec3(0.14, 0.04, 0.0);
-        vec3 richGold = mix(uAccentColor * 1.08, uSparkColor * 1.18, seed);
-        vec3 brightGold = uSparkColor * 1.38 + vec3(0.16, 0.10, 0.0);
-        vec3 col = mix(amberShadow, richGold, 0.30 + 0.70 * ndl);
-        col = mix(col, brightGold, hotness * 0.55 + glint * 0.45 * twinkle);
+        vec3 shardShadow = uDissolveDeep * 0.56;
+        vec3 shardRich = mix(uDissolveDeep * 1.12, uSparkColor * 1.24, 0.35 + 0.65 * seed);
+        vec3 shardBright = mix(uSparkColor * 1.40, uCoreColor * 1.30, 0.22);
+        vec3 col = mix(shardShadow, shardRich, 0.30 + 0.70 * ndl);
+        col = mix(col, shardBright, hotness * 0.55 + glint * 0.45 * twinkle);
         col += uSparkColor * fresnel * 0.48 * twinkle;
         col *= uIntensity * 0.96;
 
@@ -3319,7 +3368,7 @@ void main() {
       }
     `,
 			fragmentShader: `
-      uniform vec3 uAccentColor;
+      uniform vec3 uDissolveDeep;
       uniform vec3 uSparkColor;
       uniform float uIntensity;
       varying vec2 vUv;
@@ -3335,8 +3384,8 @@ void main() {
         float alpha = (orb * 0.58 + diamond * 0.65) * smoothstep(1.0, 0.38, r2) * a * vState.z;
         if (alpha < 0.004) discard;
 
-        vec3 deepGold = uAccentColor * 1.15 + vec3(0.18, 0.05, 0.0);
-        vec3 col = mix(deepGold, uSparkColor * 1.38, vState.y);
+        vec3 deepMote = uDissolveDeep * 1.24;
+        vec3 col = mix(deepMote, uSparkColor * 1.38, vState.y);
         col += uSparkColor * diamond * 0.45;
         col *= uIntensity * 0.92;
         gl_FragColor = vec4(col * alpha, alpha);
@@ -3427,12 +3476,13 @@ void main() {
 		const ownedPipelines = /* @__PURE__ */ new Set();
 		const pipelineOwnerToken = {};
 		function applyColorAndStaticSettings() {
-			const pal = derivePrecisionSwordRainPalette(settings.color);
+			const pal = derivePrecisionSwordRainPalette(settings.color, settings.secondaryColor);
 			uCoreColor.value.set(pal.core);
 			uPrimaryColor.value.set(pal.primary);
 			uAccentColor.value.set(pal.accent);
 			uDeepColor.value.set(pal.deep);
 			uSparkColor.value.set(pal.spark);
+			uDissolveDeep.value.set(pal.dissolveDeep);
 			uIntensity.value = settings.intensity;
 			rootGroup.scale.setScalar(settings.size);
 			optionsDirty = true;

@@ -86,7 +86,7 @@ npx github:00vchannel/00GameDevs-VFX-Library info black-hole
 
 ## 負載分級
 
-每款特效於 [docs/CATALOG.md](./docs/CATALOG.md) 標註負載等級與量測來源：`28` 款 RTX 3090 1080p 三輪正式 P95 實測、`61` 款快測、`10` 款估算／指派、`1` 款待評測。
+每款特效於 [docs/CATALOG.md](./docs/CATALOG.md) 標註負載等級與量測來源：`28` 款 RTX 3090 1080p 三輪正式 P95 實測、`60` 款快測、`11` 款估算／指派、`1` 款待評測。
 
 - **輕量**（58）— 常用投射物、高頻命中、多單位同時施放
 - **標準**（39）— 一般技能、爆炸與戰鬥演出

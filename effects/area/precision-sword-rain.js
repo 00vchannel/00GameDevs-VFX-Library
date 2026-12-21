@@ -59,9 +59,9 @@ THE SOFTWARE.
 // Works with plain renderer.render(scene,camera) or built-in shared calibrated Level-2 selective glow via fx.render(renderer,scene,camera).
 // Optional during loading: await fx.prewarm(renderer,camera,scene) or prewarmPrecisionSwordRainCache() for zero first-cast stutter.
 // Deterministic 7.0-second 3-act timeline at speed 1: 40 sculpted light-swords emerge tip-first from 40 aerial magic circles (0-2s), plunge sequentially into the ground with sonic-boom rings and cracks (2-4s), then dissolve head-first into rising golden crystal shards while keeping full size (4-7s).
-// Supports quality:'high'|'medium'|'low', color (unified whole-effect theme, default #5ce1ff), swordScale (default 1.15), domeRadius, intensity, trailLength, dissolveDrift, density, and glowIntensity.
+// Supports quality:'high'|'medium'|'low', color (sword, beam & closing dissolve primary, default #5ce1ff), secondaryColor (magic circle & hilt accent, default #ffca3a), swordScale (default 1.15), domeRadius, intensity, trailLength, dissolveDrift, density, and glowIntensity.
 // seek(seconds) samples visual time deterministically; reset() replays; dispose() releases owned GPU resources. Procedural textures only; no camera shake or external assets.
 import { PRECISION_SWORD_RAIN, PRECISION_SWORD_RAIN_DEFAULTS, PRECISION_SWORD_RAIN_DURATION, SWORD_COUNT, clearPrecisionSwordRainCache, createPrecisionSwordRainEffect, derivePrecisionSwordRainPalette, normalizePrecisionSwordRainOptions, prewarmPrecisionSwordRainCache } from '../../runtime/precisionSwordRain.js';
 export {prewarmPrecisionSwordRainCache,clearPrecisionSwordRainCache,derivePrecisionSwordRainPalette};
-export const defaultOptions={"color":"#5ce1ff","size":1,"speed":1,"swordScale":1.15,"domeRadius":1,"intensity":1.05,"trailLength":1.2,"dissolveDrift":1.15,"density":1,"glowIntensity":1,"quality":"high"};
+export const defaultOptions={"color":"#5ce1ff","secondaryColor":"#ffca3a","size":1,"speed":1,"swordScale":1.15,"domeRadius":1,"intensity":1.05,"trailLength":1.2,"dissolveDrift":1.15,"density":1,"glowIntensity":1,"quality":"high"};
 export default function createVFX(options={}){return createPrecisionSwordRainEffect({"id":"precision-sword-rain","seed":20261220,"lifecycle":{"start":2,"end":3}},{...defaultOptions,...options});}
