@@ -1,4 +1,4 @@
-# projectiles. (10)
+# projectiles. (12)
 
 [all effects](../README.md) · [full catalog](../../docs/CATALOG.md) · [integration](../../docs/INTEGRATION.md) · [live gallery](https://00gamedevs.com/en/)
 
@@ -18,8 +18,8 @@
   <tr>
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/ice-lance-study/"><img src="../../assets/thumbs/ice-lance-study.webp" alt="ice lance" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/ice-lance-study/">ice lance</a></strong><br><sub><a href="./ice-lance-study.js">code</a> · medium · fx.render</sub></td>
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/flame-magic-bolt/"><img src="../../assets/thumbs/flame-magic-bolt.webp" alt="flame magic bolt" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/flame-magic-bolt/">flame magic bolt</a></strong><br><sub><a href="./flame-magic-bolt.js">code</a> · low</sub></td>
-    <td width="25%"></td>
-    <td width="25%"></td>
+    <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/rainbow-arrow/"><img src="../../assets/thumbs/rainbow-arrow.webp" alt="rainbow arrow" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/rainbow-arrow/">rainbow arrow</a></strong><br><sub><a href="./rainbow-arrow.js">code</a> · medium · fx.render</sub></td>
+    <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/plasma-dart/"><img src="../../assets/thumbs/plasma-dart.webp" alt="thunder plasma dart" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/plasma-dart/">thunder plasma dart</a></strong><br><sub><a href="./plasma-dart.js">code</a> · medium</sub></td>
   </tr>
 </table>
 
@@ -37,6 +37,8 @@
 | [golden-bladed lightning arrow](https://00gamedevs.com/en/effects/electric-magic-arrow-strike/) | [`electric-magic-arrow-strike.js`](./electric-magic-arrow-strike.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add electric-magic-arrow-strike` |
 | [ice lance](https://00gamedevs.com/en/effects/ice-lance-study/) | [`ice-lance-study.js`](./ice-lance-study.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add ice-lance-study` |
 | [flame magic bolt](https://00gamedevs.com/en/effects/flame-magic-bolt/) | [`flame-magic-bolt.js`](./flame-magic-bolt.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add flame-magic-bolt` |
+| [rainbow arrow](https://00gamedevs.com/en/effects/rainbow-arrow/) | [`rainbow-arrow.js`](./rainbow-arrow.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add rainbow-arrow` |
+| [thunder plasma dart](https://00gamedevs.com/en/effects/plasma-dart/) | [`plasma-dart.js`](./plasma-dart.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add plasma-dart` |
 
 import from the installed package:
 

@@ -60,9 +60,9 @@ THE SOFTWARE.
 // Optional 3D combat aiming: fx.aim(origin, target, { scaleToDistance: true, groundY: 0 }) aligns flight and keeps ground decals flat on groundY.
 // Zero-allocation pooling: fx.recycle(nextOptions) resets in place for rapid casting.
 // Deterministic 4.8-second 4-act timeline at speed 1: 6-fold cryo-forge sigil & lance formation (0-0.85s), hypersonic glacial flight with helical frost ribbons & ground rime wake (0.85-2.15s), piercing impact burst with 18-spire crystal crown & curved frost-fracture obsidian crater (2.15-3.35s), and diamond-dust sublimation dissolve (3.35-4.80s).
-// Supports quality:'high'|'medium'|'low', intensity, crystalSharpness, trailIntensity, impactScale, density, glowIntensity, and 5 frost palette colors.
+// Supports quality:'high'|'medium'|'low', color (crystal & ground frost primary, default #4ee8ff), secondaryColor (aurora & rim accent, default #8b5cf6), intensity, crystalSharpness, trailIntensity, impactScale, density, and glowIntensity.
 // seek(seconds) samples visual time deterministically; reset() replays; dispose() releases owned GPU resources. Procedural DataTextures only; zero offscreen FBOs, no camera shake or external assets.
-import { FROSTCRYSTAL_DART_DEFAULTS, FROSTCRYSTAL_DART_DURATION, FROSTCRYSTAL_DART_TIMING, clearFrostcrystalDartCache, createFrostcrystalDartEffect, evalDartHeadX, evalFlightProgress, normalizeFrostcrystalDartOptions, renderFrostcrystalEffects } from '../../runtime/iceShard.js';
-export {FROSTCRYSTAL_DART_TIMING,FROSTCRYSTAL_DART_DEFAULTS,normalizeFrostcrystalDartOptions,clearFrostcrystalDartCache};
-export const defaultOptions={"size":1,"speed":1,"intensity":1.05,"crystalSharpness":1.15,"trailIntensity":1,"impactScale":1,"density":1,"glowIntensity":1,"colorCore":"#f2fdff","colorPrimary":"#4ee8ff","colorMid":"#1070e8","colorDeep":"#061b4d","colorAccent":"#8b5cf6","quality":"high"};
+import { FROSTCRYSTAL_DART_DEFAULTS, FROSTCRYSTAL_DART_DURATION, FROSTCRYSTAL_DART_TIMING, clearFrostcrystalDartCache, createFrostcrystalDartEffect, deriveFrostcrystalDartPalette, evalDartHeadX, evalFlightProgress, normalizeFrostcrystalDartOptions, renderFrostcrystalEffects } from '../../runtime/iceShard.js';
+export {FROSTCRYSTAL_DART_TIMING,FROSTCRYSTAL_DART_DEFAULTS,deriveFrostcrystalDartPalette,normalizeFrostcrystalDartOptions,clearFrostcrystalDartCache};
+export const defaultOptions={"color":"#4ee8ff","secondaryColor":"#8b5cf6","size":1,"speed":1,"intensity":1.05,"crystalSharpness":1.15,"trailIntensity":1,"impactScale":1,"density":1,"glowIntensity":1,"quality":"high"};
 export default function createVFX(options={}){return createFrostcrystalDartEffect({"id":"ice-shard","seed":27561,"lifecycle":{"start":0.85,"end":1.45}},{...defaultOptions,...options});}

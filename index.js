@@ -101,6 +101,8 @@ const loaders = {
   "impact-frame-2": () => import('./effects/screen/impact-frame-2.js'),
   "rainbow-flame": () => import('./effects/area/rainbow-flame.js'),
   "precision-sword-rain": () => import('./effects/area/precision-sword-rain.js'),
+  "rainbow-arrow": () => import('./effects/projectiles/rainbow-arrow.js'),
+  "plasma-dart": () => import('./effects/projectiles/plasma-dart.js'),
 };
 
 export async function loadEffect(id) {

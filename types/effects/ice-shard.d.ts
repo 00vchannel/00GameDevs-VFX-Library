@@ -4,6 +4,8 @@
 import type * as THREE from 'three';
 
 export interface AssetOptions {
+  /** default: "#4ee8ff" | Primary color for the frost sigil, faceted crystal dart, helical ribbons, impact bloom crown, and glowing ground frost crater (default #4ee8ff preserves the authored glacial palette and automatically derives core highlight, mid body, and obsidian depth). */
+  color?: string;
   /** default: 1 | range: 0.25..2 */
   size?: number;
   /** default: 1 | range: 0.25..2 */
@@ -20,16 +22,8 @@ export interface AssetOptions {
   impactScale?: number;
   /** default: 1 | range: 0..2.2 | Single-pass volumetric optical aura intensity around the frost sigil, flying dart, and impact core (0.00-2.20, default 1.00); 0 disables optical aura sprites. */
   glowIntensity?: number;
-  /** default: "#f2fdff" | White-hot crystal core, bevel specular highlight, and impact starburst heart color. */
-  colorCore?: string;
-  /** default: "#4ee8ff" | Primary glacial cyan crystal edge, helical ribbon, and frost rune color. */
-  colorPrimary?: string;
-  /** default: "#1070e8" | Mid-tone glacial cobalt crystal body and translucent refracted interior color. */
-  colorMid?: string;
-  /** default: "#061b4d" | Deep abyssal navy obsidian crater shadow and dark crystal core absorption color. */
-  colorDeep?: string;
-  /** default: "#8b5cf6" | Aurora violet iridescent dispersion rim and secondary energy arc accent color. */
-  colorAccent?: string;
+  /** default: "#8b5cf6" | Independent accent color for the iridescent crystal dispersion rim, outer sigil aura, and secondary energy frost arcs (default #8b5cf6). */
+  secondaryColor?: string;
   /** default: "high" */
   quality?: "high" | "medium" | "low";
 }

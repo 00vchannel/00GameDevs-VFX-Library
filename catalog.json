@@ -3,7 +3,7 @@
   "package": "00gamedevs-vfx",
   "version": "1.0.0",
   "origin": "https://00gamedevs.com",
-  "generatedCount": 100,
+  "generatedCount": 102,
   "defaults": {
     "loadLevel": "unassessed",
     "integrationType": "scene-object",
@@ -140,7 +140,7 @@
   ],
   "loadCounts": {
     "low": 58,
-    "medium": 39,
+    "medium": 41,
     "high": 2,
     "unassessed": 1
   },
@@ -201,7 +201,7 @@
       "loadLevel": "low",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
-      "bytes": 170649
+      "bytes": 173865
     },
     {
       "kind": "effect",
@@ -2134,6 +2134,48 @@
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "bytes": 152435
+    },
+    {
+      "kind": "effect",
+      "id": "rainbow-arrow",
+      "folder": "projectiles",
+      "file": "effects/projectiles/rainbow-arrow.js",
+      "name": {
+        "en": "Rainbow Arrow",
+        "zh": "七彩箭",
+        "ja": "七色の矢"
+      },
+      "summary": "A glowing bow fires a rainbow arrow with flowing ribbons that bursts into shockwaves and falling crystals on impact.",
+      "category": "projectile",
+      "schools": [
+        "arcane",
+        "light"
+      ],
+      "loadLevel": "medium",
+      "integrationType": "scene-object",
+      "requiredRenderHook": true,
+      "bytes": 314458
+    },
+    {
+      "kind": "effect",
+      "id": "plasma-dart",
+      "folder": "projectiles",
+      "file": "effects/projectiles/plasma-dart.js",
+      "name": {
+        "en": "Thunder Plasma Dart",
+        "zh": "雷霆電漿尖矢",
+        "ja": "雷鳴プラズマダート"
+      },
+      "summary": "A railgun surge fires a high-speed plasma dart trailing crackling lightning that calls down a sky thunderbolt on impact, then flickers away in sparks.",
+      "category": "projectile",
+      "schools": [
+        "storm",
+        "arcane"
+      ],
+      "loadLevel": "medium",
+      "integrationType": "scene-object",
+      "requiredRenderHook": false,
+      "bytes": 250055
     }
   ],
   "effects": [
@@ -4936,6 +4978,64 @@
         "zh": "https://00gamedevs.com/zh-TW/effects/precision-sword-rain/",
         "ja": "https://00gamedevs.com/ja/effects/precision-sword-rain/"
       }
+    },
+    {
+      "id": "rainbow-arrow",
+      "folder": "projectiles",
+      "file": "effects/projectiles/rainbow-arrow.js",
+      "catalogNumber": 102,
+      "name": {
+        "en": "Rainbow Arrow",
+        "zh": "七彩箭",
+        "ja": "七色の矢"
+      },
+      "category": "projectile",
+      "schools": [
+        "arcane",
+        "light"
+      ],
+      "loadLevel": "medium",
+      "loadStatus": "estimated",
+      "integrationType": "scene-object",
+      "requiredRenderHook": true,
+      "hasAttachWeapon": false,
+      "runtimeModule": "rainbowArrow",
+      "addons": [],
+      "updatedDate": "2026-12-23",
+      "pageUrls": {
+        "en": "https://00gamedevs.com/en/effects/rainbow-arrow/",
+        "zh": "https://00gamedevs.com/zh-TW/effects/rainbow-arrow/",
+        "ja": "https://00gamedevs.com/ja/effects/rainbow-arrow/"
+      }
+    },
+    {
+      "id": "plasma-dart",
+      "folder": "projectiles",
+      "file": "effects/projectiles/plasma-dart.js",
+      "catalogNumber": 103,
+      "name": {
+        "en": "Thunder Plasma Dart",
+        "zh": "雷霆電漿尖矢",
+        "ja": "雷鳴プラズマダート"
+      },
+      "category": "projectile",
+      "schools": [
+        "storm",
+        "arcane"
+      ],
+      "loadLevel": "medium",
+      "loadStatus": "estimated",
+      "integrationType": "scene-object",
+      "requiredRenderHook": false,
+      "hasAttachWeapon": false,
+      "runtimeModule": "plasmaDart",
+      "addons": [],
+      "updatedDate": "2026-12-23",
+      "pageUrls": {
+        "en": "https://00gamedevs.com/en/effects/plasma-dart/",
+        "zh": "https://00gamedevs.com/zh-TW/effects/plasma-dart/",
+        "ja": "https://00gamedevs.com/ja/effects/plasma-dart/"
+      }
     }
   ],
   "specs": {
@@ -5168,6 +5268,12 @@
         "status": "estimated"
       },
       "parameters": {
+        "color": {
+          "type": "color",
+          "default": "#4ee8ff",
+          "format": "#RRGGBB",
+          "meaning": "Primary color for the frost sigil, faceted crystal dart, helical ribbons, impact bloom crown, and glowing ground frost crater (default #4ee8ff preserves the authored glacial palette and automatically derives core highlight, mid body, and obsidian depth)."
+        },
         "size": {
           "min": 0.25,
           "max": 2,
@@ -5220,35 +5326,11 @@
           "default": 1,
           "meaning": "Single-pass volumetric optical aura intensity around the frost sigil, flying dart, and impact core (0.00-2.20, default 1.00); 0 disables optical aura sprites."
         },
-        "colorCore": {
-          "type": "color",
-          "default": "#f2fdff",
-          "format": "#RRGGBB",
-          "meaning": "White-hot crystal core, bevel specular highlight, and impact starburst heart color."
-        },
-        "colorPrimary": {
-          "type": "color",
-          "default": "#4ee8ff",
-          "format": "#RRGGBB",
-          "meaning": "Primary glacial cyan crystal edge, helical ribbon, and frost rune color."
-        },
-        "colorMid": {
-          "type": "color",
-          "default": "#1070e8",
-          "format": "#RRGGBB",
-          "meaning": "Mid-tone glacial cobalt crystal body and translucent refracted interior color."
-        },
-        "colorDeep": {
-          "type": "color",
-          "default": "#061b4d",
-          "format": "#RRGGBB",
-          "meaning": "Deep abyssal navy obsidian crater shadow and dark crystal core absorption color."
-        },
-        "colorAccent": {
+        "secondaryColor": {
           "type": "color",
           "default": "#8b5cf6",
           "format": "#RRGGBB",
-          "meaning": "Aurora violet iridescent dispersion rim and secondary energy arc accent color."
+          "meaning": "Independent accent color for the iridescent crystal dispersion rim, outer sigil aura, and secondary energy frost arcs (default #8b5cf6)."
         },
         "quality": {
           "enum": [
@@ -5260,6 +5342,8 @@
         }
       },
       "defaultOptions": {
+        "color": "#4ee8ff",
+        "secondaryColor": "#8b5cf6",
         "size": 1,
         "speed": 1,
         "intensity": 1.05,
@@ -5268,11 +5352,6 @@
         "impactScale": 1,
         "density": 1,
         "glowIntensity": 1,
-        "colorCore": "#f2fdff",
-        "colorPrimary": "#4ee8ff",
-        "colorMid": "#1070e8",
-        "colorDeep": "#061b4d",
-        "colorAccent": "#8b5cf6",
         "quality": "high"
       },
       "dependencies": {
@@ -5323,12 +5402,12 @@
       },
       "download": {
         "url": "/downloads/effects/ice-shard.js",
-        "bytes": 170649,
-        "sha256": "a5e2a53fbb8cddd0a47fda275fc145620dede2cfd31f8fe2e610f364c0ac3ff1"
+        "bytes": 173865,
+        "sha256": "803ddfe2d9236b2983ceb97c695299b8a4e250ca6fea3a1a7d3cea26820b28d4"
       },
       "minimalSnippet": "import createVFX from '00gamedevs-vfx/effects/ice-shard';\n\nconst fx = createVFX();\nscene.add(fx.group);\n\n// In your existing animation loop:\nfx.update(deltaSeconds);\nrenderer.render(scene, camera);\n// Dispose when finished: if (fx.finished) { scene.remove(fx.group); fx.dispose(); }",
       "updatedDate": "2026-12-21",
-      "contentVersion": "f66fa2797431ed5f"
+      "contentVersion": "35499d5700e9db6e"
     },
     "arcane-missile": {
       "schemaVersion": 2,
@@ -16194,6 +16273,510 @@
       "minimalSnippet": "import createVFX from '00gamedevs-vfx/effects/precision-sword-rain';\n\nconst fx = createVFX();\nscene.add(fx.group);\n\n// In your existing animation loop:\nfx.update(deltaSeconds);\nfx.render(renderer, scene, camera); // replaces renderer.render\n// Dispose when finished: if (fx.finished) { scene.remove(fx.group); fx.dispose(); }",
       "updatedDate": "2026-12-21",
       "contentVersion": "99f072268081b7f6"
+    },
+    "rainbow-arrow": {
+      "schemaVersion": 2,
+      "kind": "effect",
+      "id": "rainbow-arrow",
+      "file": "effects/projectiles/rainbow-arrow.js",
+      "origin": "https://00gamedevs.com",
+      "name": {
+        "en": "Rainbow Arrow",
+        "zh": "七彩箭",
+        "ja": "七色の矢"
+      },
+      "description": {
+        "zh": "光弓拉滿聚能射出七彩光箭，箭尾彩帶隨飛行飄動，命中瞬間炸開衝擊波與散落彩晶。",
+        "en": "A glowing bow fires a rainbow arrow with flowing ribbons that bursts into shockwaves and falling crystals on impact."
+      },
+      "category": "projectile",
+      "schools": [
+        "arcane",
+        "light"
+      ],
+      "tags": "七彩箭 彩虹箭 光箭 弓箭 拉弓 射箭 投射物 飄帶 彩帶 星芒 貫穿 衝擊波 爆炸 彩晶 虹色の矢 七色の矢 弓 光の矢 rainbow arrow prismatic bow archery projectile ribbon trail starburst pierce shockwave crystal impact",
+      "license": "MIT",
+      "load": {
+        "level": "medium",
+        "status": "estimated"
+      },
+      "parameters": {
+        "size": {
+          "min": 0.25,
+          "max": 2,
+          "default": 1
+        },
+        "speed": {
+          "min": 0.25,
+          "max": 2,
+          "default": 1
+        },
+        "density": {
+          "type": "number",
+          "min": 0.125,
+          "max": 1,
+          "default": 1,
+          "meaning": "Decorative charge needles, flight stardust, and impact crystal rain density multiplier (0.125-1.0, default 1.0)."
+        },
+        "glowIntensity": {
+          "type": "number",
+          "min": 0,
+          "max": 2.2,
+          "default": 1,
+          "meaning": "Calibrated Level-2 selective linear glow strength (0-2.2, default 1.0); 0 disables offscreen glow passes."
+        },
+        "waveSpeed": {
+          "type": "number",
+          "min": 0.25,
+          "max": 2.5,
+          "default": 1,
+          "meaning": "Rainbow ribbon tail undulation and flight slipstream speed multiplier (0.25-2.5, default 1.0)."
+        },
+        "waveAmp": {
+          "type": "number",
+          "min": 0.2,
+          "max": 2,
+          "default": 1,
+          "meaning": "Ribbon wave displacement amplitude multiplier along the arrow tail (0.2-2.0, default 1.0)."
+        },
+        "tailSpread": {
+          "type": "number",
+          "min": 0.5,
+          "max": 1.8,
+          "default": 1,
+          "meaning": "Radial flare spread multiplier of the rainbow tail ribbons and aurora wake (0.5-1.8, default 1.0)."
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.45,
+          "max": 1.85,
+          "default": 1.05,
+          "meaning": "Overall bow, arrowhead, rainbow ribbon, and impact luminance multiplier (0.45-1.85, default 1.05)."
+        },
+        "starIntensity": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 1.15,
+          "meaning": "Arrowhead diffraction flares, twinkling stars, and impact starburst intensity multiplier (0-2.0, default 1.15)."
+        },
+        "saturation": {
+          "type": "number",
+          "min": 0.5,
+          "max": 1.6,
+          "default": 1.15,
+          "meaning": "Rainbow spectrum chroma saturation multiplier (0.5-1.6, default 1.15)."
+        },
+        "colorCore": {
+          "type": "color",
+          "default": "#f6fcff",
+          "format": "#RRGGBB",
+          "meaning": "Incandescent crystal arrow core, braided light waist, and starburst highlight color."
+        },
+        "colorMagenta": {
+          "type": "color",
+          "default": "#ff1a8c",
+          "format": "#RRGGBB",
+          "meaning": "Primary vibrant magenta spectrum stop across ribbons, bow aura, and impact arcs."
+        },
+        "colorGold": {
+          "type": "color",
+          "default": "#ffe429",
+          "format": "#RRGGBB",
+          "meaning": "Luminous gold spectrum stop across warm painterly tail ribbons and sunburst lances."
+        },
+        "colorEmerald": {
+          "type": "color",
+          "default": "#00f296",
+          "format": "#RRGGBB",
+          "meaning": "Emerald-mint spectrum stop weaving through ribbons, shock rings, and crystal shards."
+        },
+        "colorCyan": {
+          "type": "color",
+          "default": "#00d8ff",
+          "format": "#RRGGBB",
+          "meaning": "Electric cyan spectrum stop highlighting slipstream cones, pierce bells, and facets."
+        },
+        "colorViolet": {
+          "type": "color",
+          "default": "#7b2cff",
+          "format": "#RRGGBB",
+          "meaning": "Deep violet spectrum stop giving contrast, dark ribbon folds, and space-glass edges."
+        },
+        "quality": {
+          "enum": [
+            "ultra",
+            "high",
+            "medium"
+          ],
+          "default": "ultra"
+        }
+      },
+      "defaultOptions": {
+        "size": 1,
+        "speed": 1,
+        "glowIntensity": 1,
+        "waveSpeed": 1,
+        "waveAmp": 1,
+        "tailSpread": 1,
+        "intensity": 1.05,
+        "starIntensity": 1.15,
+        "saturation": 1.15,
+        "density": 1,
+        "colorCore": "#f6fcff",
+        "colorMagenta": "#ff1a8c",
+        "colorGold": "#ffe429",
+        "colorEmerald": "#00f296",
+        "colorCyan": "#00d8ff",
+        "colorViolet": "#7b2cff",
+        "quality": "ultra"
+      },
+      "dependencies": {
+        "three": "0.187.0",
+        "addons": []
+      },
+      "integration": {
+        "type": "scene-object",
+        "factory": "default: createVFX",
+        "methods": [
+          "update",
+          "reset",
+          "stop",
+          "hit",
+          "fire",
+          "setDirection",
+          "setEndpoints",
+          "setContinuous",
+          "getTipOffset",
+          "getTipWorldPosition",
+          "dispose",
+          "setOptions",
+          "seek",
+          "prewarm",
+          "render"
+        ],
+        "playback": "single-shot-or-game-projectile",
+        "lifecycle": {
+          "start": 1.24,
+          "end": 2.14,
+          "hitEnd": 2.06,
+          "draw": 1.24,
+          "impact": 2.06,
+          "stopFade": 0.48
+        },
+        "notes": "34-layer cinema-grade 360-degree rainbow archery VFX with full event-driven 3D game combat API. Add fx.group to the scene and call fx.update(deltaSeconds). Renders cleanly with plain renderer.render(scene,camera) or built-in shared calibrated Level-2 linear selective glow via fx.render(renderer,scene,camera) (automatically skips offscreen passes when inactive or glowIntensity=0, and auto-isolates VFX on bright backgrounds). Showcase mode plays a deterministic 7.36-second 3-act sequence at speed 1: giant sculpted celestial bow overcharge draw and muzzle blast launch (0-1.24s), supersonic rainbow-ribbon flight (1.24-5.22s), and 2.06-second heavy through-target shockwave, shattered prism-glass, and tumbling crystal rain detonation (5.22-7.36s). Combat game mode (createVFX({ mode:'game', onImpact }) or calling fx.fire/hit/stop/setDirection/setEndpoints) supports world-space firing, exact crystal tip collision queries via getTipWorldPosition(), instant hit(worldPos, surfaceNormal) detonation, graceful stop() dissolve, and continuous flight preview. All geometries and procedural noise/spectrum LUTs are reference-counted and shared across arrows; frustumCulled=true culls off-screen arrows cleanly. Procedural DataTextures only; zero camera shake or external assets.",
+        "preparation": "Optionally await fx.prewarm(renderer,camera,scene) or call warmupRainbowArrowEffect(renderer,camera) during loading for zero first-shot stutter.",
+        "properties": [
+          "group",
+          "settings",
+          "lifecycle",
+          "phase",
+          "stage",
+          "finished",
+          "impacted",
+          "mode",
+          "elapsed",
+          "duration",
+          "particleCount"
+        ],
+        "duration": 7.36,
+        "timeUnit": "seconds",
+        "plane": "XZ",
+        "up": "+Y",
+        "forward": "+X",
+        "origin": "arrow-axis",
+        "layerTypes": 34,
+        "requiredRenderHook": "render(renderer,scene,camera) for built-in calibrated Level-2 selective glow (or render normally)"
+      },
+      "pageUrls": {
+        "en": "https://00gamedevs.com/en/effects/rainbow-arrow/",
+        "zh": "https://00gamedevs.com/zh-TW/effects/rainbow-arrow/",
+        "ja": "https://00gamedevs.com/ja/effects/rainbow-arrow/"
+      },
+      "download": {
+        "url": "/downloads/effects/rainbow-arrow.js",
+        "bytes": 314458,
+        "sha256": "2f147cb97d1c73d73c6566055bf77e8e31558af7f92b19260dfbf9c8ec55ff6e"
+      },
+      "minimalSnippet": "import createVFX from '00gamedevs-vfx/effects/rainbow-arrow';\n\nconst fx = createVFX();\nscene.add(fx.group);\n\n// In your existing animation loop:\nfx.update(deltaSeconds);\nfx.render(renderer, scene, camera); // replaces renderer.render\n// Dispose when finished: if (fx.finished) { scene.remove(fx.group); fx.dispose(); }",
+      "updatedDate": "2026-12-23",
+      "contentVersion": "281a88e95ce6e044"
+    },
+    "plasma-dart": {
+      "schemaVersion": 2,
+      "kind": "effect",
+      "id": "plasma-dart",
+      "file": "effects/projectiles/plasma-dart.js",
+      "origin": "https://00gamedevs.com",
+      "name": {
+        "en": "Thunder Plasma Dart",
+        "zh": "雷霆電漿尖矢",
+        "ja": "雷鳴プラズマダート"
+      },
+      "description": {
+        "zh": "磁軌聚能射出高速電漿尖矢，拖著紫青閃電直線飛馳，命中引落天雷炸裂地面，最後電花閃爍消散。",
+        "en": "A railgun surge fires a high-speed plasma dart trailing crackling lightning that calls down a sky thunderbolt on impact, then flickers away in sparks."
+      },
+      "category": "projectile",
+      "schools": [
+        "storm",
+        "arcane"
+      ],
+      "tags": "雷霆電漿尖矢 電漿尖矢 電漿 尖矢 電箭 雷矢 磁軌炮 閃電 落雷 天雷 投射物 高壓 電弧 雷鳴プラズマダート プラズマダート 雷 稲妻 電撃 飛び道具 thunder plasma dart lightning railgun electric projectile arc storm thunderbolt",
+      "license": "MIT",
+      "load": {
+        "level": "medium",
+        "status": "estimated"
+      },
+      "parameters": {
+        "size": {
+          "min": 0.25,
+          "max": 2,
+          "default": 1
+        },
+        "speed": {
+          "min": 0.25,
+          "max": 2,
+          "default": 1
+        },
+        "density": {
+          "type": "number",
+          "min": 0.125,
+          "max": 1,
+          "default": 1,
+          "meaning": "Decorative ballistic electric sparks and drifting ion dust density multiplier (0.125-1.00, default 1.00); main spearhead, lightning arcs, and sky thunderbolt stay intact."
+        },
+        "intensity": {
+          "type": "number",
+          "min": 0.45,
+          "max": 1.85,
+          "default": 1.12,
+          "meaning": "Overall luminance multiplier across the railgun forge, plasma dart, fractal lightning arcs, and sky thunderbolt detonation (0.45-1.85, default 1.12)."
+        },
+        "arcChaos": {
+          "type": "number",
+          "min": 0.35,
+          "max": 1.85,
+          "default": 1.1,
+          "meaning": "Fractal kink turbulence and jagged electric arc displacement amplitude across charge, flight, and impact lightning (0.35-1.85, default 1.10)."
+        },
+        "flickerRate": {
+          "type": "number",
+          "min": 0.4,
+          "max": 2,
+          "default": 1,
+          "meaning": "High-voltage strobe frequency and electric arc restrike flicker tempo multiplier (0.40-2.00, default 1.00)."
+        },
+        "trailIntensity": {
+          "type": "number",
+          "min": 0,
+          "max": 1.8,
+          "default": 1.05,
+          "meaning": "World-space curved helical plasma stream, forked wake lightning, and ozone trail intensity multiplier (0.00-1.80, default 1.05); 0 hides the flight trail."
+        },
+        "impactScale": {
+          "type": "number",
+          "min": 0.5,
+          "max": 1.7,
+          "default": 1,
+          "meaning": "Independent scale multiplier for the impact Lichtenberg ground rupture, EMP cyclone, and forked storm cage without altering flight distance (0.50-1.70, default 1.00)."
+        },
+        "glowIntensity": {
+          "type": "number",
+          "min": 0,
+          "max": 2,
+          "default": 1,
+          "meaning": "Single-pass volumetric optical glow intensity around the muzzle ignition flash, dart corona, and impact starburst (0.00-2.00, default 1.00)."
+        },
+        "colorCore": {
+          "type": "color",
+          "default": "#f7fdff",
+          "format": "#RRGGBB",
+          "meaning": "Incandescent white-hot inner lightning core, spearhead spine, and flash center color."
+        },
+        "colorPrimary": {
+          "type": "color",
+          "default": "#2ae2ff",
+          "format": "#RRGGBB",
+          "meaning": "Primary electric plasma cyan color across railgun calipers, dart shell, helical streams, and sky thunderbolt."
+        },
+        "colorMid": {
+          "type": "color",
+          "default": "#5e2bff",
+          "format": "#RRGGBB",
+          "meaning": "Mid-tone high-voltage indigo-violet corona bridging the bright cyan arcs and deep ozone body."
+        },
+        "colorDeep": {
+          "type": "color",
+          "default": "#0c042b",
+          "format": "#RRGGBB",
+          "meaning": "Deep shadow indigo tone grounding the solid dart bevels, scorched impact crater, and ozone storm vapor."
+        },
+        "colorAccent": {
+          "type": "color",
+          "default": "#b64cff",
+          "format": "#RRGGBB",
+          "meaning": "Secondary electric violet accent highlighting forked lightning branches, capacitor fins, and impact shock tendrils."
+        },
+        "travelSpeed": {
+          "type": "number",
+          "min": 4,
+          "max": 80,
+          "default": 24,
+          "meaning": "Constant linear projectile travel velocity in units per second (4-80, default 24); zero ease-in or ease-out braking."
+        },
+        "chargeDuration": {
+          "type": "number",
+          "min": 0,
+          "max": 0.85,
+          "default": 0.38,
+          "meaning": "Railgun muzzle anticipation duration in seconds (0-0.85, default 0.38; set 0 for instant cast)."
+        },
+        "impactDuration": {
+          "type": "number",
+          "min": 0.35,
+          "max": 3,
+          "default": 1.65,
+          "meaning": "Post-impact sky thunderbolt and storm-cage clear-out duration in seconds (0.35-3.0, default 1.65)."
+        },
+        "skyBoltHeight": {
+          "type": "number",
+          "min": 0,
+          "max": 14.5,
+          "default": 8.5,
+          "meaning": "Overhead orbital sky thunderbolt height on impact (0-14.5, default 8.5; set 0 for indoor/ceiling-safe casts)."
+        },
+        "flightMode": {
+          "enum": [
+            "linear",
+            "accelerate"
+          ],
+          "default": "linear",
+          "meaning": "Linear constant-speed flight or monotonically accelerating railgun boost without braking."
+        },
+        "forwardAxis": {
+          "enum": [
+            "+x",
+            "+z"
+          ],
+          "default": "+x",
+          "meaning": "Local projectile forward axis (+x library convention or +z Three.js Object3D.lookAt convention)."
+        },
+        "holdCharge": {
+          "type": "boolean",
+          "default": false,
+          "meaning": "Hold at full railgun overcharge until fx.launch() is called."
+        },
+        "impactSurface": {
+          "enum": [
+            "ground",
+            "normal",
+            "air"
+          ],
+          "default": "ground",
+          "meaning": "Impact detonation alignment mode: world-up ground crater, hit-surface normal, or mid-air zero-decal burst."
+        },
+        "quality": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "default": "high"
+        }
+      },
+      "defaultOptions": {
+        "size": 1,
+        "speed": 1,
+        "travelSpeed": 24,
+        "chargeDuration": 0.38,
+        "impactDuration": 1.65,
+        "skyBoltHeight": 8.5,
+        "flightMode": "linear",
+        "forwardAxis": "+x",
+        "holdCharge": false,
+        "intensity": 1.12,
+        "arcChaos": 1.1,
+        "flickerRate": 1,
+        "trailIntensity": 1.05,
+        "impactScale": 1,
+        "density": 1,
+        "glowIntensity": 1,
+        "colorCore": "#f7fdff",
+        "colorPrimary": "#2ae2ff",
+        "colorMid": "#5e2bff",
+        "colorDeep": "#0c042b",
+        "colorAccent": "#b64cff",
+        "impactSurface": "ground",
+        "quality": "high"
+      },
+      "dependencies": {
+        "three": "0.187.0",
+        "addons": []
+      },
+      "integration": {
+        "type": "scene-object",
+        "factory": "default: createVFX",
+        "methods": [
+          "update",
+          "reset",
+          "stop",
+          "hit",
+          "launch",
+          "aim",
+          "setDirection",
+          "setProjectileState",
+          "setImpactSurface",
+          "recycle",
+          "getTipWorldPosition",
+          "getLightIntensity",
+          "dispose",
+          "setOptions",
+          "seek",
+          "prewarm"
+        ],
+        "playback": "single-shot-or-game-projectile",
+        "lifecycle": {
+          "start": 0.38,
+          "end": 1.65,
+          "hitEnd": 1.65,
+          "stopFade": 0.42
+        },
+        "notes": "Zero-FBO single-pass 26-layer Web-optimized real-lightning projectile VFX mega-batched into 10 compact GPU materials (6-8 active draw calls/frame, Uint16 indices, 100% WebGL1/GLSL ES 1.00 & WebGL2 compatible). Add fx.group to the scene, call fx.update(deltaSeconds), and render normally with renderer.render(scene,camera). Deterministic 2.449-second 3-stage showcase at speed 1: railgun caliper forge (0-0.38s), 100% linear constant-velocity 24 m/s flight with world-space curved lightning trail and zero ground decals (0.38-0.799s), and 1.65s sky thunderbolt + dendritic Lichtenberg ground rupture detonation (0.799-2.449s). Full combat game API: fx.aim(origin, target, { groundY, impactSurface, impactNormal, curveArc, travelSpeed, chargeDuration, autoHit }), fx.setDirection(dir, speed, origin), fx.setProjectileState({ position, direction, tipAligned }), fx.launch(), fx.hit(worldPos, { surface, normal }), fx.stop() (electric flicker-vanish with zero unwanted explosion), fx.recycle(opts), fx.getTipWorldPosition() (leading spearhead tip at +1.15 * size), and fx.getLightIntensity(). Procedural DataTextures only; zero offscreen FBOs, camera shake, or external assets.",
+        "preparation": "Optionally await fx.prewarm(renderer,camera,scene) during loading for zero first-cast shader compile hitch.",
+        "properties": [
+          "group",
+          "settings",
+          "lifecycle",
+          "phase",
+          "stage",
+          "finished",
+          "elapsed",
+          "duration",
+          "particleCount",
+          "variationSeed"
+        ],
+        "duration": 2.449,
+        "timeUnit": "seconds",
+        "plane": "XZ",
+        "up": "+Y",
+        "forward": "+X (or +Z via forwardAxis)",
+        "origin": "ground-midpoint",
+        "layerTypes": 26
+      },
+      "pageUrls": {
+        "en": "https://00gamedevs.com/en/effects/plasma-dart/",
+        "zh": "https://00gamedevs.com/zh-TW/effects/plasma-dart/",
+        "ja": "https://00gamedevs.com/ja/effects/plasma-dart/"
+      },
+      "download": {
+        "url": "/downloads/effects/plasma-dart.js",
+        "bytes": 250055,
+        "sha256": "96d7c22dee6cc31517a836d33b170945fe3516ff496aa1155be5e85fa0964bc3"
+      },
+      "minimalSnippet": "import createVFX from '00gamedevs-vfx/effects/plasma-dart';\n\nconst fx = createVFX();\nscene.add(fx.group);\n\n// In your existing animation loop:\nfx.update(deltaSeconds);\nrenderer.render(scene, camera);\n// Dispose when finished: if (fx.finished) { scene.remove(fx.group); fx.dispose(); }",
+      "updatedDate": "2026-12-23",
+      "contentVersion": "53f6947b81b620b7"
     }
   }
 }

@@ -4,7 +4,7 @@
 
 100+ 款純程式碼 Three.js 3D 特效，每一款都是一小段可獨立執行的程式。不用 PNG 貼圖、不用 GLB 模型、沒有額外執行期相依，直接放進網頁遊戲就能跑，也能在瀏覽器即時調參。
 
-目前共 **100 款特效**，直接按 10 個分類收錄在 [`effects/`](./effects/) 資料夾，點進去就能看縮圖牆。
+目前共 **102 款特效**，直接按 10 個分類收錄在 [`effects/`](./effects/) 資料夾，點進去就能看縮圖牆。
 
 [線上預覽](https://00gamedevs.com/zh-TW/) · [瀏覽特效資料夾](./effects/) · [視覺總表](./docs/CATALOG.md) · [怎麼用](#怎麼用) · [風格範圍](#風格範圍) · [運作方式](#運作方式) · [負載分級](#負載分級) · [授權](./LICENSE)
 
@@ -16,7 +16,7 @@
 
 | 分類資料夾 | 數量 | 代表特效 |
 |---|---|---|
-| [投射物（projectiles/）](./effects/projectiles/) | 10 | [熾焰火球](https://00gamedevs.com/zh-TW/effects/fireball/)、[金刃雷矢](https://00gamedevs.com/zh-TW/effects/electric-magic-arrow-strike/)、[火焰魔法彈](https://00gamedevs.com/zh-TW/effects/flame-magic-bolt/)、[電漿尖矢](https://00gamedevs.com/zh-TW/effects/plasma-bolt/) |
+| [投射物（projectiles/）](./effects/projectiles/) | 12 | [熾焰火球](https://00gamedevs.com/zh-TW/effects/fireball/)、[金刃雷矢](https://00gamedevs.com/zh-TW/effects/electric-magic-arrow-strike/)、[火焰魔法彈](https://00gamedevs.com/zh-TW/effects/flame-magic-bolt/)、[電漿尖矢](https://00gamedevs.com/zh-TW/effects/plasma-bolt/) |
 | [鐳射光線（beams/）](./effects/beams/) | 11 | [黑暗死滅光](https://00gamedevs.com/zh-TW/effects/dark-annihilation-beam/)、[繞絲光束](https://00gamedevs.com/zh-TW/effects/continuous-beam/)、[環脈射線](https://00gamedevs.com/zh-TW/effects/pulse-beam/)、[蓄能光炮](https://00gamedevs.com/zh-TW/effects/charged-beam/) |
 | [範圍特效（area/）](./effects/area/) | 45 | [精準劍雨](https://00gamedevs.com/zh-TW/effects/precision-sword-rain/)、[金鏈驟雨](https://00gamedevs.com/zh-TW/effects/golden-chain-rain/)、[闇鏈崩陣](https://00gamedevs.com/zh-TW/effects/darkchain-detonation/)、[裂空碎斬](https://00gamedevs.com/zh-TW/effects/dimensional-rend/) |
 | [爆炸（explosions/）](./effects/explosions/) | 17 | [星辰爆裂魔法](https://00gamedevs.com/zh-TW/effects/stellar-explosion/)、[煙花綻放](https://00gamedevs.com/zh-TW/effects/fireworks-bloom/)、[烈焰空爆](https://00gamedevs.com/zh-TW/effects/billowing-airburst/)、[白熱炎爆](https://00gamedevs.com/zh-TW/effects/fire-explosion/) |
@@ -27,7 +27,7 @@
 | [環境（environment/）](./effects/environment/) | 1 | [風拂草地](https://00gamedevs.com/zh-TW/effects/painterly-grass/) |
 | [畫面效果（screen/）](./effects/screen/) | 2 | [衝擊幀](https://00gamedevs.com/zh-TW/effects/impact-frame/)、[衝擊幀 2](https://00gamedevs.com/zh-TW/effects/impact-frame-2/) |
 
-全部 100 款的縮圖總表與安裝指令見 [docs/CATALOG.md](./docs/CATALOG.md)。
+全部 102 款的縮圖總表與安裝指令見 [docs/CATALOG.md](./docs/CATALOG.md)。
 
 ## 怎麼用
 
@@ -65,7 +65,7 @@ npx github:00vchannel/00GameDevs-VFX-Library search lightning
 npx github:00vchannel/00GameDevs-VFX-Library info black-hole
 ```
 
-把倉庫下載到本機後，執行 `npm run preview` 即可開啟精簡的離線測試頁快速切換全部 100 款特效。
+把倉庫下載到本機後，執行 `npm run preview` 即可開啟精簡的離線測試頁快速切換全部 102 款特效。
 
 ## 風格範圍
 
@@ -77,7 +77,7 @@ npx github:00vchannel/00GameDevs-VFX-Library info black-hole
 
 ## 運作方式
 
-- **共用去重複核心。** 全部 100 款特效共用 `runtime/` 內的 38 組底層模組（總計約 6 MB，不會重複打包到 40+ MB），支援 Vite、Rollup、Webpack 與 esbuild 按需裁剪。
+- **共用去重複核心。** 全部 102 款特效共用 `runtime/` 內的 38 組底層模組（總計約 6 MB，不會重複打包到 40+ MB），支援 Vite、Rollup、Webpack 與 esbuild 按需裁剪。
 - **零外部素材。** 網格、條帶、程序貼圖與 GLSL 著色器全部在執行期生成，不依賴外部圖片或模型。
 - **即時調參。** 透過 `fx.setOptions(...)` 即可調整配色、大小、速度、細節、密度、數量或散布範圍。
 - **不搶控制權。** 提供 `update(dt)`、`hit()`、`stop()`、`reset()`、`seek()` 與 `dispose()`，不自建隱藏迴圈，也不介入傷害、碰撞或鏡頭震動。

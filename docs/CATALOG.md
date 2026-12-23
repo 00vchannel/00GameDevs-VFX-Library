@@ -1,4 +1,4 @@
-# catalog. (100 effects)
+# catalog. (102 effects)
 
 every effect is a standalone procedural three.js module under the mit license. no png textures, no glb models, no runtime dependencies. click any thumbnail or name to preview and tweak live on [00gamedevs.com](https://00gamedevs.com/en/).
 
@@ -6,7 +6,7 @@ copy one into your project: `npx github:00vchannel/00GameDevs-VFX-Library add <i
 
 load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on your target device, especially mobile webgl) · `*` call `fx.render(renderer, scene, camera)` in place of `renderer.render`.
 
-## projectiles. (10)
+## projectiles. (12)
 
 <table>
   <tr>
@@ -24,13 +24,13 @@ load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on
   <tr>
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/ice-lance-study/"><img src="../assets/thumbs/ice-lance-study.webp" alt="ice lance" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/ice-lance-study/">ice lance</a></strong><br><sub><a href="../effects/projectiles/ice-lance-study.js">code</a> · medium · fx.render</sub></td>
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/flame-magic-bolt/"><img src="../assets/thumbs/flame-magic-bolt.webp" alt="flame magic bolt" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/flame-magic-bolt/">flame magic bolt</a></strong><br><sub><a href="../effects/projectiles/flame-magic-bolt.js">code</a> · low</sub></td>
-    <td width="25%"></td>
-    <td width="25%"></td>
+    <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/rainbow-arrow/"><img src="../assets/thumbs/rainbow-arrow.webp" alt="rainbow arrow" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/rainbow-arrow/">rainbow arrow</a></strong><br><sub><a href="../effects/projectiles/rainbow-arrow.js">code</a> · medium · fx.render</sub></td>
+    <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/plasma-dart/"><img src="../assets/thumbs/plasma-dart.webp" alt="thunder plasma dart" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/plasma-dart/">thunder plasma dart</a></strong><br><sub><a href="../effects/projectiles/plasma-dart.js">code</a> · medium</sub></td>
   </tr>
 </table>
 
 <details>
-<summary>table view (10 projectiles)</summary>
+<summary>table view (12 projectiles)</summary>
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
@@ -44,6 +44,8 @@ load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on
 | 54 | [golden-bladed lightning arrow](https://00gamedevs.com/en/effects/electric-magic-arrow-strike/) | [`electric-magic-arrow-strike.js`](../effects/projectiles/electric-magic-arrow-strike.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add electric-magic-arrow-strike` |
 | 70 | [ice lance](https://00gamedevs.com/en/effects/ice-lance-study/) | [`ice-lance-study.js`](../effects/projectiles/ice-lance-study.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add ice-lance-study` |
 | 81 | [flame magic bolt](https://00gamedevs.com/en/effects/flame-magic-bolt/) | [`flame-magic-bolt.js`](../effects/projectiles/flame-magic-bolt.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add flame-magic-bolt` |
+| 102 | [rainbow arrow](https://00gamedevs.com/en/effects/rainbow-arrow/) | [`rainbow-arrow.js`](../effects/projectiles/rainbow-arrow.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add rainbow-arrow` |
+| 103 | [thunder plasma dart](https://00gamedevs.com/en/effects/plasma-dart/) | [`plasma-dart.js`](../effects/projectiles/plasma-dart.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add plasma-dart` |
 
 </details>
 

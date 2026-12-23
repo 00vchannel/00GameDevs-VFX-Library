@@ -4,7 +4,7 @@
 
 100 種類以上のプロシージャル Three.js 3D エフェクト。すべて小さなコードだけで動きます。PNG テクスチャも GLB モデルも外部依存も不要で、ブラウザ上で調整してそのままゲームに組み込めます。
 
-現在 **100 種類** を 10 カテゴリ別に [`effects/`](./effects/) フォルダへ整理しています。各フォルダを開くとサムネイル一覧が表示されます。
+現在 **102 種類** を 10 カテゴリ別に [`effects/`](./effects/) フォルダへ整理しています。各フォルダを開くとサムネイル一覧が表示されます。
 
 [ギャラリーを開く](https://00gamedevs.com/ja/) · [フォルダから探す](./effects/) · [サムネイル一覧](./docs/CATALOG.md) · [使い方](#使い方) · [表現の幅](#表現の幅) · [仕組み](#仕組み) · [負荷ランク](#負荷ランク) · [ライセンス](./LICENSE)
 
@@ -14,7 +14,7 @@
 
 | フォルダ | 数 | 例 |
 |---|---|---|
-| [投射物 (projectiles/)](./effects/projectiles/) | 10 | [ファイアボール](https://00gamedevs.com/ja/effects/fireball/)、[金刃の雷矢](https://00gamedevs.com/ja/effects/electric-magic-arrow-strike/)、[火炎の魔弾](https://00gamedevs.com/ja/effects/flame-magic-bolt/)、[プラズマダート](https://00gamedevs.com/ja/effects/plasma-bolt/) |
+| [投射物 (projectiles/)](./effects/projectiles/) | 12 | [ファイアボール](https://00gamedevs.com/ja/effects/fireball/)、[金刃の雷矢](https://00gamedevs.com/ja/effects/electric-magic-arrow-strike/)、[火炎の魔弾](https://00gamedevs.com/ja/effects/flame-magic-bolt/)、[プラズマダート](https://00gamedevs.com/ja/effects/plasma-bolt/) |
 | [ビーム (beams/)](./effects/beams/) | 11 | [暗黒死滅光](https://00gamedevs.com/ja/effects/dark-annihilation-beam/)、[光糸ビーム](https://00gamedevs.com/ja/effects/continuous-beam/)、[波紋ビーム](https://00gamedevs.com/ja/effects/pulse-beam/)、[チャージビーム](https://00gamedevs.com/ja/effects/charged-beam/) |
 | [範囲エフェクト (area/)](./effects/area/) | 45 | [精密剣雨](https://00gamedevs.com/ja/effects/precision-sword-rain/)、[黄金の鎖雨](https://00gamedevs.com/ja/effects/golden-chain-rain/)、[闇鎖の魔法陣爆発](https://00gamedevs.com/ja/effects/darkchain-detonation/)、[次元を裂く斬撃](https://00gamedevs.com/ja/effects/dimensional-rend/) |
 | [爆発 (explosions/)](./effects/explosions/) | 17 | [星辰の爆裂魔法](https://00gamedevs.com/ja/effects/stellar-explosion/)、[花火の開花](https://00gamedevs.com/ja/effects/fireworks-bloom/)、[煙を吹き出す空中爆発](https://00gamedevs.com/ja/effects/billowing-airburst/)、[白熱の大爆発](https://00gamedevs.com/ja/effects/fire-explosion/) |
@@ -25,7 +25,7 @@
 | [環境 (environment/)](./effects/environment/) | 1 | [風にそよぐ手描きの草原](https://00gamedevs.com/ja/effects/painterly-grass/) |
 | [画面効果 (screen/)](./effects/screen/) | 2 | [インパクトフレーム](https://00gamedevs.com/ja/effects/impact-frame/)、[インパクトフレーム 2](https://00gamedevs.com/ja/effects/impact-frame-2/) |
 
-全 100 種類のサムネイル一覧とコマンドは [docs/CATALOG.md](./docs/CATALOG.md) を参照してください。
+全 102 種類のサムネイル一覧とコマンドは [docs/CATALOG.md](./docs/CATALOG.md) を参照してください。
 
 ## 使い方
 
@@ -63,7 +63,7 @@ npx github:00vchannel/00GameDevs-VFX-Library search lightning
 npx github:00vchannel/00GameDevs-VFX-Library info black-hole
 ```
 
-リポジトリをクローン後、`npm run preview` で全 100 種類をオフライン確認できます。
+リポジトリをクローン後、`npm run preview` で全 102 種類をオフライン確認できます。
 
 ## 表現の幅
 
@@ -73,7 +73,7 @@ npx github:00vchannel/00GameDevs-VFX-Library info black-hole
 
 ## 仕組み
 
-- **共通コアで軽量化。** 全 100 種類が `runtime/` 内の 38 個の共通ランタイムを共有するため合計約 6 MB に収まり、Vite や Rollup でツリーシェイキングされます。
+- **共通コアで軽量化。** 全 102 種類が `runtime/` 内の 38 個の共通ランタイムを共有するため合計約 6 MB に収まり、Vite や Rollup でツリーシェイキングされます。
 - **外部アセット不要。** メッシュ、プロシージャルテクスチャ、GLSL シェーダーを実行時に生成します。
 - **リアルタイム調整。** `fx.setOptions(...)` で色、サイズ、速度、ディテール、密度などを変更できます。
 - **ゲーム側の制御を尊重。** `update(dt)`、`hit()`、`stop()`、`reset()`、`seek()`、`dispose()` のみを提供し、当たり判定やダメージ処理には介入しません。

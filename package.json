@@ -832,6 +832,22 @@
     "./effects/area/precision-sword-rain": {
       "types": "./types/effects/precision-sword-rain.d.ts",
       "import": "./effects/area/precision-sword-rain.js"
+    },
+    "./effects/rainbow-arrow": {
+      "types": "./types/effects/rainbow-arrow.d.ts",
+      "import": "./effects/projectiles/rainbow-arrow.js"
+    },
+    "./effects/projectiles/rainbow-arrow": {
+      "types": "./types/effects/rainbow-arrow.d.ts",
+      "import": "./effects/projectiles/rainbow-arrow.js"
+    },
+    "./effects/plasma-dart": {
+      "types": "./types/effects/plasma-dart.d.ts",
+      "import": "./effects/projectiles/plasma-dart.js"
+    },
+    "./effects/projectiles/plasma-dart": {
+      "types": "./types/effects/plasma-dart.d.ts",
+      "import": "./effects/projectiles/plasma-dart.js"
     }
   },
   "files": [

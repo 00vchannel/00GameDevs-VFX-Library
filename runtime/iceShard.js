@@ -67,6 +67,8 @@ three = __toESM(three, 1);
 	});
 	const FROSTCRYSTAL_DART_DURATION = FROSTCRYSTAL_DART_TIMING.duration;
 	const FROSTCRYSTAL_DART_DEFAULTS = Object.freeze({
+		color: "#4ee8ff",
+		secondaryColor: "#8b5cf6",
 		size: 1,
 		speed: 1,
 		intensity: 1.05,
@@ -75,11 +77,6 @@ three = __toESM(three, 1);
 		impactScale: 1,
 		density: 1,
 		glowIntensity: 1,
-		colorCore: "#f2fdff",
-		colorPrimary: "#4ee8ff",
-		colorMid: "#1070e8",
-		colorDeep: "#061b4d",
-		colorAccent: "#8b5cf6",
 		quality: "high"
 	});
 	const QUALITY_PROFILES = Object.freeze({
@@ -120,9 +117,91 @@ three = __toESM(three, 1);
 		}
 		return fallback;
 	}
+	function clampVal(v, lo, hi) {
+		return v < lo ? lo : v > hi ? hi : v;
+	}
+	function hexToSrgbHsl(hex) {
+		const n = parseInt(hex.slice(1), 16);
+		const r = (n >> 16 & 255) / 255;
+		const g = (n >> 8 & 255) / 255;
+		const b = (n & 255) / 255;
+		const max = Math.max(r, g, b), min = Math.min(r, g, b);
+		const l = (max + min) * .5;
+		let h = 0, s = 0;
+		if (max !== min) {
+			const d = max - min;
+			s = l > .5 ? d / (2 - max - min) : d / (max + min);
+			if (max === r) h = (g - b) / d + (g < b ? 6 : 0);
+			else if (max === g) h = (b - r) / d + 2;
+			else h = (r - g) / d + 4;
+			h /= 6;
+		}
+		return {
+			h,
+			s,
+			l
+		};
+	}
+	function srgbHslToHex(h, s, l) {
+		const hue = (h % 1 + 1) % 1;
+		const sat = clampVal(s, 0, 1);
+		const lig = clampVal(l, 0, 1);
+		let r, g, b;
+		if (sat <= 1e-4) r = g = b = lig;
+		else {
+			const q = lig < .5 ? lig * (1 + sat) : lig + sat - lig * sat;
+			const p = 2 * lig - q;
+			const hue2rgb = (t) => {
+				let tt = t;
+				if (tt < 0) tt += 1;
+				if (tt > 1) tt -= 1;
+				if (tt < 1 / 6) return p + (q - p) * 6 * tt;
+				if (tt < 1 / 2) return q;
+				if (tt < 2 / 3) return p + (q - p) * (2 / 3 - tt) * 6;
+				return p;
+			};
+			r = hue2rgb(hue + 1 / 3);
+			g = hue2rgb(hue);
+			b = hue2rgb(hue - 1 / 3);
+		}
+		const toHex = (v) => Math.round(clampVal(v, 0, 1) * 255).toString(16).padStart(2, "0");
+		return "#" + toHex(r) + toHex(g) + toHex(b);
+	}
+	function deriveFrostcrystalDartPalette(colorHex, secondaryHex) {
+		const primary = hexColor(colorHex, FROSTCRYSTAL_DART_DEFAULTS.color);
+		const accent = hexColor(secondaryHex, FROSTCRYSTAL_DART_DEFAULTS.secondaryColor);
+		if (primary === "#4ee8ff") return {
+			core: "#f2fdff",
+			primary: "#4ee8ff",
+			mid: "#1070e8",
+			deep: "#061b4d",
+			accent
+		};
+		const { h, s, l } = hexToSrgbHsl(primary);
+		const isNeutral = s < .08;
+		const coolShift = h >= .2 && h <= .68;
+		const coreH = isNeutral ? h : (h + .035) % 1;
+		const coreS = isNeutral ? 0 : clampVal(s * .85, .55, .92);
+		const coreL = isNeutral ? .97 : clampVal(Math.max(l + .28, .84), .84, .93);
+		const midH = isNeutral ? .6 : (h + (coolShift ? .045 : -.04) + 1) % 1;
+		const midS = isNeutral ? .08 : clampVal(Math.max(s, .84), .84, .96);
+		const midL = isNeutral ? clampVal(l * .58, .28, .54) : clampVal(l * .74, .36, .48);
+		const deepH = isNeutral ? .62 : (h + (coolShift ? .07 : -.06) + 1) % 1;
+		const deepS = isNeutral ? .12 : clampVal(Math.max(s, .8), .8, .92);
+		const deepL = isNeutral ? clampVal(l * .22, .08, .18) : clampVal(l * .28, .12, .17);
+		return {
+			core: srgbHslToHex(coreH, coreS, coreL),
+			primary,
+			mid: srgbHslToHex(midH, midS, midL),
+			deep: srgbHslToHex(deepH, deepS, deepL),
+			accent
+		};
+	}
 	function normalizeFrostcrystalDartOptions(options = {}) {
 		const quality = options.quality === "low" || options.quality === "medium" ? options.quality : "high";
 		return {
+			color: hexColor(options.color ?? options.colorPrimary, FROSTCRYSTAL_DART_DEFAULTS.color),
+			secondaryColor: hexColor(options.secondaryColor ?? options.colorAccent, FROSTCRYSTAL_DART_DEFAULTS.secondaryColor),
 			size: finiteRange(options.size, .25, 2, FROSTCRYSTAL_DART_DEFAULTS.size),
 			speed: finiteRange(options.speed, .2, 2.5, FROSTCRYSTAL_DART_DEFAULTS.speed),
 			intensity: finiteRange(options.intensity, .45, 1.85, FROSTCRYSTAL_DART_DEFAULTS.intensity),
@@ -131,11 +210,6 @@ three = __toESM(three, 1);
 			impactScale: finiteRange(options.impactScale, .5, 1.7, FROSTCRYSTAL_DART_DEFAULTS.impactScale),
 			density: finiteRange(options.density, .25, 1, FROSTCRYSTAL_DART_DEFAULTS.density),
 			glowIntensity: finiteRange(options.glowIntensity, 0, 2.2, FROSTCRYSTAL_DART_DEFAULTS.glowIntensity),
-			colorCore: hexColor(options.colorCore, FROSTCRYSTAL_DART_DEFAULTS.colorCore),
-			colorPrimary: hexColor(options.colorPrimary ?? options.color, FROSTCRYSTAL_DART_DEFAULTS.colorPrimary),
-			colorMid: hexColor(options.colorMid, FROSTCRYSTAL_DART_DEFAULTS.colorMid),
-			colorDeep: hexColor(options.colorDeep, FROSTCRYSTAL_DART_DEFAULTS.colorDeep),
-			colorAccent: hexColor(options.colorAccent, FROSTCRYSTAL_DART_DEFAULTS.colorAccent),
 			quality
 		};
 	}
@@ -4151,6 +4225,7 @@ void main() {
 		const impactGroundAnchor = new three.Group();
 		impactGroundAnchor.name = "ImpactGroundCrystalAnchor";
 		const noiseEntry = acquireNoise(effectSeed);
+		const initPal = deriveFrostcrystalDartPalette(settings.color, settings.secondaryColor);
 		const sharedUniforms = {
 			uTime: { value: 0 },
 			uFlightProgress: { value: 0 },
@@ -4170,11 +4245,11 @@ void main() {
 			uGroundMask: { value: new three.Vector2(1, 1) },
 			uNoiseTex: { value: noiseEntry.texture },
 			uGroundTex: { value: noiseEntry.groundTexture },
-			uColorCore: { value: new three.Color(settings.colorCore) },
-			uColorPrimary: { value: new three.Color(settings.colorPrimary) },
-			uColorMid: { value: new three.Color(settings.colorMid) },
-			uColorDeep: { value: new three.Color(settings.colorDeep) },
-			uColorAccent: { value: new three.Color(settings.colorAccent) }
+			uColorCore: { value: new three.Color(initPal.core) },
+			uColorPrimary: { value: new three.Color(initPal.primary) },
+			uColorMid: { value: new three.Color(initPal.mid) },
+			uColorDeep: { value: new three.Color(initPal.deep) },
+			uColorAccent: { value: new three.Color(initPal.accent) }
 		};
 		let geoEntry = null;
 		let disposableMats = [];
@@ -4304,11 +4379,12 @@ void main() {
 			sharedUniforms.uImpactScale.value = settings.impactScale;
 			sharedUniforms.uDensity.value = settings.density;
 			sharedUniforms.uGlowIntensity.value = settings.glowIntensity;
-			sharedUniforms.uColorCore.value.set(settings.colorCore);
-			sharedUniforms.uColorPrimary.value.set(settings.colorPrimary);
-			sharedUniforms.uColorMid.value.set(settings.colorMid);
-			sharedUniforms.uColorDeep.value.set(settings.colorDeep);
-			sharedUniforms.uColorAccent.value.set(settings.colorAccent);
+			const pal = deriveFrostcrystalDartPalette(settings.color, settings.secondaryColor);
+			sharedUniforms.uColorCore.value.set(pal.core);
+			sharedUniforms.uColorPrimary.value.set(pal.primary);
+			sharedUniforms.uColorMid.value.set(pal.mid);
+			sharedUniforms.uColorDeep.value.set(pal.deep);
+			sharedUniforms.uColorAccent.value.set(pal.accent);
 		}
 		function setLayerVis(key, timeActive) {
 			const mesh = layerRegistry[key];
@@ -4522,9 +4598,14 @@ void main() {
 					if ("onLaunch" in nextOptions) cbLaunch = typeof nextOptions.onLaunch === "function" ? nextOptions.onLaunch : null;
 					if ("onImpact" in nextOptions) cbImpact = typeof nextOptions.onImpact === "function" ? nextOptions.onImpact : null;
 					if ("onComplete" in nextOptions) cbComplete = typeof nextOptions.onComplete === "function" ? nextOptions.onComplete : null;
+					const mappedNext = {
+						...nextOptions,
+						...!("color" in nextOptions) && "colorPrimary" in nextOptions ? { color: nextOptions.colorPrimary } : {},
+						...!("secondaryColor" in nextOptions) && "colorAccent" in nextOptions ? { secondaryColor: nextOptions.colorAccent } : {}
+					};
 					const merged = normalizeFrostcrystalDartOptions({
 						...settings,
-						...nextOptions
+						...mappedNext
 					});
 					const qualityChanged = merged.quality !== settings.quality;
 					settings = merged;
@@ -4588,9 +4669,14 @@ void main() {
 				if ("onLaunch" in next) cbLaunch = typeof next.onLaunch === "function" ? next.onLaunch : null;
 				if ("onImpact" in next) cbImpact = typeof next.onImpact === "function" ? next.onImpact : null;
 				if ("onComplete" in next) cbComplete = typeof next.onComplete === "function" ? next.onComplete : null;
+				const mappedNext = {
+					...next,
+					...!("color" in next) && "colorPrimary" in next ? { color: next.colorPrimary } : {},
+					...!("secondaryColor" in next) && "colorAccent" in next ? { secondaryColor: next.colorAccent } : {}
+				};
 				const merged = normalizeFrostcrystalDartOptions({
 					...settings,
-					...next
+					...mappedNext
 				});
 				const qualityChanged = merged.quality !== settings.quality;
 				settings = merged;
@@ -4671,6 +4757,7 @@ exports.FROSTCRYSTAL_DART_DURATION = FROSTCRYSTAL_DART_DURATION;
 exports.FROSTCRYSTAL_DART_TIMING = FROSTCRYSTAL_DART_TIMING;
 exports.clearFrostcrystalDartCache = clearFrostcrystalDartCache;
 exports.createFrostcrystalDartEffect = createFrostcrystalDartEffect;
+exports.deriveFrostcrystalDartPalette = deriveFrostcrystalDartPalette;
 exports.evalDartHeadX = evalDartHeadX;
 exports.evalFlightProgress = evalFlightProgress;
 exports.normalizeFrostcrystalDartOptions = normalizeFrostcrystalDartOptions;
@@ -4682,8 +4769,9 @@ const FROSTCRYSTAL_DART_DURATION = __vfxModule.FROSTCRYSTAL_DART_DURATION;
 const FROSTCRYSTAL_DART_TIMING = __vfxModule.FROSTCRYSTAL_DART_TIMING;
 const clearFrostcrystalDartCache = __vfxModule.clearFrostcrystalDartCache;
 const createFrostcrystalDartEffect = __vfxModule.createFrostcrystalDartEffect;
+const deriveFrostcrystalDartPalette = __vfxModule.deriveFrostcrystalDartPalette;
 const evalDartHeadX = __vfxModule.evalDartHeadX;
 const evalFlightProgress = __vfxModule.evalFlightProgress;
 const normalizeFrostcrystalDartOptions = __vfxModule.normalizeFrostcrystalDartOptions;
 const renderFrostcrystalEffects = __vfxModule.renderFrostcrystalEffects;
-export { FROSTCRYSTAL_DART_DEFAULTS, FROSTCRYSTAL_DART_DURATION, FROSTCRYSTAL_DART_TIMING, clearFrostcrystalDartCache, createFrostcrystalDartEffect, evalDartHeadX, evalFlightProgress, normalizeFrostcrystalDartOptions, renderFrostcrystalEffects };
+export { FROSTCRYSTAL_DART_DEFAULTS, FROSTCRYSTAL_DART_DURATION, FROSTCRYSTAL_DART_TIMING, clearFrostcrystalDartCache, createFrostcrystalDartEffect, deriveFrostcrystalDartPalette, evalDartHeadX, evalFlightProgress, normalizeFrostcrystalDartOptions, renderFrostcrystalEffects };

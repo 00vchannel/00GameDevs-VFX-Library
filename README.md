@@ -4,7 +4,7 @@
 
 100+ procedural 3d visual effects for three.js, every one a small piece of code. no png textures, no glb models, no runtime dependencies — just javascript and shaders you can tweak live or drop straight into a game.
 
-currently **100 effects** across 10 folders in [`effects/`](./effects/), with typescript types and gpu load ratings.
+currently **102 effects** across 10 folders in [`effects/`](./effects/), with typescript types and gpu load ratings.
 
 [open the gallery](https://00gamedevs.com/en/) · [browse effects](./effects/) · [visual catalog](./docs/CATALOG.md) · [use one](#use-one) · [range](#range) · [how it works](#how-it-works) · [load](#load) · [license](./LICENSE)
 
@@ -16,7 +16,7 @@ every category lives in its own folder under [`effects/`](./effects/) with a vis
 
 | folder | count | examples |
 |---|---|---|
-| [projectiles/](./effects/projectiles/) | 10 | [blazing fireball](https://00gamedevs.com/en/effects/fireball/), [golden-bladed lightning arrow](https://00gamedevs.com/en/effects/electric-magic-arrow-strike/), [flame magic bolt](https://00gamedevs.com/en/effects/flame-magic-bolt/), [plasma dart](https://00gamedevs.com/en/effects/plasma-bolt/) |
+| [projectiles/](./effects/projectiles/) | 12 | [blazing fireball](https://00gamedevs.com/en/effects/fireball/), [golden-bladed lightning arrow](https://00gamedevs.com/en/effects/electric-magic-arrow-strike/), [flame magic bolt](https://00gamedevs.com/en/effects/flame-magic-bolt/), [plasma dart](https://00gamedevs.com/en/effects/plasma-bolt/) |
 | [beams/](./effects/beams/) | 11 | [dark annihilation beam](https://00gamedevs.com/en/effects/dark-annihilation-beam/), [threadwoven beam](https://00gamedevs.com/en/effects/continuous-beam/), [ringpulse ray](https://00gamedevs.com/en/effects/pulse-beam/), [charged light cannon](https://00gamedevs.com/en/effects/charged-beam/) |
 | [area/](./effects/area/) | 45 | [precision sword rain](https://00gamedevs.com/en/effects/precision-sword-rain/), [golden chain rain](https://00gamedevs.com/en/effects/golden-chain-rain/), [darkchain sigil rupture](https://00gamedevs.com/en/effects/darkchain-detonation/), [rift-shattering slashes](https://00gamedevs.com/en/effects/dimensional-rend/) |
 | [explosions/](./effects/explosions/) | 17 | [stellar explosion magic](https://00gamedevs.com/en/effects/stellar-explosion/), [fireworks bloom](https://00gamedevs.com/en/effects/fireworks-bloom/), [billowing airburst](https://00gamedevs.com/en/effects/billowing-airburst/), [white-hot fireburst](https://00gamedevs.com/en/effects/fire-explosion/) |
@@ -27,7 +27,7 @@ every category lives in its own folder under [`effects/`](./effects/) with a vis
 | [environment/](./effects/environment/) | 1 | [windswept meadow](https://00gamedevs.com/en/effects/painterly-grass/) |
 | [screen/](./effects/screen/) | 2 | [impact frame](https://00gamedevs.com/en/effects/impact-frame/), [impact frame 2](https://00gamedevs.com/en/effects/impact-frame-2/) |
 
-all 100 effects with visual thumbnails and install commands: [docs/CATALOG.md](./docs/CATALOG.md).
+all 102 effects with visual thumbnails and install commands: [docs/CATALOG.md](./docs/CATALOG.md).
 
 ## use one.
 
@@ -65,7 +65,7 @@ npx github:00vchannel/00GameDevs-VFX-Library search lightning
 npx github:00vchannel/00GameDevs-VFX-Library info black-hole
 ```
 
-cloned the repo? run `npm run preview` to open a minimal offline switcher for all 100 effects.
+cloned the repo? run `npm run preview` to open a minimal offline switcher for all 102 effects.
 
 <details>
 <summary>react three fiber</summary>
@@ -95,7 +95,7 @@ full wiring details for every contract: [docs/INTEGRATION.md](./docs/INTEGRATION
 
 ## how it works.
 
-- **deduplicated cores.** all 100 effects share 38 procedural runtime modules in `runtime/` (~6 mb unpacked instead of 40+ mb of duplicated bundles) and tree-shake cleanly in vite, rollup, webpack, and esbuild.
+- **deduplicated cores.** all 102 effects share 38 procedural runtime modules in `runtime/` (~6 mb unpacked instead of 40+ mb of duplicated bundles) and tree-shake cleanly in vite, rollup, webpack, and esbuild.
 - **zero asset pipeline.** meshes, ribbons, procedural data textures, and glsl shaders are synthesized at runtime. no pngs, no blender exports, no external fetches.
 - **live parameters.** tint palettes and adjust size, speed, detail, density, quantity, or spread at runtime via `fx.setOptions(...)`.
 - **your loop, your rules.** effects expose `update(dt)`, `hit()`, `stop()`, `reset()`, `seek()`, and `dispose()`. they never spawn hidden animation loops or touch damage, collisions, or camera shake.
