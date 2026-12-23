@@ -27,17 +27,17 @@
 
 | effect | file | load | hook | copy standalone file |
 |---|---|---|---|---|
-| [threadwoven beam](https://00gamedevs.com/en/effects/continuous-beam/) | [`continuous-beam.js`](./continuous-beam.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add continuous-beam` |
-| [ringpulse ray](https://00gamedevs.com/en/effects/pulse-beam/) | [`pulse-beam.js`](./pulse-beam.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add pulse-beam` |
-| [charged light cannon](https://00gamedevs.com/en/effects/charged-beam/) | [`charged-beam.js`](./charged-beam.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add charged-beam` |
-| [forked lightning stream](https://00gamedevs.com/en/effects/arc-ray/) | [`arc-ray.js`](./arc-ray.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add arc-ray` |
-| [solar halo beam](https://00gamedevs.com/en/effects/radiant-beam/) | [`radiant-beam.js`](./radiant-beam.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add radiant-beam` |
-| [dark energy siphon](https://00gamedevs.com/en/effects/soul-siphon/) | [`soul-siphon.js`](./soul-siphon.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add soul-siphon` |
-| [corrosive venom jet](https://00gamedevs.com/en/effects/venom-stream/) | [`venom-stream.js`](./venom-stream.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add venom-stream` |
-| [sustained arc](https://00gamedevs.com/en/effects/sustained-arc/) | [`sustained-arc.js`](./sustained-arc.js) | medium (quick) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add sustained-arc` |
-| [starblade cataclysm](https://00gamedevs.com/en/effects/starblade-cataclysm/) | [`starblade-cataclysm.js`](./starblade-cataclysm.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add starblade-cataclysm` |
-| [anime flame flow](https://00gamedevs.com/en/effects/anime-flame-shield/) | [`anime-flame-shield.js`](./anime-flame-shield.js) | medium (est.) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add anime-flame-shield` |
-| [dark annihilation beam](https://00gamedevs.com/en/effects/dark-annihilation-beam/) | [`dark-annihilation-beam.js`](./dark-annihilation-beam.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dark-annihilation-beam` |
+| [threadwoven beam](https://00gamedevs.com/en/effects/continuous-beam/) | [`continuous-beam.js`](./continuous-beam.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add continuous-beam` |
+| [ringpulse ray](https://00gamedevs.com/en/effects/pulse-beam/) | [`pulse-beam.js`](./pulse-beam.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add pulse-beam` |
+| [charged light cannon](https://00gamedevs.com/en/effects/charged-beam/) | [`charged-beam.js`](./charged-beam.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add charged-beam` |
+| [forked lightning stream](https://00gamedevs.com/en/effects/arc-ray/) | [`arc-ray.js`](./arc-ray.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add arc-ray` |
+| [solar halo beam](https://00gamedevs.com/en/effects/radiant-beam/) | [`radiant-beam.js`](./radiant-beam.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add radiant-beam` |
+| [dark energy siphon](https://00gamedevs.com/en/effects/soul-siphon/) | [`soul-siphon.js`](./soul-siphon.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add soul-siphon` |
+| [corrosive venom jet](https://00gamedevs.com/en/effects/venom-stream/) | [`venom-stream.js`](./venom-stream.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add venom-stream` |
+| [sustained arc](https://00gamedevs.com/en/effects/sustained-arc/) | [`sustained-arc.js`](./sustained-arc.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add sustained-arc` |
+| [starblade cataclysm](https://00gamedevs.com/en/effects/starblade-cataclysm/) | [`starblade-cataclysm.js`](./starblade-cataclysm.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add starblade-cataclysm` |
+| [anime flame flow](https://00gamedevs.com/en/effects/anime-flame-shield/) | [`anime-flame-shield.js`](./anime-flame-shield.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add anime-flame-shield` |
+| [dark annihilation beam](https://00gamedevs.com/en/effects/dark-annihilation-beam/) | [`dark-annihilation-beam.js`](./dark-annihilation-beam.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dark-annihilation-beam` |
 
 import from the installed package:
 

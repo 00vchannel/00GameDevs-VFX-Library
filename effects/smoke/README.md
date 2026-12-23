@@ -21,11 +21,11 @@
 
 | effect | file | load | hook | copy standalone file |
 |---|---|---|---|---|
-| [billowing smoke column](https://00gamedevs.com/en/effects/smoke-column/) | [`smoke-column.js`](./smoke-column.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add smoke-column` |
-| [ground-hugging mist](https://00gamedevs.com/en/effects/ground-fog/) | [`ground-fog.js`](./ground-fog.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ground-fog` |
-| [rising steam jet](https://00gamedevs.com/en/effects/steam-jet/) | [`steam-jet.js`](./steam-jet.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add steam-jet` |
-| [dispersing smoke puff](https://00gamedevs.com/en/effects/smoke-puff/) | [`smoke-puff.js`](./smoke-puff.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add smoke-puff` |
-| [interactive ground fog](https://00gamedevs.com/en/effects/interactive-ground-fog/) | [`interactive-ground-fog.js`](./interactive-ground-fog.js) | medium (est.) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add interactive-ground-fog` |
+| [billowing smoke column](https://00gamedevs.com/en/effects/smoke-column/) | [`smoke-column.js`](./smoke-column.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add smoke-column` |
+| [ground-hugging mist](https://00gamedevs.com/en/effects/ground-fog/) | [`ground-fog.js`](./ground-fog.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ground-fog` |
+| [rising steam jet](https://00gamedevs.com/en/effects/steam-jet/) | [`steam-jet.js`](./steam-jet.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add steam-jet` |
+| [dispersing smoke puff](https://00gamedevs.com/en/effects/smoke-puff/) | [`smoke-puff.js`](./smoke-puff.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add smoke-puff` |
+| [interactive ground fog](https://00gamedevs.com/en/effects/interactive-ground-fog/) | [`interactive-ground-fog.js`](./interactive-ground-fog.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add interactive-ground-fog` |
 
 import from the installed package:
 

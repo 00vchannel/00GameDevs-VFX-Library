@@ -27,16 +27,16 @@
 
 | effect | file | load | hook | copy standalone file |
 |---|---|---|---|---|
-| [blazing fireball](https://00gamedevs.com/en/effects/fireball/) | [`fireball.js`](./fireball.js) | medium (quick) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add fireball` |
-| [plasma dart](https://00gamedevs.com/en/effects/plasma-bolt/) | [`plasma-bolt.js`](./plasma-bolt.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add plasma-bolt` |
-| [frostcrystal dart](https://00gamedevs.com/en/effects/ice-shard/) | [`ice-shard.js`](./ice-shard.js) | low (est.) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shard` |
-| [runic crystal missiles](https://00gamedevs.com/en/effects/arcane-missile/) | [`arcane-missile.js`](./arcane-missile.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add arcane-missile` |
-| [crystal-toothed ice wheel](https://00gamedevs.com/en/effects/frost-wheel/) | [`frost-wheel.js`](./frost-wheel.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add frost-wheel` |
-| [afterimage glaive](https://00gamedevs.com/en/effects/shadow-glaive/) | [`shadow-glaive.js`](./shadow-glaive.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add shadow-glaive` |
-| [spiraling wind spear](https://00gamedevs.com/en/effects/spiral-gale/) | [`spiral-gale.js`](./spiral-gale.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add spiral-gale` |
-| [golden-bladed lightning arrow](https://00gamedevs.com/en/effects/electric-magic-arrow-strike/) | [`electric-magic-arrow-strike.js`](./electric-magic-arrow-strike.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add electric-magic-arrow-strike` |
-| [ice lance](https://00gamedevs.com/en/effects/ice-lance-study/) | [`ice-lance-study.js`](./ice-lance-study.js) | medium (p95) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add ice-lance-study` |
-| [flame magic bolt](https://00gamedevs.com/en/effects/flame-magic-bolt/) | [`flame-magic-bolt.js`](./flame-magic-bolt.js) | low (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add flame-magic-bolt` |
+| [blazing fireball](https://00gamedevs.com/en/effects/fireball/) | [`fireball.js`](./fireball.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add fireball` |
+| [plasma dart](https://00gamedevs.com/en/effects/plasma-bolt/) | [`plasma-bolt.js`](./plasma-bolt.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add plasma-bolt` |
+| [frostcrystal dart](https://00gamedevs.com/en/effects/ice-shard/) | [`ice-shard.js`](./ice-shard.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shard` |
+| [runic crystal missiles](https://00gamedevs.com/en/effects/arcane-missile/) | [`arcane-missile.js`](./arcane-missile.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add arcane-missile` |
+| [crystal-toothed ice wheel](https://00gamedevs.com/en/effects/frost-wheel/) | [`frost-wheel.js`](./frost-wheel.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add frost-wheel` |
+| [afterimage glaive](https://00gamedevs.com/en/effects/shadow-glaive/) | [`shadow-glaive.js`](./shadow-glaive.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add shadow-glaive` |
+| [spiraling wind spear](https://00gamedevs.com/en/effects/spiral-gale/) | [`spiral-gale.js`](./spiral-gale.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add spiral-gale` |
+| [golden-bladed lightning arrow](https://00gamedevs.com/en/effects/electric-magic-arrow-strike/) | [`electric-magic-arrow-strike.js`](./electric-magic-arrow-strike.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add electric-magic-arrow-strike` |
+| [ice lance](https://00gamedevs.com/en/effects/ice-lance-study/) | [`ice-lance-study.js`](./ice-lance-study.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add ice-lance-study` |
+| [flame magic bolt](https://00gamedevs.com/en/effects/flame-magic-bolt/) | [`flame-magic-bolt.js`](./flame-magic-bolt.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add flame-magic-bolt` |
 
 import from the installed package:
 

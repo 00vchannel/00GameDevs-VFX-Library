@@ -350,7 +350,7 @@ function formatInfo(spec){
   `${spec.name?.en??spec.id} (${spec.kind}:${spec.id})`,
   spec.description?.en?`  Summary:  ${spec.description.en}`:null,
   `  Category: ${spec.category??'-'}${(spec.schools?.length)?` | Schools: ${spec.schools.join(', ')}`:''}`,
-  `  Load:     ${load}${spec.load?.status==='measured'?` (measured desktop P95)`:''}`,
+  `  Load:     ${load}${load!=='unassessed'?' (quick estimate)':''}`,
   `  Type:     ${spec.integration?.type??'scene-object'}${spec.integration?.requiredRenderHook?' (requires fx.render)':''}`,
   `  Deps:     three@${spec.dependencies?.three??'0.187.0'}${addons.length?` + ${addons.join(', ')}`:''}`,
   spec.pageUrls?.en?`  Preview:  ${spec.pageUrls.en}`:null,

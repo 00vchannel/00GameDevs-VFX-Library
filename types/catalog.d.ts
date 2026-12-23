@@ -7,8 +7,7 @@ export interface EffectCatalogEntry {
   category: string;
   schools: string[];
   loadLevel: 'low' | 'medium' | 'high' | 'unassessed';
-  loadStatus: string;
-  scoreMs: number | null;
+  loadStatus: 'estimated' | 'unassessed';
   integrationType: 'scene-object' | 'postprocess';
   requiredRenderHook: boolean;
   hasAttachWeapon: boolean;

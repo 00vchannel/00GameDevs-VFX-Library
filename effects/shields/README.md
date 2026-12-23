@@ -15,10 +15,10 @@
 
 | effect | file | load | hook | copy standalone file |
 |---|---|---|---|---|
-| [prismatic crystal bulwark](https://00gamedevs.com/en/effects/prism-guard/) | [`prism-guard.js`](./prism-guard.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add prism-guard` |
-| [prismatic crystal block](https://00gamedevs.com/en/effects/prism-parry/) | [`prism-parry.js`](./prism-parry.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add prism-parry` |
-| [aegis weave](https://00gamedevs.com/en/effects/aegis-weave/) | [`aegis-weave.js`](./aegis-weave.js) | medium (quick) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add aegis-weave` |
-| [crystal ice shield](https://00gamedevs.com/en/effects/ice-shield-study/) | [`ice-shield-study.js`](./ice-shield-study.js) | medium (p95) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shield-study` |
+| [prismatic crystal bulwark](https://00gamedevs.com/en/effects/prism-guard/) | [`prism-guard.js`](./prism-guard.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add prism-guard` |
+| [prismatic crystal block](https://00gamedevs.com/en/effects/prism-parry/) | [`prism-parry.js`](./prism-parry.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add prism-parry` |
+| [aegis weave](https://00gamedevs.com/en/effects/aegis-weave/) | [`aegis-weave.js`](./aegis-weave.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add aegis-weave` |
+| [crystal ice shield](https://00gamedevs.com/en/effects/ice-shield-study/) | [`ice-shield-study.js`](./ice-shield-study.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shield-study` |
 
 import from the installed package:
 

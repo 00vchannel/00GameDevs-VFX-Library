@@ -15,7 +15,7 @@
 
 | effect | file | load | hook | copy standalone file |
 |---|---|---|---|---|
-| [windswept meadow](https://00gamedevs.com/en/effects/painterly-grass/) | [`painterly-grass.js`](./painterly-grass.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add painterly-grass` |
+| [windswept meadow](https://00gamedevs.com/en/effects/painterly-grass/) | [`painterly-grass.js`](./painterly-grass.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add painterly-grass` |
 
 import from the installed package:
 

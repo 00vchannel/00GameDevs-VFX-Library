@@ -15,10 +15,10 @@
 
 | effect | file | load | hook | copy standalone file |
 |---|---|---|---|---|
-| [leaf-swept vortex](https://00gamedevs.com/en/effects/wind-vortex/) | [`wind-vortex.js`](./wind-vortex.js) | medium (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add wind-vortex` |
-| [sand-swept vortex](https://00gamedevs.com/en/effects/dust-devil/) | [`dust-devil.js`](./dust-devil.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dust-devil` |
-| [flame-swept vortex](https://00gamedevs.com/en/effects/fire-vortex/) | [`fire-vortex.js`](./fire-vortex.js) | medium (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fire-vortex` |
-| [runic ring vortex](https://00gamedevs.com/en/effects/energy-vortex/) | [`energy-vortex.js`](./energy-vortex.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-vortex` |
+| [leaf-swept vortex](https://00gamedevs.com/en/effects/wind-vortex/) | [`wind-vortex.js`](./wind-vortex.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add wind-vortex` |
+| [sand-swept vortex](https://00gamedevs.com/en/effects/dust-devil/) | [`dust-devil.js`](./dust-devil.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dust-devil` |
+| [flame-swept vortex](https://00gamedevs.com/en/effects/fire-vortex/) | [`fire-vortex.js`](./fire-vortex.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fire-vortex` |
+| [runic ring vortex](https://00gamedevs.com/en/effects/energy-vortex/) | [`energy-vortex.js`](./energy-vortex.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-vortex` |
 
 import from the installed package:
 

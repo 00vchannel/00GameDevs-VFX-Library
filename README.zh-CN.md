@@ -81,7 +81,7 @@ npx github:00vchannel/00GameDevs-VFX-Library info black-hole
 
 ## 负载分级
 
-[docs/CATALOG.md](./docs/CATALOG.md) 逐款注明来源：`28` 款 RTX 3090 1080p 三轮正式 P95 实测、`60` 款快测、`11` 款估算／指派、`1` 款待评测（轻量 58 · 标准 39 · 较高负载 2）。
+每款特效在 [docs/CATALOG.md](./docs/CATALOG.md) 均提供快速估算的相对 GPU 负载参考（轻量 / 标准 / 较高负载），方便初步筛选；实际帧率取决于屏幕占比、同屏数量与目标设备，移动端请以实机性能测试为准。
 
 ## 许可协议
 

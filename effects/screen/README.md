@@ -15,8 +15,8 @@
 
 | effect | file | load | hook | copy standalone file |
 |---|---|---|---|---|
-| [impact frame](https://00gamedevs.com/en/effects/impact-frame/) | [`impact-frame.js`](./impact-frame.js) | high (p95) | `EffectComposer` | `npx github:00vchannel/00GameDevs-VFX-Library add impact-frame` |
-| [impact frame 2](https://00gamedevs.com/en/effects/impact-frame-2/) | [`impact-frame-2.js`](./impact-frame-2.js) | high (p95) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add impact-frame-2` |
+| [impact frame](https://00gamedevs.com/en/effects/impact-frame/) | [`impact-frame.js`](./impact-frame.js) | high | `EffectComposer` | `npx github:00vchannel/00GameDevs-VFX-Library add impact-frame` |
+| [impact frame 2](https://00gamedevs.com/en/effects/impact-frame-2/) | [`impact-frame-2.js`](./impact-frame-2.js) | high | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add impact-frame-2` |
 
 import from the installed package:
 

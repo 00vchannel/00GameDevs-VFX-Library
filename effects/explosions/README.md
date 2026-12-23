@@ -39,23 +39,23 @@
 
 | effect | file | load | hook | copy standalone file |
 |---|---|---|---|---|
-| [white-hot fireburst](https://00gamedevs.com/en/effects/fire-explosion/) | [`fire-explosion.js`](./fire-explosion.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fire-explosion` |
-| [lightning arc burst](https://00gamedevs.com/en/effects/energy-burst/) | [`energy-burst.js`](./energy-burst.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-burst` |
-| [dust-raising shockwave](https://00gamedevs.com/en/effects/shockwave/) | [`shockwave.js`](./shockwave.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add shockwave` |
-| [shattering frostburst](https://00gamedevs.com/en/effects/ice-shatter/) | [`ice-shatter.js`](./ice-shatter.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shatter` |
-| [surging flame tide](https://00gamedevs.com/en/effects/flame-surge/) | [`flame-surge.js`](./flame-surge.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add flame-surge` |
-| [vortex lightning strike](https://00gamedevs.com/en/effects/thunder-strike/) | [`thunder-strike.js`](./thunder-strike.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add thunder-strike` |
-| [breaking tidal surge](https://00gamedevs.com/en/effects/tidal-surge/) | [`tidal-surge.js`](./tidal-surge.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add tidal-surge` |
-| [astral ring detonation](https://00gamedevs.com/en/effects/astral-convergence/) | [`astral-convergence.js`](./astral-convergence.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add astral-convergence` |
-| [molten vein fissure](https://00gamedevs.com/en/effects/magma-fissure/) | [`magma-fissure.js`](./magma-fissure.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add magma-fissure` |
-| [vitality blossom](https://00gamedevs.com/en/effects/revival-bloom/) | [`revival-bloom.js`](./revival-bloom.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add revival-bloom` |
-| [falling frost spear array](https://00gamedevs.com/en/effects/frost-lance-rain/) | [`frost-lance-rain.js`](./frost-lance-rain.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add frost-lance-rain` |
-| [billowing airburst](https://00gamedevs.com/en/effects/billowing-airburst/) | [`billowing-airburst.js`](./billowing-airburst.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add billowing-airburst` |
-| [starfire explosion](https://00gamedevs.com/en/effects/starblade-explosion/) | [`starblade-explosion.js`](./starblade-explosion.js) | medium (est.) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add starblade-explosion` |
-| [rolling flame burst](https://00gamedevs.com/en/effects/rolling-fireburst/) | [`rolling-fireburst.js`](./rolling-fireburst.js) | low (est.) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add rolling-fireburst` |
-| [comic ink arcs](https://00gamedevs.com/en/effects/comic-ink-arcs/) | [`comic-ink-arcs.js`](./comic-ink-arcs.js) | medium (est.) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add comic-ink-arcs` |
-| [fireworks bloom](https://00gamedevs.com/en/effects/fireworks-bloom/) | [`fireworks-bloom.js`](./fireworks-bloom.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fireworks-bloom` |
-| [stellar explosion magic](https://00gamedevs.com/en/effects/stellar-explosion/) | [`stellar-explosion.js`](./stellar-explosion.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add stellar-explosion` |
+| [white-hot fireburst](https://00gamedevs.com/en/effects/fire-explosion/) | [`fire-explosion.js`](./fire-explosion.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fire-explosion` |
+| [lightning arc burst](https://00gamedevs.com/en/effects/energy-burst/) | [`energy-burst.js`](./energy-burst.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-burst` |
+| [dust-raising shockwave](https://00gamedevs.com/en/effects/shockwave/) | [`shockwave.js`](./shockwave.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add shockwave` |
+| [shattering frostburst](https://00gamedevs.com/en/effects/ice-shatter/) | [`ice-shatter.js`](./ice-shatter.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shatter` |
+| [surging flame tide](https://00gamedevs.com/en/effects/flame-surge/) | [`flame-surge.js`](./flame-surge.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add flame-surge` |
+| [vortex lightning strike](https://00gamedevs.com/en/effects/thunder-strike/) | [`thunder-strike.js`](./thunder-strike.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add thunder-strike` |
+| [breaking tidal surge](https://00gamedevs.com/en/effects/tidal-surge/) | [`tidal-surge.js`](./tidal-surge.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add tidal-surge` |
+| [astral ring detonation](https://00gamedevs.com/en/effects/astral-convergence/) | [`astral-convergence.js`](./astral-convergence.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add astral-convergence` |
+| [molten vein fissure](https://00gamedevs.com/en/effects/magma-fissure/) | [`magma-fissure.js`](./magma-fissure.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add magma-fissure` |
+| [vitality blossom](https://00gamedevs.com/en/effects/revival-bloom/) | [`revival-bloom.js`](./revival-bloom.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add revival-bloom` |
+| [falling frost spear array](https://00gamedevs.com/en/effects/frost-lance-rain/) | [`frost-lance-rain.js`](./frost-lance-rain.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add frost-lance-rain` |
+| [billowing airburst](https://00gamedevs.com/en/effects/billowing-airburst/) | [`billowing-airburst.js`](./billowing-airburst.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add billowing-airburst` |
+| [starfire explosion](https://00gamedevs.com/en/effects/starblade-explosion/) | [`starblade-explosion.js`](./starblade-explosion.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add starblade-explosion` |
+| [rolling flame burst](https://00gamedevs.com/en/effects/rolling-fireburst/) | [`rolling-fireburst.js`](./rolling-fireburst.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add rolling-fireburst` |
+| [comic ink arcs](https://00gamedevs.com/en/effects/comic-ink-arcs/) | [`comic-ink-arcs.js`](./comic-ink-arcs.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add comic-ink-arcs` |
+| [fireworks bloom](https://00gamedevs.com/en/effects/fireworks-bloom/) | [`fireworks-bloom.js`](./fireworks-bloom.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fireworks-bloom` |
+| [stellar explosion magic](https://00gamedevs.com/en/effects/stellar-explosion/) | [`stellar-explosion.js`](./stellar-explosion.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add stellar-explosion` |
 
 import from the installed package:
 

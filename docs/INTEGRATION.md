@@ -74,6 +74,6 @@ npm run preview
 
 ## load ratings.
 
-newer effects are benchmarked on a desktop rtx 3090 at 1080p across three independent valid runs (peak-phase p95 frame-time delta averaged). earlier entries are labeled `quick-measured`, `estimated`, `assigned`, or `unassessed` in [CATALOG.md](./CATALOG.md).
+all `low`, `medium`, and `high` labels in [CATALOG.md](./CATALOG.md) are quick relative gpu estimates meant as a rough starting point. actual frame time depends on screen fill, active instances, and hardware (especially mobile webgl), so profile on your target device.
 
 [gallery](https://00gamedevs.com/en/) · [effects](../effects/) · [repo](https://github.com/00vchannel/00GameDevs-VFX-Library)

@@ -15,7 +15,7 @@
 
 | effect | file | load | hook | copy standalone file |
 |---|---|---|---|---|
-| [gate of astral tracery](https://00gamedevs.com/en/effects/astral-gate/) | [`astral-gate.js`](./astral-gate.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add astral-gate` |
+| [gate of astral tracery](https://00gamedevs.com/en/effects/astral-gate/) | [`astral-gate.js`](./astral-gate.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add astral-gate` |
 
 import from the installed package:
 

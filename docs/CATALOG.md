@@ -4,7 +4,7 @@ every effect is a standalone procedural three.js module under the mit license. n
 
 copy one into your project: `npx github:00vchannel/00GameDevs-VFX-Library add <id>` · inspect options and hooks: `npx github:00vchannel/00GameDevs-VFX-Library info <id>`
 
-load key: `low` / `medium` / `high` / `unassessed` · `(p95)` 3-run desktop rtx 3090 1080p p95 benchmark · `(quick)` quick-measured · `(est.)` estimated or assigned · `*` call `fx.render(renderer, scene, camera)` in place of `renderer.render`.
+load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on your target device, especially mobile webgl) · `*` call `fx.render(renderer, scene, camera)` in place of `renderer.render`.
 
 ## projectiles. (10)
 
@@ -34,16 +34,16 @@ load key: `low` / `medium` / `high` / `unassessed` · `(p95)` 3-run desktop rtx 
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
-| 01 | [blazing fireball](https://00gamedevs.com/en/effects/fireball/) | [`fireball.js`](../effects/projectiles/fireball.js) | medium (quick) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add fireball` |
-| 02 | [plasma dart](https://00gamedevs.com/en/effects/plasma-bolt/) | [`plasma-bolt.js`](../effects/projectiles/plasma-bolt.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add plasma-bolt` |
-| 03 | [frostcrystal dart](https://00gamedevs.com/en/effects/ice-shard/) | [`ice-shard.js`](../effects/projectiles/ice-shard.js) | low (est.) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shard` |
-| 04 | [runic crystal missiles](https://00gamedevs.com/en/effects/arcane-missile/) | [`arcane-missile.js`](../effects/projectiles/arcane-missile.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add arcane-missile` |
-| 26 | [crystal-toothed ice wheel](https://00gamedevs.com/en/effects/frost-wheel/) | [`frost-wheel.js`](../effects/projectiles/frost-wheel.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add frost-wheel` |
-| 32 | [afterimage glaive](https://00gamedevs.com/en/effects/shadow-glaive/) | [`shadow-glaive.js`](../effects/projectiles/shadow-glaive.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add shadow-glaive` |
-| 36 | [spiraling wind spear](https://00gamedevs.com/en/effects/spiral-gale/) | [`spiral-gale.js`](../effects/projectiles/spiral-gale.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add spiral-gale` |
-| 54 | [golden-bladed lightning arrow](https://00gamedevs.com/en/effects/electric-magic-arrow-strike/) | [`electric-magic-arrow-strike.js`](../effects/projectiles/electric-magic-arrow-strike.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add electric-magic-arrow-strike` |
-| 70 | [ice lance](https://00gamedevs.com/en/effects/ice-lance-study/) | [`ice-lance-study.js`](../effects/projectiles/ice-lance-study.js) | medium (p95) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add ice-lance-study` |
-| 81 | [flame magic bolt](https://00gamedevs.com/en/effects/flame-magic-bolt/) | [`flame-magic-bolt.js`](../effects/projectiles/flame-magic-bolt.js) | low (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add flame-magic-bolt` |
+| 01 | [blazing fireball](https://00gamedevs.com/en/effects/fireball/) | [`fireball.js`](../effects/projectiles/fireball.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add fireball` |
+| 02 | [plasma dart](https://00gamedevs.com/en/effects/plasma-bolt/) | [`plasma-bolt.js`](../effects/projectiles/plasma-bolt.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add plasma-bolt` |
+| 03 | [frostcrystal dart](https://00gamedevs.com/en/effects/ice-shard/) | [`ice-shard.js`](../effects/projectiles/ice-shard.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shard` |
+| 04 | [runic crystal missiles](https://00gamedevs.com/en/effects/arcane-missile/) | [`arcane-missile.js`](../effects/projectiles/arcane-missile.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add arcane-missile` |
+| 26 | [crystal-toothed ice wheel](https://00gamedevs.com/en/effects/frost-wheel/) | [`frost-wheel.js`](../effects/projectiles/frost-wheel.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add frost-wheel` |
+| 32 | [afterimage glaive](https://00gamedevs.com/en/effects/shadow-glaive/) | [`shadow-glaive.js`](../effects/projectiles/shadow-glaive.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add shadow-glaive` |
+| 36 | [spiraling wind spear](https://00gamedevs.com/en/effects/spiral-gale/) | [`spiral-gale.js`](../effects/projectiles/spiral-gale.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add spiral-gale` |
+| 54 | [golden-bladed lightning arrow](https://00gamedevs.com/en/effects/electric-magic-arrow-strike/) | [`electric-magic-arrow-strike.js`](../effects/projectiles/electric-magic-arrow-strike.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add electric-magic-arrow-strike` |
+| 70 | [ice lance](https://00gamedevs.com/en/effects/ice-lance-study/) | [`ice-lance-study.js`](../effects/projectiles/ice-lance-study.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add ice-lance-study` |
+| 81 | [flame magic bolt](https://00gamedevs.com/en/effects/flame-magic-bolt/) | [`flame-magic-bolt.js`](../effects/projectiles/flame-magic-bolt.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add flame-magic-bolt` |
 
 </details>
 
@@ -75,17 +75,17 @@ load key: `low` / `medium` / `high` / `unassessed` · `(p95)` 3-run desktop rtx 
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
-| 05 | [threadwoven beam](https://00gamedevs.com/en/effects/continuous-beam/) | [`continuous-beam.js`](../effects/beams/continuous-beam.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add continuous-beam` |
-| 06 | [ringpulse ray](https://00gamedevs.com/en/effects/pulse-beam/) | [`pulse-beam.js`](../effects/beams/pulse-beam.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add pulse-beam` |
-| 07 | [charged light cannon](https://00gamedevs.com/en/effects/charged-beam/) | [`charged-beam.js`](../effects/beams/charged-beam.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add charged-beam` |
-| 08 | [forked lightning stream](https://00gamedevs.com/en/effects/arc-ray/) | [`arc-ray.js`](../effects/beams/arc-ray.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add arc-ray` |
-| 29 | [solar halo beam](https://00gamedevs.com/en/effects/radiant-beam/) | [`radiant-beam.js`](../effects/beams/radiant-beam.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add radiant-beam` |
-| 42 | [dark energy siphon](https://00gamedevs.com/en/effects/soul-siphon/) | [`soul-siphon.js`](../effects/beams/soul-siphon.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add soul-siphon` |
-| 45 | [corrosive venom jet](https://00gamedevs.com/en/effects/venom-stream/) | [`venom-stream.js`](../effects/beams/venom-stream.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add venom-stream` |
-| 64 | [sustained arc](https://00gamedevs.com/en/effects/sustained-arc/) | [`sustained-arc.js`](../effects/beams/sustained-arc.js) | medium (quick) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add sustained-arc` |
-| 65 | [starblade cataclysm](https://00gamedevs.com/en/effects/starblade-cataclysm/) | [`starblade-cataclysm.js`](../effects/beams/starblade-cataclysm.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add starblade-cataclysm` |
-| 73 | [anime flame flow](https://00gamedevs.com/en/effects/anime-flame-shield/) | [`anime-flame-shield.js`](../effects/beams/anime-flame-shield.js) | medium (est.) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add anime-flame-shield` |
-| 91 | [dark annihilation beam](https://00gamedevs.com/en/effects/dark-annihilation-beam/) | [`dark-annihilation-beam.js`](../effects/beams/dark-annihilation-beam.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dark-annihilation-beam` |
+| 05 | [threadwoven beam](https://00gamedevs.com/en/effects/continuous-beam/) | [`continuous-beam.js`](../effects/beams/continuous-beam.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add continuous-beam` |
+| 06 | [ringpulse ray](https://00gamedevs.com/en/effects/pulse-beam/) | [`pulse-beam.js`](../effects/beams/pulse-beam.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add pulse-beam` |
+| 07 | [charged light cannon](https://00gamedevs.com/en/effects/charged-beam/) | [`charged-beam.js`](../effects/beams/charged-beam.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add charged-beam` |
+| 08 | [forked lightning stream](https://00gamedevs.com/en/effects/arc-ray/) | [`arc-ray.js`](../effects/beams/arc-ray.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add arc-ray` |
+| 29 | [solar halo beam](https://00gamedevs.com/en/effects/radiant-beam/) | [`radiant-beam.js`](../effects/beams/radiant-beam.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add radiant-beam` |
+| 42 | [dark energy siphon](https://00gamedevs.com/en/effects/soul-siphon/) | [`soul-siphon.js`](../effects/beams/soul-siphon.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add soul-siphon` |
+| 45 | [corrosive venom jet](https://00gamedevs.com/en/effects/venom-stream/) | [`venom-stream.js`](../effects/beams/venom-stream.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add venom-stream` |
+| 64 | [sustained arc](https://00gamedevs.com/en/effects/sustained-arc/) | [`sustained-arc.js`](../effects/beams/sustained-arc.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add sustained-arc` |
+| 65 | [starblade cataclysm](https://00gamedevs.com/en/effects/starblade-cataclysm/) | [`starblade-cataclysm.js`](../effects/beams/starblade-cataclysm.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add starblade-cataclysm` |
+| 73 | [anime flame flow](https://00gamedevs.com/en/effects/anime-flame-shield/) | [`anime-flame-shield.js`](../effects/beams/anime-flame-shield.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add anime-flame-shield` |
+| 91 | [dark annihilation beam](https://00gamedevs.com/en/effects/dark-annihilation-beam/) | [`dark-annihilation-beam.js`](../effects/beams/dark-annihilation-beam.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dark-annihilation-beam` |
 
 </details>
 
@@ -171,51 +171,51 @@ load key: `low` / `medium` / `high` / `unassessed` · `(p95)` 3-run desktop rtx 
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
-| 09 | [healing sigil](https://00gamedevs.com/en/effects/healing-field/) | [`healing-field.js`](../effects/area/healing-field.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add healing-field` |
-| 10 | [flame-etched ground](https://00gamedevs.com/en/effects/burning-ground/) | [`burning-ground.js`](../effects/area/burning-ground.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add burning-ground` |
-| 11 | [sixfold frost sigil](https://00gamedevs.com/en/effects/frost-field/) | [`frost-field.js`](../effects/area/frost-field.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add frost-field` |
-| 12 | [runic mesh barrier](https://00gamedevs.com/en/effects/magic-barrier/) | [`magic-barrier.js`](../effects/area/magic-barrier.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add magic-barrier` |
-| 27 | [floating rune matrix](https://00gamedevs.com/en/effects/arcane-matrix/) | [`arcane-matrix.js`](../effects/area/arcane-matrix.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add arcane-matrix` |
-| 30 | [hooked binding sigil](https://00gamedevs.com/en/effects/binding-curse/) | [`binding-curse.js`](../effects/area/binding-curse.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add binding-curse` |
-| 31 | [thornvine blossom crown](https://00gamedevs.com/en/effects/thorn-crown/) | [`thorn-crown.js`](../effects/area/thorn-crown.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add thorn-crown` |
-| 34 | [sand-gathering sigil](https://00gamedevs.com/en/effects/quicksand-seal/) | [`quicksand-seal.js`](../effects/area/quicksand-seal.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add quicksand-seal` |
-| 37 | [bubbling venom sigil](https://00gamedevs.com/en/effects/venom-pool/) | [`venom-pool.js`](../effects/area/venom-pool.js) | medium (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add venom-pool` |
-| 47 | [rift-shattering slashes](https://00gamedevs.com/en/effects/dimensional-rend/) | [`dimensional-rend.js`](../effects/area/dimensional-rend.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dimensional-rend` |
-| 48 | [luminous vortex black hole](https://00gamedevs.com/en/effects/black-hole/) | [`black-hole.js`](../effects/area/black-hole.js) | medium (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add black-hole` |
-| 49 | [azure blade sweep](https://00gamedevs.com/en/effects/azure-sweep/) | [`azure-sweep.js`](../effects/area/azure-sweep.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add azure-sweep` |
-| 50 | [gleaming blade trail](https://00gamedevs.com/en/effects/weapon-smear/) | [`weapon-smear.js`](../effects/area/weapon-smear.js) | low (quick) | `attachWeapon` | `npx github:00vchannel/00GameDevs-VFX-Library add weapon-smear` |
-| 51 | [riftblade sweep](https://00gamedevs.com/en/effects/spatial-sweep/) | [`spatial-sweep.js`](../effects/area/spatial-sweep.js) | medium (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add spatial-sweep` |
-| 52 | [riftblade trail](https://00gamedevs.com/en/effects/spatial-smear/) | [`spatial-smear.js`](../effects/area/spatial-smear.js) | medium (quick) | `attachWeapon` | `npx github:00vchannel/00GameDevs-VFX-Library add spatial-smear` |
-| 53 | [darkchain sigil rupture](https://00gamedevs.com/en/effects/darkchain-detonation/) | [`darkchain-detonation.js`](../effects/area/darkchain-detonation.js) | low (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add darkchain-detonation` |
-| 55 | [golden chain rain](https://00gamedevs.com/en/effects/golden-chain-rain/) | [`golden-chain-rain.js`](../effects/area/golden-chain-rain.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add golden-chain-rain` |
-| 57 | [red circle spell indicator](https://00gamedevs.com/en/effects/spell-indicator-circle/) | [`spell-indicator-circle.js`](../effects/area/spell-indicator-circle.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add spell-indicator-circle` |
-| 58 | [red sector spell indicator](https://00gamedevs.com/en/effects/spell-indicator-sector/) | [`spell-indicator-sector.js`](../effects/area/spell-indicator-sector.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add spell-indicator-sector` |
-| 59 | [red rectangle spell indicator](https://00gamedevs.com/en/effects/spell-indicator-rectangle/) | [`spell-indicator-rectangle.js`](../effects/area/spell-indicator-rectangle.js) | low (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add spell-indicator-rectangle` |
-| 60 | [sacred relic descent](https://00gamedevs.com/en/effects/sacred-relic-descent/) | [`sacred-relic-descent.js`](../effects/area/sacred-relic-descent.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add sacred-relic-descent` |
-| 62 | [verdant restoration](https://00gamedevs.com/en/effects/verdant-restoration/) | [`verdant-restoration.js`](../effects/area/verdant-restoration.js) | medium (quick) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add verdant-restoration` |
-| 72 | [ground ice eruption](https://00gamedevs.com/en/effects/ground-freeze-study/) | [`ground-freeze-study.js`](../effects/area/ground-freeze-study.js) | medium (p95) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add ground-freeze-study` |
-| 74 | [ice pillar skill](https://00gamedevs.com/en/effects/ice-pillar-skill/) | [`ice-pillar-skill.js`](../effects/area/ice-pillar-skill.js) | low (est.) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-pillar-skill` |
-| 75 | [arcane arrow rain](https://00gamedevs.com/en/effects/arcane-arrow-rain/) | [`arcane-arrow-rain.js`](../effects/area/arcane-arrow-rain.js) | medium (est.) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add arcane-arrow-rain` |
-| 76 | [celestial arrow rain](https://00gamedevs.com/en/effects/celestial-arrow-rain/) | [`celestial-arrow-rain.js`](../effects/area/celestial-arrow-rain.js) | low (est.) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add celestial-arrow-rain` |
+| 09 | [healing sigil](https://00gamedevs.com/en/effects/healing-field/) | [`healing-field.js`](../effects/area/healing-field.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add healing-field` |
+| 10 | [flame-etched ground](https://00gamedevs.com/en/effects/burning-ground/) | [`burning-ground.js`](../effects/area/burning-ground.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add burning-ground` |
+| 11 | [sixfold frost sigil](https://00gamedevs.com/en/effects/frost-field/) | [`frost-field.js`](../effects/area/frost-field.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add frost-field` |
+| 12 | [runic mesh barrier](https://00gamedevs.com/en/effects/magic-barrier/) | [`magic-barrier.js`](../effects/area/magic-barrier.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add magic-barrier` |
+| 27 | [floating rune matrix](https://00gamedevs.com/en/effects/arcane-matrix/) | [`arcane-matrix.js`](../effects/area/arcane-matrix.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add arcane-matrix` |
+| 30 | [hooked binding sigil](https://00gamedevs.com/en/effects/binding-curse/) | [`binding-curse.js`](../effects/area/binding-curse.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add binding-curse` |
+| 31 | [thornvine blossom crown](https://00gamedevs.com/en/effects/thorn-crown/) | [`thorn-crown.js`](../effects/area/thorn-crown.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add thorn-crown` |
+| 34 | [sand-gathering sigil](https://00gamedevs.com/en/effects/quicksand-seal/) | [`quicksand-seal.js`](../effects/area/quicksand-seal.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add quicksand-seal` |
+| 37 | [bubbling venom sigil](https://00gamedevs.com/en/effects/venom-pool/) | [`venom-pool.js`](../effects/area/venom-pool.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add venom-pool` |
+| 47 | [rift-shattering slashes](https://00gamedevs.com/en/effects/dimensional-rend/) | [`dimensional-rend.js`](../effects/area/dimensional-rend.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dimensional-rend` |
+| 48 | [luminous vortex black hole](https://00gamedevs.com/en/effects/black-hole/) | [`black-hole.js`](../effects/area/black-hole.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add black-hole` |
+| 49 | [azure blade sweep](https://00gamedevs.com/en/effects/azure-sweep/) | [`azure-sweep.js`](../effects/area/azure-sweep.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add azure-sweep` |
+| 50 | [gleaming blade trail](https://00gamedevs.com/en/effects/weapon-smear/) | [`weapon-smear.js`](../effects/area/weapon-smear.js) | low | `attachWeapon` | `npx github:00vchannel/00GameDevs-VFX-Library add weapon-smear` |
+| 51 | [riftblade sweep](https://00gamedevs.com/en/effects/spatial-sweep/) | [`spatial-sweep.js`](../effects/area/spatial-sweep.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add spatial-sweep` |
+| 52 | [riftblade trail](https://00gamedevs.com/en/effects/spatial-smear/) | [`spatial-smear.js`](../effects/area/spatial-smear.js) | medium | `attachWeapon` | `npx github:00vchannel/00GameDevs-VFX-Library add spatial-smear` |
+| 53 | [darkchain sigil rupture](https://00gamedevs.com/en/effects/darkchain-detonation/) | [`darkchain-detonation.js`](../effects/area/darkchain-detonation.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add darkchain-detonation` |
+| 55 | [golden chain rain](https://00gamedevs.com/en/effects/golden-chain-rain/) | [`golden-chain-rain.js`](../effects/area/golden-chain-rain.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add golden-chain-rain` |
+| 57 | [red circle spell indicator](https://00gamedevs.com/en/effects/spell-indicator-circle/) | [`spell-indicator-circle.js`](../effects/area/spell-indicator-circle.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add spell-indicator-circle` |
+| 58 | [red sector spell indicator](https://00gamedevs.com/en/effects/spell-indicator-sector/) | [`spell-indicator-sector.js`](../effects/area/spell-indicator-sector.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add spell-indicator-sector` |
+| 59 | [red rectangle spell indicator](https://00gamedevs.com/en/effects/spell-indicator-rectangle/) | [`spell-indicator-rectangle.js`](../effects/area/spell-indicator-rectangle.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add spell-indicator-rectangle` |
+| 60 | [sacred relic descent](https://00gamedevs.com/en/effects/sacred-relic-descent/) | [`sacred-relic-descent.js`](../effects/area/sacred-relic-descent.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add sacred-relic-descent` |
+| 62 | [verdant restoration](https://00gamedevs.com/en/effects/verdant-restoration/) | [`verdant-restoration.js`](../effects/area/verdant-restoration.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add verdant-restoration` |
+| 72 | [ground ice eruption](https://00gamedevs.com/en/effects/ground-freeze-study/) | [`ground-freeze-study.js`](../effects/area/ground-freeze-study.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add ground-freeze-study` |
+| 74 | [ice pillar skill](https://00gamedevs.com/en/effects/ice-pillar-skill/) | [`ice-pillar-skill.js`](../effects/area/ice-pillar-skill.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-pillar-skill` |
+| 75 | [arcane arrow rain](https://00gamedevs.com/en/effects/arcane-arrow-rain/) | [`arcane-arrow-rain.js`](../effects/area/arcane-arrow-rain.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add arcane-arrow-rain` |
+| 76 | [celestial arrow rain](https://00gamedevs.com/en/effects/celestial-arrow-rain/) | [`celestial-arrow-rain.js`](../effects/area/celestial-arrow-rain.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add celestial-arrow-rain` |
 | 77 | [hellfire pillar](https://00gamedevs.com/en/effects/hellfire-pillar/) | [`hellfire-pillar.js`](../effects/area/hellfire-pillar.js) | unassessed | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add hellfire-pillar` |
-| 78 | [energy sword wave](https://00gamedevs.com/en/effects/energy-sword-wave/) | [`energy-sword-wave.js`](../effects/area/energy-sword-wave.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-sword-wave` |
-| 79 | [meteor strike](https://00gamedevs.com/en/effects/meteor-strike/) | [`meteor-strike.js`](../effects/area/meteor-strike.js) | medium (est.) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add meteor-strike` |
-| 80 | [dark pillar burst](https://00gamedevs.com/en/effects/dark-pillar-burst/) | [`dark-pillar-burst.js`](../effects/area/dark-pillar-burst.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dark-pillar-burst` |
-| 82 | [lightning fire tornado](https://00gamedevs.com/en/effects/lightning-fire-tornado/) | [`lightning-fire-tornado.js`](../effects/area/lightning-fire-tornado.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add lightning-fire-tornado` |
-| 83 | [thousand slashes](https://00gamedevs.com/en/effects/thousand-slashes/) | [`thousand-slashes.js`](../effects/area/thousand-slashes.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add thousand-slashes` |
-| 84 | [dark lightning](https://00gamedevs.com/en/effects/dark-lightning/) | [`dark-lightning.js`](../effects/area/dark-lightning.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dark-lightning` |
-| 85 | [azure blade barrage](https://00gamedevs.com/en/effects/energy-blade-flying-slash/) | [`energy-blade-flying-slash.js`](../effects/area/energy-blade-flying-slash.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-blade-flying-slash` |
-| 87 | [hyperdimensional meteor arrow](https://00gamedevs.com/en/effects/hyperdimensional-meteor-arrow/) | [`hyperdimensional-meteor-arrow.js`](../effects/area/hyperdimensional-meteor-arrow.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add hyperdimensional-meteor-arrow` |
-| 88 | [colossal doomsday meteor impact](https://00gamedevs.com/en/effects/doomsday-meteor/) | [`doomsday-meteor.js`](../effects/area/doomsday-meteor.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add doomsday-meteor` |
-| 89 | [fire god sword descent](https://00gamedevs.com/en/effects/fire-god-sword/) | [`fire-god-sword.js`](../effects/area/fire-god-sword.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fire-god-sword` |
-| 90 | [dark gravity sphere](https://00gamedevs.com/en/effects/dark-gravity-sphere/) | [`dark-gravity-sphere.js`](../effects/area/dark-gravity-sphere.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dark-gravity-sphere` |
-| 92 | [rainbow meteor](https://00gamedevs.com/en/effects/colorful-big-explosion/) | [`colorful-big-explosion.js`](../effects/area/colorful-big-explosion.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add colorful-big-explosion` |
-| 94 | [thunderstorm](https://00gamedevs.com/en/effects/thunderstorm/) | [`thunderstorm.js`](../effects/area/thunderstorm.js) | medium (p95) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add thunderstorm` |
-| 95 | [ultimate thunder lance array](https://00gamedevs.com/en/effects/five-thunder-lances/) | [`five-thunder-lances.js`](../effects/area/five-thunder-lances.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add five-thunder-lances` |
-| 96 | [rainbow black hole](https://00gamedevs.com/en/effects/rainbow-black-hole/) | [`rainbow-black-hole.js`](../effects/area/rainbow-black-hole.js) | medium (p95) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add rainbow-black-hole` |
-| 97 | [watercolor rose](https://00gamedevs.com/en/effects/watercolor-rose/) | [`watercolor-rose.js`](../effects/area/watercolor-rose.js) | low (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add watercolor-rose` |
-| 100 | [rainbow flame](https://00gamedevs.com/en/effects/rainbow-flame/) | [`rainbow-flame.js`](../effects/area/rainbow-flame.js) | medium (p95) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add rainbow-flame` |
-| 101 | [precision sword rain](https://00gamedevs.com/en/effects/precision-sword-rain/) | [`precision-sword-rain.js`](../effects/area/precision-sword-rain.js) | medium (est.) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add precision-sword-rain` |
+| 78 | [energy sword wave](https://00gamedevs.com/en/effects/energy-sword-wave/) | [`energy-sword-wave.js`](../effects/area/energy-sword-wave.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-sword-wave` |
+| 79 | [meteor strike](https://00gamedevs.com/en/effects/meteor-strike/) | [`meteor-strike.js`](../effects/area/meteor-strike.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add meteor-strike` |
+| 80 | [dark pillar burst](https://00gamedevs.com/en/effects/dark-pillar-burst/) | [`dark-pillar-burst.js`](../effects/area/dark-pillar-burst.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dark-pillar-burst` |
+| 82 | [lightning fire tornado](https://00gamedevs.com/en/effects/lightning-fire-tornado/) | [`lightning-fire-tornado.js`](../effects/area/lightning-fire-tornado.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add lightning-fire-tornado` |
+| 83 | [thousand slashes](https://00gamedevs.com/en/effects/thousand-slashes/) | [`thousand-slashes.js`](../effects/area/thousand-slashes.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add thousand-slashes` |
+| 84 | [dark lightning](https://00gamedevs.com/en/effects/dark-lightning/) | [`dark-lightning.js`](../effects/area/dark-lightning.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dark-lightning` |
+| 85 | [azure blade barrage](https://00gamedevs.com/en/effects/energy-blade-flying-slash/) | [`energy-blade-flying-slash.js`](../effects/area/energy-blade-flying-slash.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-blade-flying-slash` |
+| 87 | [hyperdimensional meteor arrow](https://00gamedevs.com/en/effects/hyperdimensional-meteor-arrow/) | [`hyperdimensional-meteor-arrow.js`](../effects/area/hyperdimensional-meteor-arrow.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add hyperdimensional-meteor-arrow` |
+| 88 | [colossal doomsday meteor impact](https://00gamedevs.com/en/effects/doomsday-meteor/) | [`doomsday-meteor.js`](../effects/area/doomsday-meteor.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add doomsday-meteor` |
+| 89 | [fire god sword descent](https://00gamedevs.com/en/effects/fire-god-sword/) | [`fire-god-sword.js`](../effects/area/fire-god-sword.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fire-god-sword` |
+| 90 | [dark gravity sphere](https://00gamedevs.com/en/effects/dark-gravity-sphere/) | [`dark-gravity-sphere.js`](../effects/area/dark-gravity-sphere.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dark-gravity-sphere` |
+| 92 | [rainbow meteor](https://00gamedevs.com/en/effects/colorful-big-explosion/) | [`colorful-big-explosion.js`](../effects/area/colorful-big-explosion.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add colorful-big-explosion` |
+| 94 | [thunderstorm](https://00gamedevs.com/en/effects/thunderstorm/) | [`thunderstorm.js`](../effects/area/thunderstorm.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add thunderstorm` |
+| 95 | [ultimate thunder lance array](https://00gamedevs.com/en/effects/five-thunder-lances/) | [`five-thunder-lances.js`](../effects/area/five-thunder-lances.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add five-thunder-lances` |
+| 96 | [rainbow black hole](https://00gamedevs.com/en/effects/rainbow-black-hole/) | [`rainbow-black-hole.js`](../effects/area/rainbow-black-hole.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add rainbow-black-hole` |
+| 97 | [watercolor rose](https://00gamedevs.com/en/effects/watercolor-rose/) | [`watercolor-rose.js`](../effects/area/watercolor-rose.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add watercolor-rose` |
+| 100 | [rainbow flame](https://00gamedevs.com/en/effects/rainbow-flame/) | [`rainbow-flame.js`](../effects/area/rainbow-flame.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add rainbow-flame` |
+| 101 | [precision sword rain](https://00gamedevs.com/en/effects/precision-sword-rain/) | [`precision-sword-rain.js`](../effects/area/precision-sword-rain.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add precision-sword-rain` |
 
 </details>
 
@@ -259,23 +259,23 @@ load key: `low` / `medium` / `high` / `unassessed` · `(p95)` 3-run desktop rtx 
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
-| 13 | [white-hot fireburst](https://00gamedevs.com/en/effects/fire-explosion/) | [`fire-explosion.js`](../effects/explosions/fire-explosion.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fire-explosion` |
-| 14 | [lightning arc burst](https://00gamedevs.com/en/effects/energy-burst/) | [`energy-burst.js`](../effects/explosions/energy-burst.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-burst` |
-| 15 | [dust-raising shockwave](https://00gamedevs.com/en/effects/shockwave/) | [`shockwave.js`](../effects/explosions/shockwave.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add shockwave` |
-| 16 | [shattering frostburst](https://00gamedevs.com/en/effects/ice-shatter/) | [`ice-shatter.js`](../effects/explosions/ice-shatter.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shatter` |
-| 25 | [surging flame tide](https://00gamedevs.com/en/effects/flame-surge/) | [`flame-surge.js`](../effects/explosions/flame-surge.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add flame-surge` |
-| 28 | [vortex lightning strike](https://00gamedevs.com/en/effects/thunder-strike/) | [`thunder-strike.js`](../effects/explosions/thunder-strike.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add thunder-strike` |
-| 33 | [breaking tidal surge](https://00gamedevs.com/en/effects/tidal-surge/) | [`tidal-surge.js`](../effects/explosions/tidal-surge.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add tidal-surge` |
-| 35 | [astral ring detonation](https://00gamedevs.com/en/effects/astral-convergence/) | [`astral-convergence.js`](../effects/explosions/astral-convergence.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add astral-convergence` |
-| 38 | [molten vein fissure](https://00gamedevs.com/en/effects/magma-fissure/) | [`magma-fissure.js`](../effects/explosions/magma-fissure.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add magma-fissure` |
-| 43 | [vitality blossom](https://00gamedevs.com/en/effects/revival-bloom/) | [`revival-bloom.js`](../effects/explosions/revival-bloom.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add revival-bloom` |
-| 44 | [falling frost spear array](https://00gamedevs.com/en/effects/frost-lance-rain/) | [`frost-lance-rain.js`](../effects/explosions/frost-lance-rain.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add frost-lance-rain` |
-| 56 | [billowing airburst](https://00gamedevs.com/en/effects/billowing-airburst/) | [`billowing-airburst.js`](../effects/explosions/billowing-airburst.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add billowing-airburst` |
-| 66 | [starfire explosion](https://00gamedevs.com/en/effects/starblade-explosion/) | [`starblade-explosion.js`](../effects/explosions/starblade-explosion.js) | medium (est.) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add starblade-explosion` |
-| 68 | [rolling flame burst](https://00gamedevs.com/en/effects/rolling-fireburst/) | [`rolling-fireburst.js`](../effects/explosions/rolling-fireburst.js) | low (est.) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add rolling-fireburst` |
-| 69 | [comic ink arcs](https://00gamedevs.com/en/effects/comic-ink-arcs/) | [`comic-ink-arcs.js`](../effects/explosions/comic-ink-arcs.js) | medium (est.) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add comic-ink-arcs` |
-| 93 | [fireworks bloom](https://00gamedevs.com/en/effects/fireworks-bloom/) | [`fireworks-bloom.js`](../effects/explosions/fireworks-bloom.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fireworks-bloom` |
-| 98 | [stellar explosion magic](https://00gamedevs.com/en/effects/stellar-explosion/) | [`stellar-explosion.js`](../effects/explosions/stellar-explosion.js) | medium (p95) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add stellar-explosion` |
+| 13 | [white-hot fireburst](https://00gamedevs.com/en/effects/fire-explosion/) | [`fire-explosion.js`](../effects/explosions/fire-explosion.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fire-explosion` |
+| 14 | [lightning arc burst](https://00gamedevs.com/en/effects/energy-burst/) | [`energy-burst.js`](../effects/explosions/energy-burst.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-burst` |
+| 15 | [dust-raising shockwave](https://00gamedevs.com/en/effects/shockwave/) | [`shockwave.js`](../effects/explosions/shockwave.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add shockwave` |
+| 16 | [shattering frostburst](https://00gamedevs.com/en/effects/ice-shatter/) | [`ice-shatter.js`](../effects/explosions/ice-shatter.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shatter` |
+| 25 | [surging flame tide](https://00gamedevs.com/en/effects/flame-surge/) | [`flame-surge.js`](../effects/explosions/flame-surge.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add flame-surge` |
+| 28 | [vortex lightning strike](https://00gamedevs.com/en/effects/thunder-strike/) | [`thunder-strike.js`](../effects/explosions/thunder-strike.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add thunder-strike` |
+| 33 | [breaking tidal surge](https://00gamedevs.com/en/effects/tidal-surge/) | [`tidal-surge.js`](../effects/explosions/tidal-surge.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add tidal-surge` |
+| 35 | [astral ring detonation](https://00gamedevs.com/en/effects/astral-convergence/) | [`astral-convergence.js`](../effects/explosions/astral-convergence.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add astral-convergence` |
+| 38 | [molten vein fissure](https://00gamedevs.com/en/effects/magma-fissure/) | [`magma-fissure.js`](../effects/explosions/magma-fissure.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add magma-fissure` |
+| 43 | [vitality blossom](https://00gamedevs.com/en/effects/revival-bloom/) | [`revival-bloom.js`](../effects/explosions/revival-bloom.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add revival-bloom` |
+| 44 | [falling frost spear array](https://00gamedevs.com/en/effects/frost-lance-rain/) | [`frost-lance-rain.js`](../effects/explosions/frost-lance-rain.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add frost-lance-rain` |
+| 56 | [billowing airburst](https://00gamedevs.com/en/effects/billowing-airburst/) | [`billowing-airburst.js`](../effects/explosions/billowing-airburst.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add billowing-airburst` |
+| 66 | [starfire explosion](https://00gamedevs.com/en/effects/starblade-explosion/) | [`starblade-explosion.js`](../effects/explosions/starblade-explosion.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add starblade-explosion` |
+| 68 | [rolling flame burst](https://00gamedevs.com/en/effects/rolling-fireburst/) | [`rolling-fireburst.js`](../effects/explosions/rolling-fireburst.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add rolling-fireburst` |
+| 69 | [comic ink arcs](https://00gamedevs.com/en/effects/comic-ink-arcs/) | [`comic-ink-arcs.js`](../effects/explosions/comic-ink-arcs.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add comic-ink-arcs` |
+| 93 | [fireworks bloom](https://00gamedevs.com/en/effects/fireworks-bloom/) | [`fireworks-bloom.js`](../effects/explosions/fireworks-bloom.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fireworks-bloom` |
+| 98 | [stellar explosion magic](https://00gamedevs.com/en/effects/stellar-explosion/) | [`stellar-explosion.js`](../effects/explosions/stellar-explosion.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add stellar-explosion` |
 
 </details>
 
@@ -295,10 +295,10 @@ load key: `low` / `medium` / `high` / `unassessed` · `(p95)` 3-run desktop rtx 
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
-| 17 | [leaf-swept vortex](https://00gamedevs.com/en/effects/wind-vortex/) | [`wind-vortex.js`](../effects/vortices/wind-vortex.js) | medium (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add wind-vortex` |
-| 18 | [sand-swept vortex](https://00gamedevs.com/en/effects/dust-devil/) | [`dust-devil.js`](../effects/vortices/dust-devil.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dust-devil` |
-| 19 | [flame-swept vortex](https://00gamedevs.com/en/effects/fire-vortex/) | [`fire-vortex.js`](../effects/vortices/fire-vortex.js) | medium (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fire-vortex` |
-| 20 | [runic ring vortex](https://00gamedevs.com/en/effects/energy-vortex/) | [`energy-vortex.js`](../effects/vortices/energy-vortex.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-vortex` |
+| 17 | [leaf-swept vortex](https://00gamedevs.com/en/effects/wind-vortex/) | [`wind-vortex.js`](../effects/vortices/wind-vortex.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add wind-vortex` |
+| 18 | [sand-swept vortex](https://00gamedevs.com/en/effects/dust-devil/) | [`dust-devil.js`](../effects/vortices/dust-devil.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dust-devil` |
+| 19 | [flame-swept vortex](https://00gamedevs.com/en/effects/fire-vortex/) | [`fire-vortex.js`](../effects/vortices/fire-vortex.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fire-vortex` |
+| 20 | [runic ring vortex](https://00gamedevs.com/en/effects/energy-vortex/) | [`energy-vortex.js`](../effects/vortices/energy-vortex.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-vortex` |
 
 </details>
 
@@ -324,11 +324,11 @@ load key: `low` / `medium` / `high` / `unassessed` · `(p95)` 3-run desktop rtx 
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
-| 21 | [billowing smoke column](https://00gamedevs.com/en/effects/smoke-column/) | [`smoke-column.js`](../effects/smoke/smoke-column.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add smoke-column` |
-| 22 | [ground-hugging mist](https://00gamedevs.com/en/effects/ground-fog/) | [`ground-fog.js`](../effects/smoke/ground-fog.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ground-fog` |
-| 23 | [rising steam jet](https://00gamedevs.com/en/effects/steam-jet/) | [`steam-jet.js`](../effects/smoke/steam-jet.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add steam-jet` |
-| 24 | [dispersing smoke puff](https://00gamedevs.com/en/effects/smoke-puff/) | [`smoke-puff.js`](../effects/smoke/smoke-puff.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add smoke-puff` |
-| 67 | [interactive ground fog](https://00gamedevs.com/en/effects/interactive-ground-fog/) | [`interactive-ground-fog.js`](../effects/smoke/interactive-ground-fog.js) | medium (est.) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add interactive-ground-fog` |
+| 21 | [billowing smoke column](https://00gamedevs.com/en/effects/smoke-column/) | [`smoke-column.js`](../effects/smoke/smoke-column.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add smoke-column` |
+| 22 | [ground-hugging mist](https://00gamedevs.com/en/effects/ground-fog/) | [`ground-fog.js`](../effects/smoke/ground-fog.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ground-fog` |
+| 23 | [rising steam jet](https://00gamedevs.com/en/effects/steam-jet/) | [`steam-jet.js`](../effects/smoke/steam-jet.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add steam-jet` |
+| 24 | [dispersing smoke puff](https://00gamedevs.com/en/effects/smoke-puff/) | [`smoke-puff.js`](../effects/smoke/smoke-puff.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add smoke-puff` |
+| 67 | [interactive ground fog](https://00gamedevs.com/en/effects/interactive-ground-fog/) | [`interactive-ground-fog.js`](../effects/smoke/interactive-ground-fog.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add interactive-ground-fog` |
 
 </details>
 
@@ -348,10 +348,10 @@ load key: `low` / `medium` / `high` / `unassessed` · `(p95)` 3-run desktop rtx 
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
-| 39 | [prismatic crystal bulwark](https://00gamedevs.com/en/effects/prism-guard/) | [`prism-guard.js`](../effects/shields/prism-guard.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add prism-guard` |
-| 40 | [prismatic crystal block](https://00gamedevs.com/en/effects/prism-parry/) | [`prism-parry.js`](../effects/shields/prism-parry.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add prism-parry` |
-| 63 | [aegis weave](https://00gamedevs.com/en/effects/aegis-weave/) | [`aegis-weave.js`](../effects/shields/aegis-weave.js) | medium (quick) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add aegis-weave` |
-| 71 | [crystal ice shield](https://00gamedevs.com/en/effects/ice-shield-study/) | [`ice-shield-study.js`](../effects/shields/ice-shield-study.js) | medium (p95) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shield-study` |
+| 39 | [prismatic crystal bulwark](https://00gamedevs.com/en/effects/prism-guard/) | [`prism-guard.js`](../effects/shields/prism-guard.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add prism-guard` |
+| 40 | [prismatic crystal block](https://00gamedevs.com/en/effects/prism-parry/) | [`prism-parry.js`](../effects/shields/prism-parry.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add prism-parry` |
+| 63 | [aegis weave](https://00gamedevs.com/en/effects/aegis-weave/) | [`aegis-weave.js`](../effects/shields/aegis-weave.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add aegis-weave` |
+| 71 | [crystal ice shield](https://00gamedevs.com/en/effects/ice-shield-study/) | [`ice-shield-study.js`](../effects/shields/ice-shield-study.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shield-study` |
 
 </details>
 
@@ -371,7 +371,7 @@ load key: `low` / `medium` / `high` / `unassessed` · `(p95)` 3-run desktop rtx 
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
-| 41 | [gate of astral tracery](https://00gamedevs.com/en/effects/astral-gate/) | [`astral-gate.js`](../effects/portals/astral-gate.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add astral-gate` |
+| 41 | [gate of astral tracery](https://00gamedevs.com/en/effects/astral-gate/) | [`astral-gate.js`](../effects/portals/astral-gate.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add astral-gate` |
 
 </details>
 
@@ -391,7 +391,7 @@ load key: `low` / `medium` / `high` / `unassessed` · `(p95)` 3-run desktop rtx 
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
-| 46 | [windswept meadow](https://00gamedevs.com/en/effects/painterly-grass/) | [`painterly-grass.js`](../effects/environment/painterly-grass.js) | low (quick) | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add painterly-grass` |
+| 46 | [windswept meadow](https://00gamedevs.com/en/effects/painterly-grass/) | [`painterly-grass.js`](../effects/environment/painterly-grass.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add painterly-grass` |
 
 </details>
 
@@ -411,7 +411,7 @@ load key: `low` / `medium` / `high` / `unassessed` · `(p95)` 3-run desktop rtx 
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
-| 61 | [impact frame](https://00gamedevs.com/en/effects/impact-frame/) | [`impact-frame.js`](../effects/screen/impact-frame.js) | high (p95) | `EffectComposer` | `npx github:00vchannel/00GameDevs-VFX-Library add impact-frame` |
-| 99 | [impact frame 2](https://00gamedevs.com/en/effects/impact-frame-2/) | [`impact-frame-2.js`](../effects/screen/impact-frame-2.js) | high (p95) | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add impact-frame-2` |
+| 61 | [impact frame](https://00gamedevs.com/en/effects/impact-frame/) | [`impact-frame.js`](../effects/screen/impact-frame.js) | high | `EffectComposer` | `npx github:00vchannel/00GameDevs-VFX-Library add impact-frame` |
+| 99 | [impact frame 2](https://00gamedevs.com/en/effects/impact-frame-2/) | [`impact-frame-2.js`](../effects/screen/impact-frame-2.js) | high | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add impact-frame-2` |
 
 </details>

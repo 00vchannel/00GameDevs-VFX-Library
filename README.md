@@ -104,11 +104,11 @@ full wiring details for every contract: [docs/INTEGRATION.md](./docs/INTEGRATION
 
 ## load.
 
-every effect carries a gpu load label in [docs/CATALOG.md](./docs/CATALOG.md). provenance is stated per effect: `28` formal 3-run desktop rtx 3090 1080p p95 benchmarks, `60` quick-measured, `11` estimated/assigned, and `1` unassessed.
+every effect in [docs/CATALOG.md](./docs/CATALOG.md) carries a quick relative gpu load estimate as a rough starting point — actual frame time depends on screen fill, active instances, and hardware (especially mobile webgl):
 
-- **low** (58) — rapid projectiles, frequent hits, multi-unit casts
-- **medium** (39) — general skills, bursts, and combat loops
-- **high** (2) — centerpiece ultimates and layered optical distortions
+- **low** — rapid projectiles, frequent hits, multi-unit casts
+- **medium** — general skills, bursts, and combat loops
+- **high** — centerpiece ultimates and layered optical distortions
 
 ## license.
 

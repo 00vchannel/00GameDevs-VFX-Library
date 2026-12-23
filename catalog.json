@@ -144,13 +144,6 @@
     "high": 2,
     "unassessed": 1
   },
-  "statusCounts": {
-    "measured": 28,
-    "quick-measured": 60,
-    "estimated": 3,
-    "assigned": 8,
-    "unassessed": 1
-  },
   "assets": [
     {
       "kind": "effect",
@@ -2159,8 +2152,7 @@
         "fire"
       ],
       "loadLevel": "medium",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "hasAttachWeapon": false,
@@ -2186,8 +2178,7 @@
       "category": "projectile",
       "schools": [],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2215,8 +2206,7 @@
         "ice"
       ],
       "loadLevel": "low",
-      "loadStatus": "assigned",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2244,8 +2234,7 @@
         "arcane"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2271,8 +2260,7 @@
       "category": "beam",
       "schools": [],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2298,8 +2286,7 @@
       "category": "beam",
       "schools": [],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2325,8 +2312,7 @@
       "category": "beam",
       "schools": [],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2354,8 +2340,7 @@
         "storm"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2383,8 +2368,7 @@
         "light"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2412,8 +2396,7 @@
         "fire"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2441,8 +2424,7 @@
         "ice"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2470,8 +2452,7 @@
         "arcane"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2499,8 +2480,7 @@
         "fire"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2528,8 +2508,7 @@
         "storm"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2555,8 +2534,7 @@
       "category": "burst",
       "schools": [],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2584,8 +2562,7 @@
         "ice"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2613,8 +2590,7 @@
         "wind"
       ],
       "loadLevel": "medium",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2642,8 +2618,7 @@
         "sand"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2671,8 +2646,7 @@
         "fire"
       ],
       "loadLevel": "medium",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2700,8 +2674,7 @@
         "arcane"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2727,8 +2700,7 @@
       "category": "smoke",
       "schools": [],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2754,8 +2726,7 @@
       "category": "smoke",
       "schools": [],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2783,8 +2754,7 @@
         "water"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2810,8 +2780,7 @@
       "category": "smoke",
       "schools": [],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2839,8 +2808,7 @@
         "fire"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2868,8 +2836,7 @@
         "ice"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2897,8 +2864,7 @@
         "arcane"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2926,8 +2892,7 @@
         "storm"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2955,8 +2920,7 @@
         "light"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -2984,8 +2948,7 @@
         "dark"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3013,8 +2976,7 @@
         "nature"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3042,8 +3004,7 @@
         "shadow"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3071,8 +3032,7 @@
         "water"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3100,8 +3060,7 @@
         "sand"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3129,8 +3088,7 @@
         "astral"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3158,8 +3116,7 @@
         "wind"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3187,8 +3144,7 @@
         "poison"
       ],
       "loadLevel": "medium",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3216,8 +3172,7 @@
         "fire"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3245,8 +3200,7 @@
         "light"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3274,8 +3228,7 @@
         "light"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3303,8 +3256,7 @@
         "astral"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3332,8 +3284,7 @@
         "dark"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3362,8 +3313,7 @@
         "light"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3391,8 +3341,7 @@
         "ice"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3420,8 +3369,7 @@
         "poison"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3449,8 +3397,7 @@
         "nature"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3478,8 +3425,7 @@
         "astral"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3507,8 +3453,7 @@
         "astral"
       ],
       "loadLevel": "medium",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3536,8 +3481,7 @@
         "arcane"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3565,8 +3509,7 @@
         "arcane"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": true,
@@ -3594,8 +3537,7 @@
         "astral"
       ],
       "loadLevel": "medium",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3623,8 +3565,7 @@
         "astral"
       ],
       "loadLevel": "medium",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": true,
@@ -3652,8 +3593,7 @@
         "dark"
       ],
       "loadLevel": "low",
-      "loadStatus": "measured",
-      "scoreMs": 0.332,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3681,8 +3621,7 @@
         "storm"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3710,8 +3649,7 @@
         "light"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3739,8 +3677,7 @@
         "fire"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3768,8 +3705,7 @@
         "arcane"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3797,8 +3733,7 @@
         "arcane"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3826,8 +3761,7 @@
         "arcane"
       ],
       "loadLevel": "low",
-      "loadStatus": "measured",
-      "scoreMs": 0.162,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3855,8 +3789,7 @@
         "light"
       ],
       "loadLevel": "low",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3882,8 +3815,7 @@
       "category": "screen",
       "schools": [],
       "loadLevel": "high",
-      "loadStatus": "measured",
-      "scoreMs": 4.809,
+      "loadStatus": "estimated",
       "integrationType": "postprocess",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -3913,8 +3845,7 @@
         "nature"
       ],
       "loadLevel": "medium",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "hasAttachWeapon": false,
@@ -3942,8 +3873,7 @@
         "arcane"
       ],
       "loadLevel": "medium",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "hasAttachWeapon": false,
@@ -3971,8 +3901,7 @@
         "storm"
       ],
       "loadLevel": "medium",
-      "loadStatus": "quick-measured",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "hasAttachWeapon": false,
@@ -4001,8 +3930,7 @@
         "fire"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 1.291,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4031,8 +3959,7 @@
         "fire"
       ],
       "loadLevel": "medium",
-      "loadStatus": "assigned",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4058,8 +3985,7 @@
       "category": "smoke",
       "schools": [],
       "loadLevel": "medium",
-      "loadStatus": "assigned",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "hasAttachWeapon": false,
@@ -4090,8 +4016,7 @@
         "light"
       ],
       "loadLevel": "low",
-      "loadStatus": "assigned",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4118,7 +4043,6 @@
       "schools": [],
       "loadLevel": "medium",
       "loadStatus": "estimated",
-      "scoreMs": null,
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4146,8 +4070,7 @@
         "ice"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 1.323,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "hasAttachWeapon": false,
@@ -4177,8 +4100,7 @@
         "ice"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.562,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "hasAttachWeapon": false,
@@ -4208,8 +4130,7 @@
         "ice"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.719,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "hasAttachWeapon": false,
@@ -4239,8 +4160,7 @@
         "fire"
       ],
       "loadLevel": "medium",
-      "loadStatus": "assigned",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "hasAttachWeapon": false,
@@ -4269,7 +4189,6 @@
       ],
       "loadLevel": "low",
       "loadStatus": "estimated",
-      "scoreMs": null,
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4298,7 +4217,6 @@
       ],
       "loadLevel": "medium",
       "loadStatus": "estimated",
-      "scoreMs": null,
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4327,8 +4245,7 @@
         "arcane"
       ],
       "loadLevel": "low",
-      "loadStatus": "assigned",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4357,7 +4274,6 @@
       ],
       "loadLevel": "unassessed",
       "loadStatus": "unassessed",
-      "scoreMs": null,
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4385,8 +4301,7 @@
         "arcane"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 1.706,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4414,8 +4329,7 @@
         "fire"
       ],
       "loadLevel": "medium",
-      "loadStatus": "assigned",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4443,8 +4357,7 @@
         "dark"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.953,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4472,8 +4385,7 @@
         "fire"
       ],
       "loadLevel": "low",
-      "loadStatus": "measured",
-      "scoreMs": 0.375,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4502,8 +4414,7 @@
         "storm"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.543,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4531,8 +4442,7 @@
         "arcane"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.665,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4561,8 +4471,7 @@
         "storm"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.547,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4590,8 +4499,7 @@
         "arcane"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.65,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4619,8 +4527,7 @@
         "arcane"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.825,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4648,8 +4555,7 @@
         "fire"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.706,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4677,8 +4583,7 @@
         "fire"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.6,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4706,8 +4611,7 @@
         "dark"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.963,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4735,8 +4639,7 @@
         "dark"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.633,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4765,8 +4668,7 @@
         "arcane"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.69,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4795,8 +4697,7 @@
         "light"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 1.42,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4825,8 +4726,7 @@
         "water"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.664,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "hasAttachWeapon": false,
@@ -4854,8 +4754,7 @@
         "storm"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 0.837,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4883,8 +4782,7 @@
         "astral"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 1.013,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "hasAttachWeapon": false,
@@ -4912,8 +4810,7 @@
         "nature"
       ],
       "loadLevel": "low",
-      "loadStatus": "measured",
-      "scoreMs": 0.226,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4943,8 +4840,7 @@
         "astral"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 1.698,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "hasAttachWeapon": false,
@@ -4970,8 +4866,7 @@
       "category": "screen",
       "schools": [],
       "loadLevel": "high",
-      "loadStatus": "measured",
-      "scoreMs": 2.967,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "hasAttachWeapon": false,
@@ -5000,8 +4895,7 @@
         "arcane"
       ],
       "loadLevel": "medium",
-      "loadStatus": "measured",
-      "scoreMs": 1.231,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "hasAttachWeapon": false,
@@ -5030,8 +4924,7 @@
         "light"
       ],
       "loadLevel": "medium",
-      "loadStatus": "assigned",
-      "scoreMs": null,
+      "loadStatus": "estimated",
       "integrationType": "scene-object",
       "requiredRenderHook": true,
       "hasAttachWeapon": false,
@@ -5069,11 +4962,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "白熱爆閃、弧環、火星、碎石與餘熱分層呈現，光暈另需多次畫面合成。",
-          "en": "Flash, arcs, sparks, debris and surface heat use layered geometry plus multi-pass glow."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -5180,11 +5069,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "彈體、尾跡、包覆層與光暈透明疊加。",
-          "en": "The projectile, trails, envelope and halo use overlapping transparent layers."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -5280,11 +5165,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "assigned",
-        "reason": {
-          "zh": "依使用者指定列為輕量；修補資源釋放前同版三輪實測平均 0.310 毫秒。",
-          "en": "Assigned low by user request; prior identical visual build averaged 0.310 ms across three desktop rounds before the teardown pool fix."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -5472,11 +5353,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "多個飛彈與尾跡雖已合併，仍有透明疊加與粒子運算。",
-          "en": "Merged missiles and trails still involve transparent overlap and particle animation."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -5582,11 +5459,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "光束核心、外層與兩端光暈持續疊加。",
-          "en": "Beam core, outer layers and endpoint flares overlap continuously."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -5680,11 +5553,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "脈衝、兩端光暈及裝飾粒子分成多個繪製批次。",
-          "en": "Pulses, endpoint flares and decorative particles use several draw batches."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -5784,11 +5653,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "蓄力與釋放包含光束、脈衝與多層端點光暈。",
-          "en": "Charging and release combine a beam, pulses and layered endpoint flares."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -5884,11 +5749,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "分支電弧與端點光暈分開繪製，並逐幀更新。",
-          "en": "Branching arcs and endpoint coronas use separate draws and per-frame updates."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -5990,11 +5851,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "法陣紋理、光環與上升粒子在相同區域疊加。",
-          "en": "Procedural markings, rings and rising particles overlap in the same area."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -6089,11 +5946,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "地面光層搭配火焰粒子與侵蝕紋理，呈現持續燃燒的效果。",
-          "en": "Ground layers combine with flame particles and erosion textures for sustained burning."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -6188,11 +6041,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "地面紋理與霜光粒子疊加，材質包含程序紋樣。",
-          "en": "Ground markings overlap frost particles and use procedural shading."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -6287,11 +6136,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "球形屏障、地面紋理與粒子形成多層透明效果。",
-          "en": "The spherical barrier, ground markings and particles form multiple transparent layers."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -6386,11 +6231,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "18 組變形煙焰使用三維噪聲、表面明暗與侵蝕，另有爆風、拋射煙跡、局部光暈與餘燼；固定五個繪製物件。",
-          "en": "18 deforming fire/smoke lobes use 3D noise, surface shading and erosion, plus pressure waves, ballistic trails, local glow and embers in five fixed draw objects."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -6485,11 +6326,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "電弧、碎屑、煙塵與光環使用多個批次及程序材質。",
-          "en": "Arcs, debris, smoke and rings use multiple batches and procedural shading."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -6588,11 +6425,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "衝擊環、塵霧及碎屑批次在爆發時重疊。",
-          "en": "Shock rings, dust and debris batches overlap during the burst."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -6687,11 +6520,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "冰晶碎裂、碎屑、霜霧與光環分層繪製。",
-          "en": "Shattering crystals, debris, frost mist and rings render in separate layers."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -6792,11 +6621,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "風柱、風絲、粒子及地面捲流形成多層動畫。",
-          "en": "The column, wind ribbons, particles and ground swirl animate in several layers."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -6891,11 +6716,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "旋風柱搭配多層塵霧與流動紋理，呈現捲起沙塵的效果。",
-          "en": "The vortex column combines with layered dust and flowing textures."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -6990,11 +6811,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "火柱搭配旋轉火焰面片與侵蝕紋理，呈現翻捲的火焰。",
-          "en": "The column combines rotating flame cards and erosion textures for curling fire."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -7089,11 +6906,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "能量柱、風絲及地面光環使用多個透明批次。",
-          "en": "The energy column, ribbons and ground ring use several transparent batches."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -7186,11 +6999,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "批次煙霧面片搭配密度與受光計算，呈現煙柱的層次。",
-          "en": "Batched smoke cards use density and lighting calculations to give the column depth."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -7283,11 +7092,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "透明霧面搭配雜訊與受光，呈現貼地流動的霧氣。",
-          "en": "Transparent fog cards use noise and lighting for flowing ground mist."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -7382,11 +7187,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "批次蒸氣面片包含密度雜訊與受光計算，仍有透明疊加。",
-          "en": "Batched steam cards use density noise and lighting, with transparent overlap."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -7479,11 +7280,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "批次煙團包含雜訊受光與透明重疊，短暫出現也有瞬間成本。",
-          "en": "Batched smoke uses noise lighting and overlap; a short lifetime still has a rendering cost."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -7578,11 +7375,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "合併的火焰造型仍包含侵蝕雜訊及內部煙團疊加。",
-          "en": "Merged flame geometry still includes erosion noise and overlapping smoke parts."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -7683,11 +7476,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "輪刃、尾痕與粒子分開繪製，具有程序紋樣與動態形變。",
-          "en": "The wheel, trail and particles render separately with procedural patterns and deformation."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -7783,11 +7572,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "多組符文雖已合併，地面紋樣與粒子仍需額外計算。",
-          "en": "Merged rune geometry still requires procedural ground patterns and particle animation."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -7888,11 +7673,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "電弧主體合併繪製，搭配一組批次粒子，沒有背景取樣。",
-          "en": "Merged arc geometry and one particle batch require no background sampling."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -7987,11 +7768,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "合併光束仍包含核心、外層與沿光束流動的紋理。",
-          "en": "Merged beam geometry still contains overlapping core, outer layers and flowing patterns."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -8087,11 +7864,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "束縛主體與地面符文包含流動紋理、侵蝕及粒子運算。",
-          "en": "Bindings and ground runes use flowing patterns, erosion and particle animation."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -8192,11 +7965,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "荊棘幾何、地面紋樣與粒子分批繪製並持續形變。",
-          "en": "Thorn geometry, ground markings and particles use separate batches with ongoing deformation."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -8297,11 +8066,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "刃體、尾痕及命中層分開繪製，具有動態形變。",
-          "en": "The blade, trail and impact layers render separately with animated deformation."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -8397,11 +8162,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "合併浪體仍包含泡沫雜訊、浪花及透明水層重疊。",
-          "en": "Merged wave geometry still evaluates foam noise and overlapping spray and water layers."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -8496,11 +8257,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "沙流紋理、地面圖樣與粒子持續計算，並有透明疊加。",
-          "en": "Flowing sand patterns, ground markings and particles add continuous shading and transparent overlap."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -8601,11 +8358,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "多條匯聚造型雖已合併，仍需更新形變與重疊亮紋。",
-          "en": "Merged converging shapes still animate deformation and overlapping luminous patterns."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -8706,11 +8459,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "螺旋主體、尾流與命中層各自繪製並動態形變。",
-          "en": "The spiral body, wake and impact layers render separately with animated deformation."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -8806,11 +8555,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "毒池、地面紋理、液滴及薄霧使用多個透明批次。",
-          "en": "The pool, ground patterns, droplets and mist use multiple transparent batches."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -8911,11 +8656,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "合併裂地幾何仍包含多段推進、碎石形變與熔光紋理。",
-          "en": "Merged fissure geometry still computes staged motion, debris deformation and glowing patterns."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -9016,11 +8757,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "盾片合併成單一主體批次，搭配簡單碎光，沒有真正的場景透射。",
-          "en": "Shield tiles share one body batch with simple spark particles and no scene transmission."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -9121,11 +8858,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "格擋碎片合併繪製，搭配一組簡單粒子，沒有背景取樣。",
-          "en": "Merged parry fragments and one simple particle batch require no background sampling."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -9226,11 +8959,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "門框、星紋膜與粒子分開繪製，開口包含程序紋理。",
-          "en": "The frame, star membrane and particles render separately with procedural portal patterns."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -9325,11 +9054,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "多條汲流雖已合併，仍有流動形變、亮紋與粒子運算。",
-          "en": "Merged siphon strands still compute flowing deformation, luminous patterns and particles."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -9432,11 +9157,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "多層光瓣合併繪製，但透明瓣片仍會重疊並逐頂點展開。",
-          "en": "Layered petals share a draw batch but still overlap and unfold per vertex."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -9537,11 +9258,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "多支冰槍與落點碎裂雖已合併，仍需大量幾何與分段動畫運算。",
-          "en": "Merged lances and landing fragments still require substantial geometry and staged animation."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -9648,11 +9365,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "錐形毒流與液滴使用合併批次，仍有動態形變和透明層重疊。",
-          "en": "Batched cone-shaped flow and droplets still use deformation and transparent overlap."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -9754,11 +9467,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "草叢與花朵採實例化繪製，搭配風動與乾筆紋理。",
-          "en": "Instanced grass and flowers combine wind animation with dry-brush textures."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -9853,11 +9562,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "斬痕與碎片使用場景透射取樣，並疊加刀光與衝擊層。",
-          "en": "Cuts and fragments sample scene transmission alongside slash glow and impact layers."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -9970,11 +9675,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "以兩層背景扭曲，搭配水彩光帶與粒子，呈現完整的黑洞演出。",
-          "en": "Two background-distortion layers combine with watercolor bands and particles for the black-hole effect."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -10069,11 +9770,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "通透刀面、亮刃、外暈與批次細流線共四層繪製；沒有場景取樣，但大面積透明疊加仍有成本。",
-          "en": "Four draw batches cover the translucent blade, edge, halo and instanced streaks. No scene sampling is required, but broad transparent overlap still has a cost."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -10168,11 +9865,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "最多保存64組刀根與刀尖位置，以三層小型帶狀網格繪製；不需貼圖、場景取樣或展示劍。",
-          "en": "Keeps at most 64 blade position pairs in three small ribbon layers, without textures, scene sampling or a bundled sword."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -10269,11 +9962,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "透明刀面會額外取樣不透明場景，搭配亮刃、光暈及細流線；場景越複雜，折射成本越高。",
-          "en": "The refractive blade requires an opaque-scene capture plus edge, halo and fine streaks. Refraction cost increases with scene complexity."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -10368,11 +10057,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "以最多64組刀根刀尖位置生成拖影，並額外取樣不透明場景；折射成本取決於場景複雜度。",
-          "en": "Tracks at most 64 blade endpoint pairs and captures the opaque scene for refraction. Cost depends on scene complexity."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -10469,15 +10154,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "measured",
-        "scoreMs": 0.332,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-09",
-        "reason": {
-          "zh": "合併筆觸與煙霧卡片並以單次法陣圖層繪製，免全畫面重繪，負擔輕。",
-          "en": "Merged ink/smoke cards, single-draw SDF sigils and capture-free shock lens keep desktop load light."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -10572,11 +10249,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "最多八個繪製批次；四片立體金刃與重用放電池更新粗細電弧，大型雷電網與破碎雙環產生透明疊加成本，不需場景取樣。",
-          "en": "Up to eight draw batches combine four solid golden blades with reusable heavy and fine discharge paths. The large lightning web and breaking rings create transparent overlap; no scene capture is required."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -10672,11 +10345,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "鏈身流紋、水波與柔光有多層覆蓋成本；落地另有一批爆射碎片。預設裝飾粒子共 1083，最高數量與密度共 2454，不需背景取樣。",
-          "en": "Flowing chains, water and soft glow overlap; a separate batch adds impact shards. There are 1083 decorative particles at defaults and 2454 at maximum quantity/density, without background capture."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -10812,11 +10481,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "火球、煙尾、外擴波紋與火星尾跡重疊較多；降低密度只會減少火星。",
-          "en": "The fireball, smoke jets, expanding wave and ember trails overlap. Lower density only reduces sparks."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -10929,11 +10594,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "一片兩三角形網格以單次程序材質繪製輪廓、填色與流光；沒有粒子、外部貼圖、場景取樣或後製，大面積重疊仍增加像素成本。",
-          "en": "One two-triangle mesh renders the boundary, fill and flow in a single material pass. No particles, external textures, scene capture or postprocessing; large overlapping areas still add pixel cost."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -11063,11 +10724,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "一片兩三角形網格以單次程序材質裁出扇形及進度；沒有粒子、外部貼圖、場景取樣或後製，大面積重疊仍增加像素成本。",
-          "en": "One two-triangle mesh masks the sector and its progress in a single material pass. No particles, external textures, scene capture or postprocessing; large overlapping areas still add pixel cost."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -11205,15 +10862,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "measured",
-        "scoreMs": 0.162,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-11-10",
-        "reason": {
-          "zh": "單一面片繪出長方形外框、填色與微流光；預設單顆完成及取消各三輪實測為輕量，大片重疊仍會增加負擔。",
-          "en": "One plane draws the rectangle, fill and subtle flow. Three measured rounds each for default single-instance completion and cancellation rate it light; large overlaps still add cost."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -11364,11 +11013,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "上下光浪與煙霧大面積重疊，水紋多層流動，落地還有大量碎石。",
-          "en": "Broad light and smoke waves overlap, with layered flowing water patterns and dense landing debris."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -11498,15 +11143,7 @@
       "license": "MIT",
       "load": {
         "level": "high",
-        "status": "measured",
-        "scoreMs": 4.809,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-09",
-        "reason": {
-          "zh": "保留主體需要額外繪製，再取樣背景輪廓，處理全畫面的碎墨、星芒與爆光；物件越多、畫面越大，負載越高。",
-          "en": "Preserving subjects requires an extra render plus background-edge sampling, full-screen ink, stars and final blasts. More objects and larger images increase the cost."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "threshold": {
@@ -11760,11 +11397,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "14種動態圖層與柔光，已減少光暈和重複繪製成本，多款重疊仍較吃效能。",
-          "en": "Fourteen animated layers with shared glow and fewer redundant draws. Smaller halo buffers reduce cost, but scene redraws and overlapping effects remain higher load."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -11846,11 +11479,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "14種動態圖層與柔光，已減少光暈和重複繪製成本，多款重疊仍較吃效能。",
-          "en": "Fourteen animated layers with shared glow and fewer redundant draws. Smaller halo buffers reduce cost, but scene redraws and overlapping effects remain higher load."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -11932,11 +11561,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "quick-measured",
-        "reason": {
-          "zh": "14種動態圖層與柔光，已減少光暈和重複繪製成本，多款重疊仍較吃效能。",
-          "en": "Fourteen animated layers with shared glow and fewer redundant draws. Smaller halo buffers reduce cost, but scene redraws and overlapping effects remain higher load."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -12020,15 +11645,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 1.291,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-11-05",
-        "reason": {
-          "zh": "RTX 3090 桌機實測，預設單份平均負載約 1.29 毫秒。",
-          "en": "Measured on RTX 3090: default single-instance mean load about 1.29 ms."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -12165,11 +11782,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "assigned",
-        "reason": {
-          "zh": "三輪平均 0.687 毫秒；依本次發布指示定級，完整畫面審核待完成。",
-          "en": "Three-round mean 0.687 ms; label assigned for this release, full visual review pending."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -12256,11 +11869,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "assigned",
-        "reason": {
-          "zh": "依使用者指定列為標準；主案例三輪已測，完整壓力測試尚未完成。",
-          "en": "Standard by user designation. Three main-case rounds measured; full stress testing remains incomplete."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "density": {
@@ -12372,11 +11981,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "assigned",
-        "reason": {
-          "zh": "三輪平均 0.409 毫秒；依本次發布指示定級，完整畫面審核待完成。",
-          "en": "Three-round mean 0.409 ms; label assigned for this release, full visual review pending."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -12464,11 +12069,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "estimated",
-        "reason": {
-          "zh": "九條墨弧共用繪製批次，筆觸持續變形；尚未實測。",
-          "en": "Nine ink arcs share one batch with animated brush shaping; not benchmarked."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -12646,15 +12247,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 1.323,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-09",
-        "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 1.323 毫秒，屬標準負載。",
-          "en": "On an RTX 3090 desktop, one copy at default settings added 1.323 ms on average across three runs, earning the Standard rating."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -12768,15 +12361,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.562,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-09",
-        "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 0.562 毫秒，屬標準負載。",
-          "en": "On an RTX 3090 desktop, one copy at default settings added 0.562 ms on average across three runs, earning the Standard rating."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -12890,15 +12475,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.719,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-09",
-        "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 0.719 毫秒，屬標準負載。",
-          "en": "On an RTX 3090 desktop, one copy at default settings added 0.719 ms on average across three runs, earning the Standard rating."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -13012,11 +12589,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "assigned",
-        "reason": {
-          "zh": "依使用者指定列為標準；CPU 1毫秒目標尚未驗證。",
-          "en": "Standard by user designation; the 1 ms CPU target remains unverified."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -13117,11 +12690,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "estimated",
-        "reason": {
-          "zh": "柱腳貼地，冰柱、霧與碎冰仍分批繪製。新版未重測。",
-          "en": "Same instanced pillars, shards and billboards. Footprints lie in the cast plane; facet normals and root shading updated. Same draw count. No new benchmark."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -13224,11 +12793,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "estimated",
-        "reason": {
-          "zh": "預設 64 支箭集中繪製，各箭位的四芒星、飛羽及餘燼共用一批；裂紋、光點及震波仍會重疊。新版尚未實測。",
-          "en": "Estimated standard at the default 64 arrows: arrows and landing spikes use separate batches, while per-arrow four-point sprite flashes, fletches and embers share a single batch. Ground cracks, socket glows and the final wave can still overlap. The redesigned finale has not been benchmarked."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -13350,11 +12915,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "assigned",
-        "reason": {
-          "zh": "依使用者指定列為輕量；正式量測未完成。",
-          "en": "Light load by user designation; formal measurement was incomplete."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -13457,11 +13018,7 @@
       "license": "MIT",
       "load": {
         "level": "unassessed",
-        "status": "unassessed",
-        "reason": {
-          "zh": "火柱加上短暫的立體熔岩爆發與閃光，估算為標準。",
-          "en": "Estimated standard: a short 3D lava eruption and flash accompany the fire pillar."
-        }
+        "status": "unassessed"
       },
       "parameters": {
         "size": {
@@ -13562,15 +13119,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 1.706,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-11-20",
-        "reason": {
-          "zh": "預設五道劍氣同時疊加光暈、地痕與飛散粒子，估為較高負載。",
-          "en": "Estimated higher load: five simultaneous waves overlap glow, ground marks and flying particles."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -13691,11 +13240,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "assigned",
-        "reason": {
-          "zh": "依指定列為標準；修正版尚未重新量測。",
-          "en": "Standard by user direction; this revision has not been benchmarked."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -13785,15 +13330,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.953,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-11-20",
-        "reason": {
-          "zh": "桌機三輪實測平均 0.953 毫秒。",
-          "en": "Three desktop runs averaged 0.953 ms."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -13905,15 +13442,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "measured",
-        "scoreMs": 0.375,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-11-20",
-        "reason": {
-          "zh": "桌機三輪實測平均 0.375 毫秒。",
-          "en": "Three desktop runs averaged 0.375 ms."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -14006,15 +13535,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.543,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-11-21",
-        "reason": {
-          "zh": "三輪桌機實測平均增加 0.543 毫秒，屬標準負載。",
-          "en": "Three desktop runs averaged 0.543 ms of added frame time, within the Standard load range."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -14124,15 +13645,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.665,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-11-21",
-        "reason": {
-          "zh": "三輪桌機實測平均增加 0.623 毫秒，屬標準負載。",
-          "en": "Three desktop runs averaged 0.623 ms of added frame time, within the Standard load range."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -14253,15 +13766,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.547,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-11-21",
-        "reason": {
-          "zh": "三輪桌機實測平均增加 0.547 毫秒，屬標準負載。",
-          "en": "Three desktop runs averaged 0.547 ms of added frame time, within the Standard load range."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -14351,15 +13856,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.65,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-11-23",
-        "reason": {
-          "zh": "預設八道劍氣接連飛出，命中時伴隨光暈、火花與碎石，實測為標準負載。",
-          "en": "Eight blades fly in sequence with glow, sparks, and flying rocks on impact. The measured load is standard."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -14474,15 +13971,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.825,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-11-29",
-        "reason": {
-          "zh": "RTX 3090 桌機以預設設定播放一份特效，三輪平均負載約 0.825 毫秒。",
-          "en": "On an RTX 3090 desktop, one cast at default settings averaged about 0.825 ms over three runs."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -14605,15 +14094,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.706,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-01",
-        "reason": {
-          "zh": "RTX 3090 桌機以預設設定播放一份特效，三輪平均負載約 0.706 毫秒，評為標準。",
-          "en": "On a desktop with an RTX 3090, one instance at default settings averaged about 0.706 ms across three runs and received a Standard rating."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -14703,15 +14184,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.6,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-03",
-        "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 0.600 毫秒，屬標準負載。",
-          "en": "One instance at default settings added 0.600 ms on average over three RTX 3090 desktop runs. Standard load."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -14843,15 +14316,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.963,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-05",
-        "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 0.963 毫秒，屬標準負載。",
-          "en": "On an RTX 3090 desktop, one copy at default settings added 0.963 ms on average across three runs, earning the Standard rating."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -14943,15 +14408,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.633,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-06",
-        "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 0.633 毫秒，屬標準負載。",
-          "en": "On an RTX 3090 desktop, one copy at default settings added 0.633 ms on average across three runs, earning the Standard rating."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -15128,15 +14585,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.69,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-09",
-        "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 0.690 毫秒，屬標準負載。",
-          "en": "On an RTX 3090 desktop, one copy at default settings added 0.690 ms on average across three runs, earning the Standard rating."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -15227,15 +14676,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 1.42,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-08",
-        "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 1.420 毫秒，屬標準負載。",
-          "en": "On an RTX 3090 desktop, one copy at default settings added 1.420 ms on average across three runs, earning the Standard rating."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -15413,15 +14854,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.664,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-10",
-        "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 0.664 毫秒，屬標準負載。",
-          "en": "On an RTX 3090 desktop, one copy at default settings added 0.664 ms on average across three runs, earning the Standard rating."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -15595,15 +15028,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 0.837,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-10",
-        "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 0.837 毫秒，屬標準負載。",
-          "en": "On an RTX 3090 desktop, one copy at default settings added 0.837 ms on average across three runs, earning the Standard rating."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -15788,15 +15213,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 1.013,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-10",
-        "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 1.013 毫秒，屬標準負載。",
-          "en": "On an RTX 3090 desktop, one copy at default settings added 1.013 ms on average across three runs, earning the Standard rating."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -16010,15 +15427,7 @@
       "license": "MIT",
       "load": {
         "level": "low",
-        "status": "measured",
-        "scoreMs": 0.226,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-15",
-        "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 0.226 毫秒，屬輕量負載。",
-          "en": "On an RTX 3090 desktop, one copy at default settings added 0.226 ms on average across three runs, earning the Light rating."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -16132,15 +15541,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 1.698,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-17",
-        "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 1.698 毫秒，屬標準負載。",
-          "en": "On an RTX 3090 desktop, one copy at default settings added 1.698 ms on average across three runs, earning the Standard rating."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -16265,15 +15666,7 @@
       "license": "MIT",
       "load": {
         "level": "high",
-        "status": "measured",
-        "scoreMs": 2.967,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-17",
-        "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 2.967 毫秒，屬較高負載。",
-          "en": "On an RTX 3090 desktop, one copy at default settings added 2.967 ms on average across three runs, earning the High load rating."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
@@ -16440,15 +15833,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "measured",
-        "scoreMs": 1.231,
-        "device": "13th Gen Intel(R) Core(TM) i9-13900K / RTX 3090",
-        "methodVersion": "desktop-v7",
-        "date": "2026-12-19",
-        "reason": {
-          "zh": "RTX 3090 桌機播放一份預設特效，三輪平均增加 1.231 毫秒，屬標準負載。",
-          "en": "On an RTX 3090 desktop, one copy at default settings added 1.231 ms on average across three runs, earning the Standard load rating."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "size": {
@@ -16659,11 +16044,7 @@
       "license": "MIT",
       "load": {
         "level": "medium",
-        "status": "assigned",
-        "reason": {
-          "zh": "標準負載。",
-          "en": "Standard load."
-        }
+        "status": "estimated"
       },
       "parameters": {
         "color": {
