@@ -848,6 +848,46 @@
     "./effects/projectiles/plasma-dart": {
       "types": "./types/effects/plasma-dart.d.ts",
       "import": "./effects/projectiles/plasma-dart.js"
+    },
+    "./effects/energy-shield": {
+      "types": "./types/effects/energy-shield.d.ts",
+      "import": "./effects/shields/energy-shield.js"
+    },
+    "./effects/shields/energy-shield": {
+      "types": "./types/effects/energy-shield.d.ts",
+      "import": "./effects/shields/energy-shield.js"
+    },
+    "./effects/xianxia-sword-rain": {
+      "types": "./types/effects/xianxia-sword-rain.d.ts",
+      "import": "./effects/area/xianxia-sword-rain.js"
+    },
+    "./effects/area/xianxia-sword-rain": {
+      "types": "./types/effects/xianxia-sword-rain.d.ts",
+      "import": "./effects/area/xianxia-sword-rain.js"
+    },
+    "./effects/fierce-slash": {
+      "types": "./types/effects/fierce-slash.d.ts",
+      "import": "./effects/area/fierce-slash.js"
+    },
+    "./effects/area/fierce-slash": {
+      "types": "./types/effects/fierce-slash.d.ts",
+      "import": "./effects/area/fierce-slash.js"
+    },
+    "./effects/crimson-slash-hit": {
+      "types": "./types/effects/crimson-slash-hit.d.ts",
+      "import": "./effects/explosions/crimson-slash-hit.js"
+    },
+    "./effects/explosions/crimson-slash-hit": {
+      "types": "./types/effects/crimson-slash-hit.d.ts",
+      "import": "./effects/explosions/crimson-slash-hit.js"
+    },
+    "./effects/energy-tornado": {
+      "types": "./types/effects/energy-tornado.d.ts",
+      "import": "./effects/vortices/energy-tornado.js"
+    },
+    "./effects/vortices/energy-tornado": {
+      "types": "./types/effects/energy-tornado.d.ts",
+      "import": "./effects/vortices/energy-tornado.js"
     }
   },
   "files": [

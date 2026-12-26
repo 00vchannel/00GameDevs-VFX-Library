@@ -4,7 +4,7 @@
 
 100+ 款纯代码 Three.js 3D 特效，每一款都是一小段独立代码。无需 PNG 贴图、无需 GLB 模型、零运行时依赖，直接放进网页游戏即可运行，也支持在线实时调参。
 
-当前共 **102 款特效**，按 10 个分类放在 [`effects/`](./effects/) 目录下，点进去即可查看缩略图墙。
+当前共 **107 款特效**，按 10 个分类放在 [`effects/`](./effects/) 目录下，点进去即可查看缩略图墙。
 
 [在线预览](https://00gamedevs.com/en/) · [浏览特效目录](./effects/) · [视觉总表](./docs/CATALOG.md) · [怎么用](#怎么用) · [风格范围](#风格范围) · [运作方式](#运作方式) · [负载分级](#负载分级) · [许可协议](./LICENSE)
 
@@ -16,16 +16,16 @@
 |---|---|---|
 | [投射物 (projectiles/)](./effects/projectiles/) | 12 | [blazing fireball](https://00gamedevs.com/en/effects/fireball/), [golden-bladed lightning arrow](https://00gamedevs.com/en/effects/electric-magic-arrow-strike/), [flame magic bolt](https://00gamedevs.com/en/effects/flame-magic-bolt/), [plasma dart](https://00gamedevs.com/en/effects/plasma-bolt/) |
 | [激光光线 (beams/)](./effects/beams/) | 11 | [dark annihilation beam](https://00gamedevs.com/en/effects/dark-annihilation-beam/), [threadwoven beam](https://00gamedevs.com/en/effects/continuous-beam/), [ringpulse ray](https://00gamedevs.com/en/effects/pulse-beam/), [charged light cannon](https://00gamedevs.com/en/effects/charged-beam/) |
-| [范围特效 (area/)](./effects/area/) | 45 | [precision sword rain](https://00gamedevs.com/en/effects/precision-sword-rain/), [golden chain rain](https://00gamedevs.com/en/effects/golden-chain-rain/), [darkchain sigil rupture](https://00gamedevs.com/en/effects/darkchain-detonation/), [rift-shattering slashes](https://00gamedevs.com/en/effects/dimensional-rend/) |
-| [爆炸 (explosions/)](./effects/explosions/) | 17 | [stellar explosion magic](https://00gamedevs.com/en/effects/stellar-explosion/), [fireworks bloom](https://00gamedevs.com/en/effects/fireworks-bloom/), [billowing airburst](https://00gamedevs.com/en/effects/billowing-airburst/), [white-hot fireburst](https://00gamedevs.com/en/effects/fire-explosion/) |
-| [龙卷风 (vortices/)](./effects/vortices/) | 4 | [leaf-swept vortex](https://00gamedevs.com/en/effects/wind-vortex/), [sand-swept vortex](https://00gamedevs.com/en/effects/dust-devil/), [flame-swept vortex](https://00gamedevs.com/en/effects/fire-vortex/), [runic ring vortex](https://00gamedevs.com/en/effects/energy-vortex/) |
+| [范围特效 (area/)](./effects/area/) | 47 | [precision sword rain](https://00gamedevs.com/en/effects/precision-sword-rain/), [golden chain rain](https://00gamedevs.com/en/effects/golden-chain-rain/), [darkchain sigil rupture](https://00gamedevs.com/en/effects/darkchain-detonation/), [rift-shattering slashes](https://00gamedevs.com/en/effects/dimensional-rend/) |
+| [爆炸 (explosions/)](./effects/explosions/) | 18 | [stellar explosion magic](https://00gamedevs.com/en/effects/stellar-explosion/), [fireworks bloom](https://00gamedevs.com/en/effects/fireworks-bloom/), [billowing airburst](https://00gamedevs.com/en/effects/billowing-airburst/), [white-hot fireburst](https://00gamedevs.com/en/effects/fire-explosion/) |
+| [龙卷风 (vortices/)](./effects/vortices/) | 5 | [leaf-swept vortex](https://00gamedevs.com/en/effects/wind-vortex/), [sand-swept vortex](https://00gamedevs.com/en/effects/dust-devil/), [flame-swept vortex](https://00gamedevs.com/en/effects/fire-vortex/), [runic ring vortex](https://00gamedevs.com/en/effects/energy-vortex/) |
 | [烟雾 (smoke/)](./effects/smoke/) | 5 | [interactive ground fog](https://00gamedevs.com/en/effects/interactive-ground-fog/), [billowing smoke column](https://00gamedevs.com/en/effects/smoke-column/), [ground-hugging mist](https://00gamedevs.com/en/effects/ground-fog/), [rising steam jet](https://00gamedevs.com/en/effects/steam-jet/) |
-| [防御 (shields/)](./effects/shields/) | 4 | [aegis weave](https://00gamedevs.com/en/effects/aegis-weave/), [crystal ice shield](https://00gamedevs.com/en/effects/ice-shield-study/), [prismatic crystal block](https://00gamedevs.com/en/effects/prism-parry/), [prismatic crystal bulwark](https://00gamedevs.com/en/effects/prism-guard/) |
+| [防御 (shields/)](./effects/shields/) | 5 | [aegis weave](https://00gamedevs.com/en/effects/aegis-weave/), [crystal ice shield](https://00gamedevs.com/en/effects/ice-shield-study/), [prismatic crystal block](https://00gamedevs.com/en/effects/prism-parry/), [prismatic crystal bulwark](https://00gamedevs.com/en/effects/prism-guard/) |
 | [传送 (portals/)](./effects/portals/) | 1 | [gate of astral tracery](https://00gamedevs.com/en/effects/astral-gate/) |
 | [环境 (environment/)](./effects/environment/) | 1 | [windswept meadow](https://00gamedevs.com/en/effects/painterly-grass/) |
 | [画面效果 (screen/)](./effects/screen/) | 2 | [impact frame](https://00gamedevs.com/en/effects/impact-frame/), [impact frame 2](https://00gamedevs.com/en/effects/impact-frame-2/) |
 
-全部 102 款的缩略图总表与安装命令见 [docs/CATALOG.md](./docs/CATALOG.md)。
+全部 107 款的缩略图总表与安装命令见 [docs/CATALOG.md](./docs/CATALOG.md)。
 
 ## 怎么用
 
@@ -63,7 +63,7 @@ npx github:00vchannel/00GameDevs-VFX-Library search lightning
 npx github:00vchannel/00GameDevs-VFX-Library info black-hole
 ```
 
-克隆仓库后可运行 `npm run preview` 打开轻量离线测试页切换全部 102 款特效。
+克隆仓库后可运行 `npm run preview` 打开轻量离线测试页切换全部 107 款特效。
 
 ## 风格范围
 
@@ -73,7 +73,7 @@ npx github:00vchannel/00GameDevs-VFX-Library info black-hole
 
 ## 运作方式
 
-- **共享去重核心。** 全部 102 款特效共享 `runtime/` 内的 38 组底层模块（约 6 MB），支持现代打包器按需裁剪。
+- **共享去重核心。** 全部 107 款特效共享 `runtime/` 内的 38 组底层模块（约 6 MB），支持现代打包器按需裁剪。
 - **零外部素材。** 几何体、程序贴图与 GLSL 着色器全部运行时生成，不拉取外部文件。
 - **实时调参。** 通过 `fx.setOptions(...)` 调节配色、尺寸、速度、细节、密度、数量或散布范围。
 - **清晰生命周期。** 提供 `update(dt)`、`hit()`、`stop()`、`reset()`、`seek()` 与 `dispose()`，不接管你的主循环、伤害或碰撞。

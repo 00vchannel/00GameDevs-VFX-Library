@@ -103,6 +103,11 @@ const loaders = {
   "precision-sword-rain": () => import('./effects/area/precision-sword-rain.js'),
   "rainbow-arrow": () => import('./effects/projectiles/rainbow-arrow.js'),
   "plasma-dart": () => import('./effects/projectiles/plasma-dart.js'),
+  "energy-shield": () => import('./effects/shields/energy-shield.js'),
+  "xianxia-sword-rain": () => import('./effects/area/xianxia-sword-rain.js'),
+  "fierce-slash": () => import('./effects/area/fierce-slash.js'),
+  "crimson-slash-hit": () => import('./effects/explosions/crimson-slash-hit.js'),
+  "energy-tornado": () => import('./effects/vortices/energy-tornado.js'),
 };
 
 export async function loadEffect(id) {

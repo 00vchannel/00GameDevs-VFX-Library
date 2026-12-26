@@ -1,4 +1,4 @@
-# shields. (4)
+# shields. (5)
 
 [all effects](../README.md) · [full catalog](../../docs/CATALOG.md) · [integration](../../docs/INTEGRATION.md) · [live gallery](https://00gamedevs.com/en/)
 
@@ -8,6 +8,12 @@
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/prism-parry/"><img src="../../assets/thumbs/prism-parry.webp" alt="prismatic crystal block" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/prism-parry/">prismatic crystal block</a></strong><br><sub><a href="./prism-parry.js">code</a> · low</sub></td>
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/aegis-weave/"><img src="../../assets/thumbs/aegis-weave.webp" alt="aegis weave" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/aegis-weave/">aegis weave</a></strong><br><sub><a href="./aegis-weave.js">code</a> · medium · fx.render</sub></td>
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/ice-shield-study/"><img src="../../assets/thumbs/ice-shield-study.webp" alt="crystal ice shield" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/ice-shield-study/">crystal ice shield</a></strong><br><sub><a href="./ice-shield-study.js">code</a> · medium · fx.render</sub></td>
+  </tr>
+  <tr>
+    <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/energy-shield/"><img src="../../assets/thumbs/energy-shield.webp" alt="energy shield" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/energy-shield/">energy shield</a></strong><br><sub><a href="./energy-shield.js">code</a> · low</sub></td>
+    <td width="25%"></td>
+    <td width="25%"></td>
+    <td width="25%"></td>
   </tr>
 </table>
 
@@ -19,6 +25,7 @@
 | [prismatic crystal block](https://00gamedevs.com/en/effects/prism-parry/) | [`prism-parry.js`](./prism-parry.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add prism-parry` |
 | [aegis weave](https://00gamedevs.com/en/effects/aegis-weave/) | [`aegis-weave.js`](./aegis-weave.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add aegis-weave` |
 | [crystal ice shield](https://00gamedevs.com/en/effects/ice-shield-study/) | [`ice-shield-study.js`](./ice-shield-study.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shield-study` |
+| [energy shield](https://00gamedevs.com/en/effects/energy-shield/) | [`energy-shield.js`](./energy-shield.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-shield` |
 
 import from the installed package:
 

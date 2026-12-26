@@ -1,4 +1,4 @@
-# explosions. (17)
+# explosions. (18)
 
 [all effects](../README.md) · [full catalog](../../docs/CATALOG.md) · [integration](../../docs/INTEGRATION.md) · [live gallery](https://00gamedevs.com/en/)
 
@@ -29,7 +29,7 @@
   </tr>
   <tr>
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/stellar-explosion/"><img src="../../assets/thumbs/stellar-explosion.webp" alt="stellar explosion magic" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/stellar-explosion/">stellar explosion magic</a></strong><br><sub><a href="./stellar-explosion.js">code</a> · medium</sub></td>
-    <td width="25%"></td>
+    <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/crimson-slash-hit/"><img src="../../assets/thumbs/crimson-slash-hit.webp" alt="crimson slash hit" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/crimson-slash-hit/">crimson slash hit</a></strong><br><sub><a href="./crimson-slash-hit.js">code</a> · low · fx.render</sub></td>
     <td width="25%"></td>
     <td width="25%"></td>
   </tr>
@@ -56,6 +56,7 @@
 | [comic ink arcs](https://00gamedevs.com/en/effects/comic-ink-arcs/) | [`comic-ink-arcs.js`](./comic-ink-arcs.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add comic-ink-arcs` |
 | [fireworks bloom](https://00gamedevs.com/en/effects/fireworks-bloom/) | [`fireworks-bloom.js`](./fireworks-bloom.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fireworks-bloom` |
 | [stellar explosion magic](https://00gamedevs.com/en/effects/stellar-explosion/) | [`stellar-explosion.js`](./stellar-explosion.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add stellar-explosion` |
+| [crimson slash hit](https://00gamedevs.com/en/effects/crimson-slash-hit/) | [`crimson-slash-hit.js`](./crimson-slash-hit.js) | low | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add crimson-slash-hit` |
 
 import from the installed package:
 

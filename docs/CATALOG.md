@@ -1,4 +1,4 @@
-# catalog. (102 effects)
+# catalog. (107 effects)
 
 every effect is a standalone procedural three.js module under the mit license. no png textures, no glb models, no runtime dependencies. click any thumbnail or name to preview and tweak live on [00gamedevs.com](https://00gamedevs.com/en/).
 
@@ -91,7 +91,7 @@ load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on
 
 </details>
 
-## area effects. (45)
+## area effects. (47)
 
 <table>
   <tr>
@@ -162,14 +162,14 @@ load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on
   </tr>
   <tr>
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/precision-sword-rain/"><img src="../assets/thumbs/precision-sword-rain.webp" alt="precision sword rain" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/precision-sword-rain/">precision sword rain</a></strong><br><sub><a href="../effects/area/precision-sword-rain.js">code</a> · medium · fx.render</sub></td>
-    <td width="25%"></td>
-    <td width="25%"></td>
+    <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/xianxia-sword-rain/"><img src="../assets/thumbs/xianxia-sword-rain.webp" alt="xianxia sword rain" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/xianxia-sword-rain/">xianxia sword rain</a></strong><br><sub><a href="../effects/area/xianxia-sword-rain.js">code</a> · medium · fx.render</sub></td>
+    <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/fierce-slash/"><img src="../assets/thumbs/fierce-slash.webp" alt="fierce slash" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/fierce-slash/">fierce slash</a></strong><br><sub><a href="../effects/area/fierce-slash.js">code</a> · medium · fx.render</sub></td>
     <td width="25%"></td>
   </tr>
 </table>
 
 <details>
-<summary>table view (45 area effects)</summary>
+<summary>table view (47 area effects)</summary>
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
@@ -218,10 +218,12 @@ load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on
 | 97 | [watercolor rose](https://00gamedevs.com/en/effects/watercolor-rose/) | [`watercolor-rose.js`](../effects/area/watercolor-rose.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add watercolor-rose` |
 | 100 | [rainbow flame](https://00gamedevs.com/en/effects/rainbow-flame/) | [`rainbow-flame.js`](../effects/area/rainbow-flame.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add rainbow-flame` |
 | 101 | [precision sword rain](https://00gamedevs.com/en/effects/precision-sword-rain/) | [`precision-sword-rain.js`](../effects/area/precision-sword-rain.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add precision-sword-rain` |
+| 105 | [xianxia sword rain](https://00gamedevs.com/en/effects/xianxia-sword-rain/) | [`xianxia-sword-rain.js`](../effects/area/xianxia-sword-rain.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add xianxia-sword-rain` |
+| 106 | [fierce slash](https://00gamedevs.com/en/effects/fierce-slash/) | [`fierce-slash.js`](../effects/area/fierce-slash.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add fierce-slash` |
 
 </details>
 
-## explosions. (17)
+## explosions. (18)
 
 <table>
   <tr>
@@ -250,14 +252,14 @@ load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on
   </tr>
   <tr>
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/stellar-explosion/"><img src="../assets/thumbs/stellar-explosion.webp" alt="stellar explosion magic" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/stellar-explosion/">stellar explosion magic</a></strong><br><sub><a href="../effects/explosions/stellar-explosion.js">code</a> · medium</sub></td>
-    <td width="25%"></td>
+    <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/crimson-slash-hit/"><img src="../assets/thumbs/crimson-slash-hit.webp" alt="crimson slash hit" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/crimson-slash-hit/">crimson slash hit</a></strong><br><sub><a href="../effects/explosions/crimson-slash-hit.js">code</a> · low · fx.render</sub></td>
     <td width="25%"></td>
     <td width="25%"></td>
   </tr>
 </table>
 
 <details>
-<summary>table view (17 explosions)</summary>
+<summary>table view (18 explosions)</summary>
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
@@ -278,10 +280,11 @@ load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on
 | 69 | [comic ink arcs](https://00gamedevs.com/en/effects/comic-ink-arcs/) | [`comic-ink-arcs.js`](../effects/explosions/comic-ink-arcs.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add comic-ink-arcs` |
 | 93 | [fireworks bloom](https://00gamedevs.com/en/effects/fireworks-bloom/) | [`fireworks-bloom.js`](../effects/explosions/fireworks-bloom.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fireworks-bloom` |
 | 98 | [stellar explosion magic](https://00gamedevs.com/en/effects/stellar-explosion/) | [`stellar-explosion.js`](../effects/explosions/stellar-explosion.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add stellar-explosion` |
+| 107 | [crimson slash hit](https://00gamedevs.com/en/effects/crimson-slash-hit/) | [`crimson-slash-hit.js`](../effects/explosions/crimson-slash-hit.js) | low | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add crimson-slash-hit` |
 
 </details>
 
-## vortices. (4)
+## vortices. (5)
 
 <table>
   <tr>
@@ -290,10 +293,16 @@ load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/fire-vortex/"><img src="../assets/thumbs/fire-vortex.webp" alt="flame-swept vortex" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/fire-vortex/">flame-swept vortex</a></strong><br><sub><a href="../effects/vortices/fire-vortex.js">code</a> · medium</sub></td>
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/energy-vortex/"><img src="../assets/thumbs/energy-vortex.webp" alt="runic ring vortex" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/energy-vortex/">runic ring vortex</a></strong><br><sub><a href="../effects/vortices/energy-vortex.js">code</a> · low</sub></td>
   </tr>
+  <tr>
+    <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/energy-tornado/"><img src="../assets/thumbs/energy-tornado.webp" alt="energy tornado" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/energy-tornado/">energy tornado</a></strong><br><sub><a href="../effects/vortices/energy-tornado.js">code</a> · medium</sub></td>
+    <td width="25%"></td>
+    <td width="25%"></td>
+    <td width="25%"></td>
+  </tr>
 </table>
 
 <details>
-<summary>table view (4 vortices)</summary>
+<summary>table view (5 vortices)</summary>
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
@@ -301,6 +310,7 @@ load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on
 | 18 | [sand-swept vortex](https://00gamedevs.com/en/effects/dust-devil/) | [`dust-devil.js`](../effects/vortices/dust-devil.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add dust-devil` |
 | 19 | [flame-swept vortex](https://00gamedevs.com/en/effects/fire-vortex/) | [`fire-vortex.js`](../effects/vortices/fire-vortex.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add fire-vortex` |
 | 20 | [runic ring vortex](https://00gamedevs.com/en/effects/energy-vortex/) | [`energy-vortex.js`](../effects/vortices/energy-vortex.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-vortex` |
+| 108 | [energy tornado](https://00gamedevs.com/en/effects/energy-tornado/) | [`energy-tornado.js`](../effects/vortices/energy-tornado.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-tornado` |
 
 </details>
 
@@ -334,7 +344,7 @@ load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on
 
 </details>
 
-## shields. (4)
+## shields. (5)
 
 <table>
   <tr>
@@ -343,10 +353,16 @@ load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/aegis-weave/"><img src="../assets/thumbs/aegis-weave.webp" alt="aegis weave" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/aegis-weave/">aegis weave</a></strong><br><sub><a href="../effects/shields/aegis-weave.js">code</a> · medium · fx.render</sub></td>
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/ice-shield-study/"><img src="../assets/thumbs/ice-shield-study.webp" alt="crystal ice shield" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/ice-shield-study/">crystal ice shield</a></strong><br><sub><a href="../effects/shields/ice-shield-study.js">code</a> · medium · fx.render</sub></td>
   </tr>
+  <tr>
+    <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/energy-shield/"><img src="../assets/thumbs/energy-shield.webp" alt="energy shield" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/energy-shield/">energy shield</a></strong><br><sub><a href="../effects/shields/energy-shield.js">code</a> · low</sub></td>
+    <td width="25%"></td>
+    <td width="25%"></td>
+    <td width="25%"></td>
+  </tr>
 </table>
 
 <details>
-<summary>table view (4 shields)</summary>
+<summary>table view (5 shields)</summary>
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
@@ -354,6 +370,7 @@ load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on
 | 40 | [prismatic crystal block](https://00gamedevs.com/en/effects/prism-parry/) | [`prism-parry.js`](../effects/shields/prism-parry.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add prism-parry` |
 | 63 | [aegis weave](https://00gamedevs.com/en/effects/aegis-weave/) | [`aegis-weave.js`](../effects/shields/aegis-weave.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add aegis-weave` |
 | 71 | [crystal ice shield](https://00gamedevs.com/en/effects/ice-shield-study/) | [`ice-shield-study.js`](../effects/shields/ice-shield-study.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add ice-shield-study` |
+| 104 | [energy shield](https://00gamedevs.com/en/effects/energy-shield/) | [`energy-shield.js`](../effects/shields/energy-shield.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add energy-shield` |
 
 </details>
 
