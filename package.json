@@ -888,6 +888,22 @@
     "./effects/vortices/energy-tornado": {
       "types": "./types/effects/energy-tornado.d.ts",
       "import": "./effects/vortices/energy-tornado.js"
+    },
+    "./effects/grand-flying-slash": {
+      "types": "./types/effects/grand-flying-slash.d.ts",
+      "import": "./effects/area/grand-flying-slash.js"
+    },
+    "./effects/area/grand-flying-slash": {
+      "types": "./types/effects/grand-flying-slash.d.ts",
+      "import": "./effects/area/grand-flying-slash.js"
+    },
+    "./effects/magic-clock-summon": {
+      "types": "./types/effects/magic-clock-summon.d.ts",
+      "import": "./effects/area/magic-clock-summon.js"
+    },
+    "./effects/area/magic-clock-summon": {
+      "types": "./types/effects/magic-clock-summon.d.ts",
+      "import": "./effects/area/magic-clock-summon.js"
     }
   },
   "files": [

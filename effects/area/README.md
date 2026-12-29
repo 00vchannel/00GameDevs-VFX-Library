@@ -1,4 +1,4 @@
-# area effects. (47)
+# area effects. (49)
 
 [all effects](../README.md) · [full catalog](../../docs/CATALOG.md) · [integration](../../docs/INTEGRATION.md) · [live gallery](https://00gamedevs.com/en/)
 
@@ -73,6 +73,12 @@
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/precision-sword-rain/"><img src="../../assets/thumbs/precision-sword-rain.webp" alt="precision sword rain" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/precision-sword-rain/">precision sword rain</a></strong><br><sub><a href="./precision-sword-rain.js">code</a> · medium · fx.render</sub></td>
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/xianxia-sword-rain/"><img src="../../assets/thumbs/xianxia-sword-rain.webp" alt="xianxia sword rain" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/xianxia-sword-rain/">xianxia sword rain</a></strong><br><sub><a href="./xianxia-sword-rain.js">code</a> · medium · fx.render</sub></td>
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/fierce-slash/"><img src="../../assets/thumbs/fierce-slash.webp" alt="fierce slash" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/fierce-slash/">fierce slash</a></strong><br><sub><a href="./fierce-slash.js">code</a> · medium · fx.render</sub></td>
+    <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/grand-flying-slash/"><img src="../../assets/thumbs/grand-flying-slash.webp" alt="grand flying slash" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/grand-flying-slash/">grand flying slash</a></strong><br><sub><a href="./grand-flying-slash.js">code</a> · low</sub></td>
+  </tr>
+  <tr>
+    <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/magic-clock-summon/"><img src="../../assets/thumbs/magic-clock-summon.webp" alt="magic clock summon" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/magic-clock-summon/">magic clock summon</a></strong><br><sub><a href="./magic-clock-summon.js">code</a> · low</sub></td>
+    <td width="25%"></td>
+    <td width="25%"></td>
     <td width="25%"></td>
   </tr>
 </table>
@@ -128,6 +134,8 @@
 | [precision sword rain](https://00gamedevs.com/en/effects/precision-sword-rain/) | [`precision-sword-rain.js`](./precision-sword-rain.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add precision-sword-rain` |
 | [xianxia sword rain](https://00gamedevs.com/en/effects/xianxia-sword-rain/) | [`xianxia-sword-rain.js`](./xianxia-sword-rain.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add xianxia-sword-rain` |
 | [fierce slash](https://00gamedevs.com/en/effects/fierce-slash/) | [`fierce-slash.js`](./fierce-slash.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add fierce-slash` |
+| [grand flying slash](https://00gamedevs.com/en/effects/grand-flying-slash/) | [`grand-flying-slash.js`](./grand-flying-slash.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add grand-flying-slash` |
+| [magic clock summon](https://00gamedevs.com/en/effects/magic-clock-summon/) | [`magic-clock-summon.js`](./magic-clock-summon.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add magic-clock-summon` |
 
 import from the installed package:
 

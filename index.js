@@ -108,6 +108,8 @@ const loaders = {
   "fierce-slash": () => import('./effects/area/fierce-slash.js'),
   "crimson-slash-hit": () => import('./effects/explosions/crimson-slash-hit.js'),
   "energy-tornado": () => import('./effects/vortices/energy-tornado.js'),
+  "grand-flying-slash": () => import('./effects/area/grand-flying-slash.js'),
+  "magic-clock-summon": () => import('./effects/area/magic-clock-summon.js'),
 };
 
 export async function loadEffect(id) {
