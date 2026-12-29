@@ -2322,7 +2322,7 @@
       "loadLevel": "low",
       "integrationType": "scene-object",
       "requiredRenderHook": false,
-      "bytes": 87761
+      "bytes": 88237
     }
   ],
   "effects": [
@@ -19123,12 +19123,12 @@
       },
       "download": {
         "url": "/downloads/effects/magic-clock-summon.js",
-        "bytes": 87761,
-        "sha256": "e55e12565e03cb90e2830017a5f1cd426a11c0e27ffcf76781881f6cdc7c1cd2"
+        "bytes": 88237,
+        "sha256": "c61a5de05b95a476d127788a439de21ba66463c13f6172414fb27461bed158bf"
       },
       "minimalSnippet": "import createVFX from '00gamedevs-vfx/effects/magic-clock-summon';\n\nconst fx = createVFX();\nscene.add(fx.group);\n\n// In your existing animation loop:\nfx.update(deltaSeconds);\nrenderer.render(scene, camera);\n// Dispose when finished: if (fx.finished) { scene.remove(fx.group); fx.dispose(); }",
       "updatedDate": "2026-12-29",
-      "contentVersion": "27f7d0a2175c2796"
+      "contentVersion": "8ccf8d828bf4dcb4"
     }
   }
 }

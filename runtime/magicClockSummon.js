@@ -1537,7 +1537,7 @@ void main(){
 				index.push(j, j + 1, j + 2);
 				if (path.length === 4) index.push(j + 2, j + 3, j);
 			}
-			function boss(r, w, h, y, H, cold = 0) {
+			function boss(r, w, h, y, H, base, cold = 0) {
 				const corners = [
 					[
 						0,
@@ -1581,12 +1581,12 @@ void main(){
 						[
 							v[0],
 							v[1],
-							0
+							base
 						],
 						[
 							u[0],
 							u[1],
-							0
+							base
 						],
 						u
 					], .27, cold);
@@ -1594,7 +1594,7 @@ void main(){
 				facet(corners.map(([x, r]) => [
 					x,
 					r,
-					0
+					base
 				]), .37, cold);
 			}
 			for (const s of [-1, 1]) {
@@ -1695,9 +1695,9 @@ void main(){
 					Q
 				], .22);
 			}
-			boss(1032, 66, i % 3 ? 112 : 161, 23, 79);
-			boss(1022, 38, 68, 64, 101);
-			boss(1022, 25, 48, 85, 137, 1);
+			boss(1032, 66, i % 3 ? 112 : 161, 23, 79, 0);
+			boss(1022, 38, 68, 64, 101, 1);
+			boss(1022, 25, 48, 85, 137, -1.25, 1);
 		}
 		const g = new three.BufferGeometry();
 		g.setAttribute("position", new three.Float32BufferAttribute(vertices, 3));
@@ -1871,12 +1871,20 @@ void main(){
       vLocal=position.xy;
       gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
     }`, sealFragment, true));
-		seal.rotation.x = -Math.PI / 2;
+		seal.material.side = three.FrontSide;
+		seal.renderOrder = .5;
+		const underside = new three.Mesh(seal.geometry, material(seal.material.vertexShader, sealFragment, true));
+		underside.material.side = three.BackSide;
+		underside.renderOrder = 7;
+		underside.material.polygonOffset = true;
+		underside.material.polygonOffsetFactor = 1;
+		underside.material.polygonOffsetUnits = 1;
+		seal.rotation.x = underside.rotation.x = -Math.PI / 2;
 		const locks = new three.Mesh(relief ??= makeRelief(), material(reliefVertex, reliefFragment, false));
 		locks.material.depthWrite = true;
 		locks.renderOrder = 1;
 		group.position.y = .014;
-		group.add(seal, locks);
+		group.add(seal, locks, underside);
 		let disposed = false;
 		function update(t, settings) {
 			group.visible = t > 0 && t < 14.94 && !disposed;
@@ -1899,6 +1907,7 @@ void main(){
 			disposed = true;
 			seal.geometry.dispose();
 			seal.material.dispose();
+			underside.material.dispose();
 			locks.material.dispose();
 			if (--users === 0) {
 				atlas.dispose();
