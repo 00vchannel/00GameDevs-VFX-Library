@@ -110,6 +110,7 @@ const loaders = {
   "energy-tornado": () => import('./effects/vortices/energy-tornado.js'),
   "grand-flying-slash": () => import('./effects/area/grand-flying-slash.js'),
   "magic-clock-summon": () => import('./effects/area/magic-clock-summon.js'),
+  "ice-sword-summon": () => import('./effects/area/ice-sword-summon.js'),
 };
 
 export async function loadEffect(id) {

@@ -904,6 +904,14 @@
     "./effects/area/magic-clock-summon": {
       "types": "./types/effects/magic-clock-summon.d.ts",
       "import": "./effects/area/magic-clock-summon.js"
+    },
+    "./effects/ice-sword-summon": {
+      "types": "./types/effects/ice-sword-summon.d.ts",
+      "import": "./effects/area/ice-sword-summon.js"
+    },
+    "./effects/area/ice-sword-summon": {
+      "types": "./types/effects/ice-sword-summon.d.ts",
+      "import": "./effects/area/ice-sword-summon.js"
     }
   },
   "files": [

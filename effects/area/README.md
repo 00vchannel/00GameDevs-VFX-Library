@@ -1,4 +1,4 @@
-# area effects. (49)
+# area effects. (50)
 
 [all effects](../README.md) · [full catalog](../../docs/CATALOG.md) · [integration](../../docs/INTEGRATION.md) · [live gallery](https://00gamedevs.com/en/)
 
@@ -77,7 +77,7 @@
   </tr>
   <tr>
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/magic-clock-summon/"><img src="../../assets/thumbs/magic-clock-summon.webp" alt="magic clock summon" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/magic-clock-summon/">magic clock summon</a></strong><br><sub><a href="./magic-clock-summon.js">code</a> · low</sub></td>
-    <td width="25%"></td>
+    <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/ice-sword-summon/"><img src="../../assets/thumbs/ice-sword-summon.webp" alt="ice sword summon" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/ice-sword-summon/">ice sword summon</a></strong><br><sub><a href="./ice-sword-summon.js">code</a> · medium</sub></td>
     <td width="25%"></td>
     <td width="25%"></td>
   </tr>
@@ -136,6 +136,7 @@
 | [fierce slash](https://00gamedevs.com/en/effects/fierce-slash/) | [`fierce-slash.js`](./fierce-slash.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add fierce-slash` |
 | [grand flying slash](https://00gamedevs.com/en/effects/grand-flying-slash/) | [`grand-flying-slash.js`](./grand-flying-slash.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add grand-flying-slash` |
 | [magic clock summon](https://00gamedevs.com/en/effects/magic-clock-summon/) | [`magic-clock-summon.js`](./magic-clock-summon.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add magic-clock-summon` |
+| [ice sword summon](https://00gamedevs.com/en/effects/ice-sword-summon/) | [`ice-sword-summon.js`](./ice-sword-summon.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-sword-summon` |
 
 import from the installed package:
 

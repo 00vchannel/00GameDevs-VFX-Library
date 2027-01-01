@@ -1,4 +1,4 @@
-# catalog. (109 effects)
+# catalog. (110 effects)
 
 every effect is a standalone procedural three.js module under the mit license. no png textures, no glb models, no runtime dependencies. click any thumbnail or name to preview and tweak live on [00gamedevs.com](https://00gamedevs.com/en/).
 
@@ -91,7 +91,7 @@ load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on
 
 </details>
 
-## area effects. (49)
+## area effects. (50)
 
 <table>
   <tr>
@@ -168,14 +168,14 @@ load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on
   </tr>
   <tr>
     <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/magic-clock-summon/"><img src="../assets/thumbs/magic-clock-summon.webp" alt="magic clock summon" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/magic-clock-summon/">magic clock summon</a></strong><br><sub><a href="../effects/area/magic-clock-summon.js">code</a> · low</sub></td>
-    <td width="25%"></td>
+    <td width="25%" align="center" valign="top"><a href="https://00gamedevs.com/en/effects/ice-sword-summon/"><img src="../assets/thumbs/ice-sword-summon.webp" alt="ice sword summon" width="210"></a><br><strong><a href="https://00gamedevs.com/en/effects/ice-sword-summon/">ice sword summon</a></strong><br><sub><a href="../effects/area/ice-sword-summon.js">code</a> · medium</sub></td>
     <td width="25%"></td>
     <td width="25%"></td>
   </tr>
 </table>
 
 <details>
-<summary>table view (49 area effects)</summary>
+<summary>table view (50 area effects)</summary>
 
 | # | effect | file | load | hook | install |
 |---|---|---|---|---|---|
@@ -228,6 +228,7 @@ load key: `low` / `medium` / `high` (quick relative gpu estimates — profile on
 | 106 | [fierce slash](https://00gamedevs.com/en/effects/fierce-slash/) | [`fierce-slash.js`](../effects/area/fierce-slash.js) | medium | `fx.render`* | `npx github:00vchannel/00GameDevs-VFX-Library add fierce-slash` |
 | 109 | [grand flying slash](https://00gamedevs.com/en/effects/grand-flying-slash/) | [`grand-flying-slash.js`](../effects/area/grand-flying-slash.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add grand-flying-slash` |
 | 110 | [magic clock summon](https://00gamedevs.com/en/effects/magic-clock-summon/) | [`magic-clock-summon.js`](../effects/area/magic-clock-summon.js) | low | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add magic-clock-summon` |
+| 111 | [ice sword summon](https://00gamedevs.com/en/effects/ice-sword-summon/) | [`ice-sword-summon.js`](../effects/area/ice-sword-summon.js) | medium | `scene.add` | `npx github:00vchannel/00GameDevs-VFX-Library add ice-sword-summon` |
 
 </details>
 

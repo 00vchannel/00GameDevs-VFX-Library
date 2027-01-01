@@ -3,7 +3,7 @@
   "package": "00gamedevs-vfx",
   "version": "1.0.0",
   "origin": "https://00gamedevs.com",
-  "generatedCount": 109,
+  "generatedCount": 110,
   "defaults": {
     "loadLevel": "unassessed",
     "integrationType": "scene-object",
@@ -140,7 +140,7 @@
   ],
   "loadCounts": {
     "low": 62,
-    "medium": 44,
+    "medium": 45,
     "high": 2,
     "unassessed": 1
   },
@@ -2323,6 +2323,27 @@
       "integrationType": "scene-object",
       "requiredRenderHook": false,
       "bytes": 88237
+    },
+    {
+      "kind": "effect",
+      "id": "ice-sword-summon",
+      "folder": "area",
+      "file": "effects/area/ice-sword-summon.js",
+      "name": {
+        "en": "Ice Sword Summon",
+        "zh": "冰劍召喚",
+        "ja": "氷剣召喚"
+      },
+      "summary": "An ice sword strikes the ground at an angle. Rings of ice spikes erupt outward from the tip. A final blast sends great chunks of ice flying. Use it for area attacks.",
+      "category": "area",
+      "schools": [
+        "ice",
+        "arcane"
+      ],
+      "loadLevel": "medium",
+      "integrationType": "scene-object",
+      "requiredRenderHook": false,
+      "bytes": 89463
     }
   ],
   "effects": [
@@ -5385,6 +5406,35 @@
         "en": "https://00gamedevs.com/en/effects/magic-clock-summon/",
         "zh": "https://00gamedevs.com/zh-TW/effects/magic-clock-summon/",
         "ja": "https://00gamedevs.com/ja/effects/magic-clock-summon/"
+      }
+    },
+    {
+      "id": "ice-sword-summon",
+      "folder": "area",
+      "file": "effects/area/ice-sword-summon.js",
+      "catalogNumber": 111,
+      "name": {
+        "en": "Ice Sword Summon",
+        "zh": "冰劍召喚",
+        "ja": "氷剣召喚"
+      },
+      "category": "area",
+      "schools": [
+        "ice",
+        "arcane"
+      ],
+      "loadLevel": "medium",
+      "loadStatus": "estimated",
+      "integrationType": "scene-object",
+      "requiredRenderHook": false,
+      "hasAttachWeapon": false,
+      "runtimeModule": "iceSwordSummon",
+      "addons": [],
+      "updatedDate": "2027-01-02",
+      "pageUrls": {
+        "en": "https://00gamedevs.com/en/effects/ice-sword-summon/",
+        "zh": "https://00gamedevs.com/zh-TW/effects/ice-sword-summon/",
+        "ja": "https://00gamedevs.com/ja/effects/ice-sword-summon/"
       }
     }
   ],
@@ -19129,6 +19179,198 @@
       "minimalSnippet": "import createVFX from '00gamedevs-vfx/effects/magic-clock-summon';\n\nconst fx = createVFX();\nscene.add(fx.group);\n\n// In your existing animation loop:\nfx.update(deltaSeconds);\nrenderer.render(scene, camera);\n// Dispose when finished: if (fx.finished) { scene.remove(fx.group); fx.dispose(); }",
       "updatedDate": "2026-12-29",
       "contentVersion": "8ccf8d828bf4dcb4"
+    },
+    "ice-sword-summon": {
+      "schemaVersion": 2,
+      "kind": "effect",
+      "id": "ice-sword-summon",
+      "file": "effects/area/ice-sword-summon.js",
+      "origin": "https://00gamedevs.com",
+      "name": {
+        "en": "Ice Sword Summon",
+        "zh": "冰劍召喚",
+        "ja": "氷剣召喚"
+      },
+      "description": {
+        "zh": "冰劍斜刺入地，冰刺從劍尖向外一圈圈爆出。最後整座冰陣炸開，大塊碎冰四射。適合範圍攻擊。",
+        "en": "An ice sword strikes the ground at an angle. Rings of ice spikes erupt outward from the tip. A final blast sends great chunks of ice flying. Use it for area attacks."
+      },
+      "category": "area",
+      "schools": [
+        "ice",
+        "arcane"
+      ],
+      "tags": "冰劍召喚 冰霜 巨劍 冰晶 碎冰 飛雪 法陣 範圍 攻擊 氷剣召喚 魔法陣 氷の結晶 雪 範囲攻撃 ice sword summon frost crystal snow magic circle shatter area attack",
+      "license": "MIT",
+      "load": {
+        "level": "medium",
+        "status": "estimated"
+      },
+      "parameters": {
+        "size": {
+          "min": 0.5,
+          "max": 1.5,
+          "default": 1,
+          "meaning": "Scale of the sword, ground circle and hit radius."
+        },
+        "speed": {
+          "min": 0.25,
+          "max": 2,
+          "default": 1
+        },
+        "density": {
+          "type": "number",
+          "min": 0.25,
+          "max": 1.5,
+          "default": 1,
+          "meaning": "Density of ice and snow particles."
+        },
+        "seed": {
+          "type": "integer",
+          "min": 1,
+          "max": 2147483647,
+          "default": 170127,
+          "meaning": "Repeatable particle layout."
+        },
+        "impactTime": {
+          "type": "number",
+          "min": 0.55,
+          "max": 3,
+          "default": 1,
+          "meaning": "Animation time when the blade hits the ground. Divide by speed for game seconds."
+        },
+        "radius": {
+          "type": "number",
+          "min": 1.5,
+          "max": 5,
+          "default": 3,
+          "meaning": "Ground hit radius before scaling. Multiply by size for the effective radius."
+        },
+        "spikeSize": {
+          "type": "number",
+          "min": 0.5,
+          "max": 3,
+          "default": 2,
+          "meaning": "Size multiplier for each ice spike. The positions of the rings stay fixed."
+        },
+        "blastRadius": {
+          "type": "number",
+          "min": 2,
+          "max": 8,
+          "default": 4.8,
+          "meaning": "Visual radius of the ice rings and both explosions before scaling. Damage radius stays fixed."
+        },
+        "holdTime": {
+          "type": "number",
+          "min": 0.5,
+          "max": 8,
+          "default": 5,
+          "meaning": "Animation seconds between landing and the final blast. Only the landing triggers a hit."
+        },
+        "tilt": {
+          "type": "number",
+          "min": -30,
+          "max": 30,
+          "default": 15,
+          "meaning": "Blade tilt in degrees from vertical."
+        },
+        "glow": {
+          "type": "number",
+          "min": 0,
+          "max": 1.8,
+          "default": 1,
+          "meaning": "Soft glow intensity."
+        },
+        "iceColor": {
+          "type": "color",
+          "format": "#RRGGBB",
+          "default": "#52ceff",
+          "meaning": "Main ice color."
+        },
+        "coreColor": {
+          "type": "color",
+          "format": "#RRGGBB",
+          "default": "#e1fcff",
+          "meaning": "Light at the core of the blade."
+        },
+        "deepColor": {
+          "type": "color",
+          "format": "#RRGGBB",
+          "default": "#164382",
+          "meaning": "Deep ice color."
+        }
+      },
+      "defaultOptions": {
+        "size": 1,
+        "speed": 1,
+        "impactTime": 1,
+        "radius": 3,
+        "spikeSize": 2,
+        "blastRadius": 4.8,
+        "holdTime": 5,
+        "tilt": 15,
+        "glow": 1,
+        "density": 1,
+        "iceColor": "#52ceff",
+        "coreColor": "#e1fcff",
+        "deepColor": "#164382",
+        "seed": 170127
+      },
+      "dependencies": {
+        "three": "0.187.0",
+        "addons": []
+      },
+      "integration": {
+        "type": "scene-object",
+        "factory": "default: createVFX",
+        "methods": [
+          "update",
+          "reset",
+          "dispose",
+          "setOptions",
+          "seek",
+          "setTime",
+          "prewarm"
+        ],
+        "playback": "single-shot",
+        "lifecycle": {
+          "start": 1,
+          "end": 2
+        },
+        "notes": "Place fx.group at the target. Call fx.update(deltaSeconds) before rendering. Supply onImpact({time,radius,position}) to apply damage once on landing. At constant speed, fx.impactTime is impactTime / speed in game seconds. fx.hitRadius is radius * size. spikeSize scales individual spikes. blastRadius sets the visual spread of the ice rings and both blasts. Neither changes fx.hitRadius. holdTime sets the delay before the final blast, which causes no additional hit. Read fx.duration for the full animation length. seek(seconds) and setTime(seconds) scrub in animation seconds without firing hits. Call reset() to replay and dispose() to release resources.",
+        "preparation": "Optionally await fx.prewarm(renderer,camera,scene) during loading. Reuse the cast with fx.reset().",
+        "properties": [
+          "group",
+          "settings",
+          "phase",
+          "finished",
+          "elapsed",
+          "currentTime",
+          "duration",
+          "cycleDuration",
+          "impactTime",
+          "hitRadius",
+          "particleCount"
+        ],
+        "duration": 8,
+        "timeUnit": "seconds",
+        "plane": "XZ",
+        "up": "+Y",
+        "origin": "ground-center"
+      },
+      "pageUrls": {
+        "en": "https://00gamedevs.com/en/effects/ice-sword-summon/",
+        "zh": "https://00gamedevs.com/zh-TW/effects/ice-sword-summon/",
+        "ja": "https://00gamedevs.com/ja/effects/ice-sword-summon/"
+      },
+      "download": {
+        "url": "/downloads/effects/ice-sword-summon.js",
+        "bytes": 89463,
+        "sha256": "7adc9667ce4d08aceb4f95bdf7225b50ffa2d23aa72159f2759a4384d7bdb531"
+      },
+      "minimalSnippet": "import createVFX from '00gamedevs-vfx/effects/ice-sword-summon';\n\nconst fx = createVFX();\nscene.add(fx.group);\n\n// In your existing animation loop:\nfx.update(deltaSeconds);\nrenderer.render(scene, camera);\n// Dispose when finished: if (fx.finished) { scene.remove(fx.group); fx.dispose(); }",
+      "updatedDate": "2027-01-02",
+      "contentVersion": "0acf79da821aa040"
     }
   }
 }
